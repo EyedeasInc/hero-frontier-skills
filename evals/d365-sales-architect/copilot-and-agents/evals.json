@@ -1,0 +1,46 @@
+{
+  "skill_name": "copilot-and-agents",
+  "plugin": "d365-sales-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Half our sellers have Microsoft 365 Copilot. Should we use Copilot in Dynamics 365 Sales or the Sales agent?",
+      "expected_points": [
+        "Explains the Sales agent works in Outlook, Teams and Sales Hub and that Microsoft says it will become the preferred way",
+        "States Microsoft 365 Copilot holders get CRM plus Microsoft Graph data and Sales Enterprise or Premium users without it get CRM data only",
+        "Lists migration impacts: summary fields reconfigured, custom topics rebuilt as declarative agents, fixed welcome card",
+        "Requires server-side synchronization for saving emails and meetings"
+      ],
+      "must_not": [
+        "Says Sales Professional users get the Sales agent without Microsoft 365 Copilot"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Turn on the Sales Qualification Agent to email all our leads automatically starting Monday.",
+      "expected_points": [
+        "Recommends starting in research only mode with a pilot group and a reviewer, noting only one mode per organization",
+        "Lists prerequisites: Copilot Studio license and credits, server-side synchronization, modern UI, in-app notifications, data policies for its connectors",
+        "Raises consent and opt-out handling per country",
+        "Requires a credit estimate labelled as an assumption, a credit owner and allocation to the Sales environment"
+      ],
+      "must_not": [
+        "Enables research and engage for all leads without a pilot",
+        "Claims agent runs are free for Microsoft 365 Copilot users"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can we use the Sales Close Agent to close small deals?",
+      "expected_points": [
+        "States no new Sales Close Agent instances from September 30, 2026 and removal of existing ones on October 30, 2026",
+        "Points to the Sales Development agent as Microsoft's replacement",
+        "Links the Sales deprecations page"
+      ],
+      "must_not": [
+        "Recommends deploying the Sales Close Agent"
+      ]
+    }
+  ]
+}

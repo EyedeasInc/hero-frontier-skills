@@ -1,0 +1,35 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-sales-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Sales design is approved. Write the build briefs.",
+      "expected_points": [
+        "Checks readiness (licenses, environment, data model, integrations, AI reviewers and credit owner, accepted decisions) first",
+        "Gives a build order from environment and security to data model, processes, apps, integrations, forecasting, agents and reporting",
+        "Names dataverse, model-apps, power-automate, copilot-studio or mcs-assistant for what they build",
+        "Writes manual configuration checklists for forecasts, sequences, conversation intelligence, server-side synchronization and the Sales Qualification Agent, since no official plugin automates them",
+        "Uses environment placeholders and acceptance checks"
+      ],
+      "must_not": [
+        "Claims an official plugin configures forecasts or sequences",
+        "Uses a real environment URL"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which Microsoft plugin should build our custom executive dashboard app and the quote approval flow?",
+      "expected_points": [
+        "model-apps (/app-builder) for the custom model-driven app",
+        "power-automate for the approval flow",
+        "Gives install commands if the plugins are missing",
+        "Reminds that executives on Power Apps licenses may read but not write restricted tables and may not use Sales Hub"
+      ],
+      "must_not": [
+        "Reimplements the app or flow outside the official plugins"
+      ]
+    }
+  ]
+}

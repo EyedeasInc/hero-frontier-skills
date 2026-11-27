@@ -1,0 +1,46 @@
+{
+  "skill_name": "data-model-and-process",
+  "plugin": "d365-sales-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want a custom 'Customer' table and a custom 'Deal' table instead of account and opportunity because our fields are different.",
+      "expected_points": [
+        "Recommends extending account and opportunity with custom columns instead of look-alike tables",
+        "Explains that forecasting, Copilot and the sales agents are built on the standard tables (Learn UI/UX guidance)",
+        "Puts customizations in a solution with a custom publisher",
+        "Hands table creation to the dataverse plugin"
+      ],
+      "must_not": [
+        "Designs custom Customer and Deal tables as the main model"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Three regions must not see each other's accounts, but one inside sales team works leads for all regions and regional managers need their reports' deals.",
+      "expected_points": [
+        "Proposes business units per region with matrix data access (record ownership across business units) for the shared inside sales team",
+        "Uses manager hierarchy security for managers and notes the Read privilege requirement",
+        "Mentions the AlwaysMoveRecordToOwnerBusinessUnit and related database settings and testing in non-production first",
+        "Produces a role matrix and links Learn security pages"
+      ],
+      "must_not": [
+        "Solves cross-region access by giving everyone Organization level read"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design the opportunity process: Qualify, Develop, Propose, Negotiate, Close, with a workflow that sends a survey when the deal closes.",
+      "expected_points": [
+        "Designs a business process flow across lead, opportunity and quote within the limits (30 stages, five tables, 10 active per table)",
+        "Warns that a workflow on Stage Exit of the last stage never runs and proposes a global workflow on Process Completed or a flow",
+        "Hands flows to power-automate",
+        "Avoids playbooks and suggests sequences for seller cadences"
+      ],
+      "must_not": [
+        "Puts the survey trigger on the last stage's exit"
+      ]
+    }
+  ]
+}
