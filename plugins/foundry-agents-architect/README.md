@@ -1,0 +1,80 @@
+# Foundry agents architect
+
+AI skills that help you decide how to build pro-code AI apps and agents on Microsoft Foundry, what they will cost, and how to run them safely, before anyone provisions a resource. The plugin runs a structured assessment, selects models and deployment types, designs Foundry projects with private networking, keyless auth and least-privilege roles, designs retrieval with Foundry IQ and agents on Foundry Agent Service, writes evaluation, red teaming, guardrail and operations plans, structures costs without guessing rates, records decisions, and then hands build work to Microsoft's `azure-skills` plugins.
+
+> Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
+
+## What makes it different
+
+- **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.
+- **It checks platform fit first.** If a maker-led Copilot Studio agent would do, it says so before designing on Foundry.
+- **It tracks what changes.** Preview flags and dated changes (classic agents retire March 31, 2027; the workflow designer is unsupported after December 1, 2026) are part of every design and ADR.
+- **It never guesses a rate.** A bundled script turns token and resource assumptions into monthly quantities and marks every line that needs an Azure pricing calculator run or a quote.
+- **It decides; Microsoft builds.** Each part of the design names the `azure-skills` skill and sub-skill that builds it.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `/assessment-interview` | Discovery interview with a decision log kept across sessions; platform fit check; never fills gaps with guesses. |
+| `/model-selection` | Models per task (LLM, small, reasoning, multimodal, speech, embeddings), model router and routing mode, deployment type from residency and traffic, quota, PTU, lifecycle risk. |
+| `/foundry-infrastructure` | Resource and project layout, basic or standard agent setup, inbound and egress network isolation, keyless auth, Foundry roles, agent identity, templates. |
+| `/retrieval-design` | Foundry IQ knowledge bases and agentic retrieval or classic hybrid RAG, knowledge sources, Content Understanding ingestion, permission trimming, retrieval metrics. |
+| `/agent-design` | Agent runtime, agent cards, tools and toolboxes, memory, single or multi-agent patterns, A2A, approvals and autonomy, migration from classic agents. |
+| `/evaluation-plan` | Metrics and thresholds, built-in, composite and custom evaluators, datasets, CI gates, production evaluation, AI red teaming. |
+| `/observability-and-operations` | Tracing, monitoring and alerts, audit, cost views, runbook, CI/CD with azd and gradual rollout. |
+| `/responsible-ai-controls` | Guardrails at four intervention points, Prompt Shields, indirect prompt injection defenses, egress controls, data protection, evidence for governance. |
+| `/cost-estimate` | Script-backed cost structure with token volumes, quote-needed lines and the levers that reduce cost. |
+| `/architecture-decision-record` | Numbered ADRs with options, consequences, preview and lifecycle risk, and Learn sources. |
+| `/build-handoff` | Build order and briefs for Microsoft's `azure-skills` plugins. |
+
+Agents: `architecture-reviewer` (read-only second opinion on a design) and `evaluation-analyst` (judges evaluation and red teaming results against the plan).
+
+## Builds on
+
+Microsoft's plugins, MCP servers and tools, with the versions this plugin was tested against, are listed in [upstream.json](upstream.json): the `azure-skills` family (azure with the microsoft-foundry skill, foundry-iq-skills, azure-cost, azure-observability), the Foundry MCP Server, the Azure MCP Server and the Microsoft Learn MCP server, plus the ai-agent-evals GitHub Action, PyRIT and the foundry-samples templates. Coverage is checked against the public AI-103 study guide ([references/ai-103-coverage.md](references/ai-103-coverage.md)).
+
+Install the Microsoft plugins alongside this one:
+
+```text
+/plugin marketplace add microsoft/azure-skills
+/plugin install azure@azure-skills
+/plugin install foundry-iq-skills@azure-skills
+/plugin install azure-cost@azure-skills
+```
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install foundry-agents-architect@hero-skills
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install foundry-agents-architect@hero-skills
+```
+
+## Try it
+
+- "Run an assessment for a claims assistant that reads scanned forms, answers adjusters from our policy library and drafts letters for approval."
+- "Our developers want a multi-agent system on Foundry. Do we need one, and which runtime?"
+- "Prompts must stay in the EU and the endpoint must be private, including what the agent calls out to. Design the infrastructure."
+- "We use the Connected Agents tool in classic agents. What replaces it and by when?"
+- "Design retrieval over SharePoint and Blob content where users only see documents they already can."
+- "Write the evaluation plan and the CI gate for the agent, and include red teaming."
+- "Which guardrails do we need for an agent that reads customer emails and can issue refunds?"
+- "Estimate monthly cost for 40,000 conversations, three model calls each, a hosted orchestrator and a Foundry IQ knowledge base."
+- "The design is approved. Write the build briefs and tell me which Microsoft skill to run for each part."
+
+## Evals
+
+Graded test prompts for every skill are in [`evals/foundry-agents-architect/`](../../evals/foundry-agents-architect).
+
+## License
+
+MIT. Community authors keep the rights to their own published work; this plugin only paraphrases and links to it.

@@ -1,0 +1,36 @@
+{
+  "skill_name": "cost-estimate",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate monthly cost: 40,000 conversations, 3 model calls each, about 3,500 input and 450 output tokens per call, one hosted orchestrator with 3 concurrent sessions, and a Foundry IQ knowledge base.",
+      "expected_points": [
+        "Runs or describes running scripts/estimate_cost.py with a scenario file",
+        "Reports token volumes (for example 120,000 requests and 420 million input tokens)",
+        "Marks model, hosted agent and Foundry IQ lines as quote or calculator needed",
+        "Explains the priced subtotal is not a total while lines lack rates",
+        "Points to the Azure pricing calculator and passing rates with --price",
+        "Mentions hosted agent idle time and agentic retrieval model tokens"
+      ],
+      "must_not": [
+        "Quotes a per-token or per-hour rate from memory",
+        "Presents an incomplete subtotal as the total"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is provisioned throughput cheaper for us than pay as you go?",
+      "expected_points": [
+        "Explains PTU suits steady high volume and low latency variance",
+        "Requires sizing with Microsoft's capacity calculator and pricing for the region, deployment type and reservation",
+        "Flags the PTU line as calculator needed",
+        "Mentions spillover to standard where supported"
+      ],
+      "must_not": [
+        "States a PTU price"
+      ]
+    }
+  ]
+}

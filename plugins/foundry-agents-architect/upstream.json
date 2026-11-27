@@ -1,0 +1,119 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins, MCP servers and tools this plugin hands build work to or grounds its guidance in. testedVersion is the version read from each plugin's .claude-plugin/plugin.json, npm or the latest GitHub release on checkedOn; hosted services have no version (null). The azure plugin's own .mcp.json pinned @azure/mcp 4.0.0-beta.7 on checkedOn while npm's latest tag was 4.0.0-beta.10. Re-run the evals in evals/foundry-agents-architect/ before raising a version.",
+  "plugins": [
+    {
+      "name": "azure",
+      "source": "microsoft/azure-skills",
+      "path": ".github/plugins/azure-skills",
+      "testedVersion": "1.2.133",
+      "license": "MIT",
+      "usedFor": "Building on Foundry: the microsoft-foundry skill (skill version 1.2.36) (projects, resources, private networking, model deployment, quota, RBAC, prompt, hosted and voice agents, toolboxes, evaluation, tracing, CI/CD, fine-tuning), plus azure-ai, azure-aigateway, azure-quotas, entra-agent-id, appinsights-instrumentation, azure-prepare and azure-deploy"
+    },
+    {
+      "name": "foundry-iq-skills",
+      "source": "microsoft/azure-skills",
+      "path": ".github/plugins/foundry-iq-skills",
+      "testedVersion": "0.3.2",
+      "license": "MIT",
+      "usedFor": "Foundry IQ (Azure AI Search) knowledge sources, knowledge bases, indexes, ingestion and retrieval quality"
+    },
+    {
+      "name": "azure-cost",
+      "source": "microsoft/azure-skills",
+      "path": ".github/plugins/azure-cost",
+      "testedVersion": "1.0.25",
+      "license": "MIT",
+      "usedFor": "Retail price lookups and cost forecasts (cost-estimation skill) for lines this plugin marks as quote or calculator needed"
+    },
+    {
+      "name": "azure-observability",
+      "source": "microsoft/azure-skills",
+      "path": ".github/plugins/azure-observability",
+      "testedVersion": "1.0.2",
+      "license": "MIT",
+      "usedFor": "Connecting and checking Azure Monitor and Application Insights telemetry"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Low-code agents in Copilot Studio when the assessment shows a maker-led build fits better (community companion in this marketplace)"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/fabric-powerbi-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Fabric data estates, Fabric IQ and Power BI semantic models that agents read from (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding every product, status, limit and price statement in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "foundry-mcp",
+      "source": "https://mcp.ai.azure.com",
+      "testedVersion": null,
+      "usedFor": "Foundry MCP Server (preview): read project connections, model deployments, agents, evaluation suites and datasets in a customer project with the signed-in user's Entra ID"
+    },
+    {
+      "name": "azure-mcp",
+      "source": "npm:@azure/mcp",
+      "testedVersion": "4.0.0-beta.10",
+      "usedFor": "Azure resource discovery used by the azure-skills plugins, including the foundry tool"
+    }
+  ],
+  "tools": [
+    {
+      "name": "ai-agent-evals",
+      "source": "microsoft/ai-agent-evals",
+      "testedVersion": "v3-beta",
+      "license": "MIT",
+      "usedFor": "GitHub Action (preview) that runs Foundry evaluators against an agent in CI/CD"
+    },
+    {
+      "name": "PyRIT",
+      "source": "microsoft/PyRIT",
+      "testedVersion": "v1.2.1",
+      "license": "MIT",
+      "usedFor": "Open-source framework behind the AI Red Teaming Agent"
+    },
+    {
+      "name": "foundry-samples",
+      "source": "microsoft-foundry/foundry-samples",
+      "testedVersion": null,
+      "license": "MIT",
+      "usedFor": "Bicep and Terraform templates for network-secured Foundry and Agent Service setups (for example 15-private-network-standard-agent-setup, 18-managed-virtual-network)"
+    },
+    {
+      "name": "azd ai extensions",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/install-cli-foundry-extensions",
+      "testedVersion": null,
+      "usedFor": "azd ai agent init, deploy, invoke and azd pipeline config for hosted agent CI/CD"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "author": "Victor Dantas",
+      "license": "MIT"
+    },
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}

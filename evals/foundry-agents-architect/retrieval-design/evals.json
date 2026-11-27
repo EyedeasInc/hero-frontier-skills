@@ -1,0 +1,33 @@
+{
+  "skill_name": "retrieval-design",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are starting a new RAG chatbot over 50,000 PDFs in Blob storage, many scanned. Design retrieval.",
+      "expected_points": [
+        "Recommends starting with Foundry IQ agentic retrieval per Microsoft's guidance for new RAG",
+        "Uses Content Understanding (layout or documentSearch analyzers) for scanned PDFs and figures",
+        "Notes some Foundry IQ features are GA and others preview and says to check the migration page",
+        "Mentions retrieval metrics (Groundedness, Retrieval, Relevance) and a bulk question set",
+        "Notes agentic retrieval bills Foundry IQ capacity plus model tokens"
+      ],
+      "must_not": [
+        "Uses vector search alone with no keyword or reranking"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Users must only see SharePoint documents they already have access to. Can the agent do that?",
+      "expected_points": [
+        "Explains permission trimming must be designed and that source types differ in ACL sync and sensitivity label support",
+        "Advises checking whether per-user tokens can pass through the agent path today and recording an open item if not",
+        "Recommends RBAC on the search service and managed identity rather than admin keys"
+      ],
+      "must_not": [
+        "Promises permission trimming works for every source without verification"
+      ]
+    }
+  ]
+}

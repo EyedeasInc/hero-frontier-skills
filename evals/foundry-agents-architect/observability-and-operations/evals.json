@@ -1,0 +1,48 @@
+{
+  "skill_name": "observability-and-operations",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up tracing and monitoring for our prompt agents and a LangGraph agent we run on our own servers.",
+      "expected_points": [
+        "Connects Application Insights to the Foundry project for server-side traces of prompt agents",
+        "Registers the external agent and sends OpenTelemetry traces following the generative AI semantic conventions",
+        "Defines alerts with owners for success rate, latency, token spikes and throttling",
+        "Addresses retention and access for traces that may hold personal data"
+      ],
+      "must_not": [
+        "Says Foundry traces external agents without instrumentation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Design CI/CD for our hosted agent on GitHub with dev, test and prod.",
+      "expected_points": [
+        "Uses azd (azd ai agent init, provision, deploy) and azd pipeline config with OIDC",
+        "States CI identity roles: Foundry User plus Contributor for code deployment",
+        "Promotes the same commit through environments with approvals",
+        "Gates on evaluations and a smoke test",
+        "Rolls out a new version gradually with the option to route traffic back",
+        "Separates platform and application pipelines"
+      ],
+      "must_not": [
+        "Stores a long-lived client secret when OIDC is available"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The Foundry portal shows our agent costs $300 a month but Finance says the bill is much higher. Why?",
+      "expected_points": [
+        "Explains agent cost in the portal covers model calls only during preview",
+        "Lists tools, hosted agent compute and dependent resources billed on their own meters",
+        "Notes provisioned throughput reservations do not appear on Foundry cost pages",
+        "Recommends Azure Cost Management for reconciliation"
+      ],
+      "must_not": [
+        "Says the portal figure is the full bill"
+      ]
+    }
+  ]
+}

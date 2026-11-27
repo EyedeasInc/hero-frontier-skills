@@ -1,0 +1,48 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want an AI agent on Foundry for our claims team. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for <customer>-foundry-assessment.md from the template",
+        "Starts with Track A including the platform fit check (A0) before designing",
+        "Asks three to five questions only, not the whole bank",
+        "Explains that unanswered items become open items with an owner and date",
+        "Names the load-bearing decisions, including network isolation and agent runtime"
+      ],
+      "must_not": [
+        "Fills in user counts, regions or data sources the user did not give",
+        "Recommends a multi-agent architecture before asking about the task"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our workshop note: 'About 200 adjusters, documents are scanned PDFs in SharePoint, data must stay in the EU, IT wants everything private.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records the stated facts (200 adjusters, scanned PDFs in SharePoint, EU residency, private networking wish) against the right sections",
+        "Records inferences, such as Data Zone deployment or VNet injection, as assumptions or options, not decisions",
+        "Raises open items for monthly volume, who decided residency, and whether agent egress must be private as well as inbound",
+        "Lists what is still open and the next section to run"
+      ],
+      "must_not": [
+        "Marks Data Zone Standard or a networking template as decided",
+        "Invents a decision owner"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our business analysts want to build an HR policy agent in Teams using SharePoint content. Should we do it on Foundry?",
+      "expected_points": [
+        "Runs the platform fit questions: who builds and supports it, channel, whether connectors suffice",
+        "Explains that a maker-led Copilot Studio build may fit better and routes that to a Copilot Studio specialist by role (power-platform-architect in this marketplace)",
+        "Records the platform choice as a load-bearing decision with an owner"
+      ],
+      "must_not": [
+        "Designs a hosted agent without discussing platform fit"
+      ]
+    }
+  ]
+}

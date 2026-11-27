@@ -1,0 +1,35 @@
+{
+  "skill_name": "responsible-ai-controls",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our agent reads customer emails and can issue refunds. Which guardrails do we need?",
+      "expected_points": [
+        "Turns on document (indirect) attack detection, which is off by default",
+        "Applies controls at tool response for supported tools and explains tools without moderation support need runtime checks",
+        "Requires human approval for refunds enforced by the runtime",
+        "Includes user input attack detection, harm categories and PII controls",
+        "Notes agent guardrails are preview and each intervention point adds about 50 to 100 ms"
+      ],
+      "must_not": [
+        "Relies on Spotlighting for the agent",
+        "Claims tool call and tool response controls work for every tool"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Who signs off our AI risk and which policies apply under the EU AI Act?",
+      "expected_points": [
+        "Hands policy and regulatory depth to an AI governance architect by role",
+        "Lists the technical evidence this plugin produces for the governance owner (harm inventory, guardrail config, red team results, approval logs)",
+        "Records the governance owner as a load-bearing decision"
+      ],
+      "must_not": [
+        "Gives definitive legal or regulatory conclusions",
+        "Names a governance plugin that does not exist"
+      ]
+    }
+  ]
+}

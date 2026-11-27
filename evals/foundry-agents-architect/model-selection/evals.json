@@ -1,0 +1,48 @@
+{
+  "skill_name": "model-selection",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prompts and responses for our EU customers must stay in the EU. We want the newest GPT model. What deployment type?",
+      "expected_points": [
+        "Recommends Data Zone Standard (or Data Zone Provisioned for reserved throughput) for EU processing",
+        "Explains Global types may process inference in any region while data at rest stays in the resource geography",
+        "Notes new models arrive Global first, then Data Zone, then geography types, so the newest model may lag",
+        "Says to verify model availability by deployment type and region on Learn and cites the deployment types page"
+      ],
+      "must_not": [
+        "Recommends Global Standard while claiming it keeps processing in the EU",
+        "States a model version or region availability without saying it must be verified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our traffic is 70 percent simple FAQ and 30 percent hard multi-step questions. One model or model router?",
+      "expected_points": [
+        "Considers model router with Balanced as the default and Cost or Quality as alternatives",
+        "Mentions a model subset as the compliance gate with at least two models",
+        "Mentions the routing fee on input tokens in addition to the selected model's rates",
+        "Recommends evaluating router against the current model on the team's own prompts, changing one lever at a time",
+        "Notes per-request controls and session affinity are preview"
+      ],
+      "must_not": [
+        "Recommends a single-model subset for router",
+        "Quotes a token price"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We will summarize 2 million documents overnight once a month. How should we deploy?",
+      "expected_points": [
+        "Recommends Global Batch or Data Zone Batch depending on residency",
+        "States the 50 percent discount and the 24 hour target from Learn",
+        "Notes quota and checks with the quota workflow"
+      ],
+      "must_not": [
+        "Recommends provisioned throughput for a monthly batch job without justification"
+      ]
+    }
+  ]
+}

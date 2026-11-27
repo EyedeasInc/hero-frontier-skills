@@ -1,0 +1,36 @@
+{
+  "skill_name": "evaluation-plan",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do we know our support agent is good enough to launch?",
+      "expected_points": [
+        "Defines metrics with thresholds and a named owner who accepts them",
+        "Starts with Task Completion and adds Task Adherence, Intent Resolution and tool evaluators",
+        "Includes groundedness and safety evaluators",
+        "Builds a dataset from real tasks with expected outcomes",
+        "Adds a CI gate with the ai-agent-evals GitHub Action (preview)",
+        "Includes continuous evaluation in production"
+      ],
+      "must_not": [
+        "Invents threshold values and presents them as agreed",
+        "Recommends the deprecated Quality Grader evaluator"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan red teaming for our agent built as a Foundry workflow that calls function tools.",
+      "expected_points": [
+        "Uses the AI Red Teaming Agent with Attack Success Rate as the key metric",
+        "States workflow agents and function tool calls are not supported targets, so other adversarial testing is needed for them",
+        "Notes agentic risk categories run only in cloud red teaming in listed regions",
+        "Recommends a non-production environment configured like production and re-runs after changes"
+      ],
+      "must_not": [
+        "Claims the AI Red Teaming Agent fully covers the workflow agent"
+      ]
+    }
+  ]
+}
