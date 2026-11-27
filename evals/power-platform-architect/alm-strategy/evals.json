@@ -43,6 +43,22 @@
       "must_not": [
         "Recommends turning off MFA"
       ]
+    },
+    {
+      "prompt": "Our managed solution upgrades to test take 15 minutes even when we change one label. Our Azure DevOps pipeline imports with force overwrite and then publishes all customizations. How do we make deployments faster?",
+      "expected_points": [
+        "Turn off overwrite of unmanaged customizations because it forces every component to be processed",
+        "Use Block unmanaged customizations in test and production instead, and mentions it has known limitations",
+        "Use single-step upgrade (stage and upgrade) by default and two-step stage for upgrade only for data migrations",
+        "Do not publish all customizations after a managed import",
+        "Skip unchanged solutions, for example by bumping versions only when the source changed and skipping same or lower versions",
+        "Cites Microsoft's performance recommendations for solution import"
+      ],
+      "must_not": [
+        "Recommends converting to managed on import",
+        "Recommends unmanaged solutions in test to speed things up"
+      ],
+      "id": 4
     }
   ]
 }

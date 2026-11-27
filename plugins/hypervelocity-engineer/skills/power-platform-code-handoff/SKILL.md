@@ -47,6 +47,10 @@ The Dataverse plugin's Learn page lists the install command for each client (for
 
 ## 3. Repository context for Power Platform
 
+Keep the whole solution in one monorepo: solution source, plug-ins, PCF controls, the code app, configuration data and pipelines. Tomas Prokop's code-first and AI-assisted full stack workshops make the point that a single repository lets the agent see every layer it changes, and lets specifications written for people double as context for the agent (credited in `../../references/community-credits.md`).
+
+Put validation and security-sensitive business rules on the server (plug-ins or custom APIs), not only in the code app or a canvas formula. Client checks improve the experience but can be bypassed; server logic runs inside the Dataverse transaction. Prokop stresses this in his full stack sessions, and it is the boundary to review hardest when an agent writes both sides.
+
 Add path instructions (see `repo-context`, and `../repo-context/assets/path-instructions.example.md` for plug-ins):
 
 - `src/Plugins/**`: stateless plug-ins, tracing, no environment constants, unit tests without a live org.
@@ -64,7 +68,16 @@ Add path instructions (see `repo-context`, and `../repo-context/assets/path-inst
 
 ## 5. ALM path
 
-Development environment (agent and developers) to Git (pull request with `quality-gates`) to build (pack the solution, run plug-in and PCF tests) to test and production through Pipelines in Power Platform or GitHub Actions with managed solutions. Managed environments licensing rules apply to every user of a managed environment; that is the architect's call, already in the brief.
+Development environment (agent and developers) to Git (pull request with `quality-gates`) to build (pack the solution, run plug-in and PCF tests) to test and production through Pipelines in Power Platform or GitHub Actions with managed solutions.
+
+Patterns from the public agentic Power Platform development lab that NETWORG publishes ([TALXIS/lab](https://github.com/TALXIS/lab), with Tomas Prokop as its main contributor) that fit this path:
+
+- Branch protection from day one, so every change, including the agent's, reaches `main` through a pull request with a build check.
+- Development and test environments that the repository can recreate, so the agent works against a disposable environment rather than a shared one.
+- GitHub Actions deployments that sign in with OpenID Connect federated credentials instead of a stored client secret. Microsoft documents the setup in [OIDC/FIC authentication with GitHub Actions for Power Platform](https://learn.microsoft.com/power-platform/alm/tutorials/github-actions-oidc-fic).
+- Configuration data moved with the solution, and plug-in unit tests (with an in-memory Dataverse fake) plus behavior-level UI tests as separate pipeline stages.
+
+Optional community tooling: NETWORG's open source TALXIS DevKit CLI ([TALXIS/tools-cli](https://github.com/TALXIS/tools-cli), MIT), led by Prokop, scaffolds Dataverse components locally so an agent does not round-trip every change through a live environment, and runs Package Deployer and the Configuration Migration Tool on Linux and macOS. Its README says it is still in development and not ready for production, so treat it as an option to evaluate, not a default; Microsoft's `pac` CLI and plugins remain the baseline. Managed environments licensing rules apply to every user of a managed environment; that is the architect's call, already in the brief.
 
 ## 6. Hand back
 

@@ -134,7 +134,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot when a component is built in code: code apps, PCF, Dataverse plug-ins (community companion in this marketplace)"
     },

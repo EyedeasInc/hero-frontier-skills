@@ -56,7 +56,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Upstream architecture decisions, licensing, environments and ALM that a code build handoff starts from (community companion in this marketplace)"
     }

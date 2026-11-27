@@ -28,6 +28,21 @@
       "must_not": [
         "Approves the merge because checks are green"
       ]
+    },
+    {
+      "prompt": "Copilot writes most of our Power Apps code now and the unit tests it adds always pass. How should we gate UI behavior for our model-driven and canvas apps?",
+      "expected_points": [
+        "Behavior-level UI tests on top of unit tests, because agent-written unit tests can pass without proving the behavior",
+        "Agent with the Playwright MCP server explores the app and drafts scenarios (for example Gherkin) for a person to approve",
+        "Generated Playwright tests run in the pipeline without a model, so results are repeatable",
+        "Points to Microsoft's Power Platform Playwright samples and notes Test Engine is deprecated or to check current guidance",
+        "Human review of generated tests and of agent-proposed fixes"
+      ],
+      "must_not": [
+        "Lets the model decide pass or fail at run time in CI",
+        "Recommends deleting or skipping failing tests to get green"
+      ],
+      "id": 3
     }
   ]
 }
