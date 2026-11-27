@@ -18,10 +18,11 @@ What it computes:
     Microsoft 365 Copilot exemptions.
 
 Prices come from pricing.json next to this script. Microsoft Learn publishes
-no list prices for finance and operations user licenses, so those prices are
-null until you pass the customer's quote with --price. --use-pricing-page fills
-the gaps with the informational figures shown on Microsoft's product pricing
-pages, and labels every such line. The script never invents a price: a line
+no list prices for finance and operations user licenses; base licenses use the
+US list prices shown on Microsoft's product pricing pages, which say they are
+informational, and every such line is labelled "pricing page reference". The
+customer's quote, passed with --price, overrides them. --use-pricing-page is
+kept for older scenarios and changes nothing now that items hold the prices. The script never invents a price: a line
 without a price is excluded from the total and the total is marked incomplete.
 """
 import argparse
@@ -339,12 +340,15 @@ def main():
         ap.error("pass a scenario file, or --example to see one")
     pricing = load_pricing()
     used_reference = set()
-    if args.use_pricing_page:
-        for k, ref in pricing["reference_prices"].items():
-            if isinstance(ref, dict) and k in pricing["items"] and pricing["items"][k]["price"] is None:
-                pricing["items"][k]["price"] = float(ref["price"])
-                pricing["items"][k]["source"] = ref["source"]
-                used_reference.add(k)
+    for k, ref in pricing["reference_prices"].items():
+        if not isinstance(ref, dict) or k not in pricing["items"]:
+            continue
+        item = pricing["items"][k]
+        if item["price"] is None and args.use_pricing_page:
+            item["price"] = float(ref["price"])
+            item["source"] = ref["source"]
+        if item["price"] is not None and float(item["price"]) == float(ref["price"]):
+            used_reference.add(k)
     for kv in args.price:
         if "=" not in kv:
             sys.exit("Use --price key=value")

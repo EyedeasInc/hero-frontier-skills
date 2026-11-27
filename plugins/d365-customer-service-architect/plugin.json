@@ -1,6 +1,6 @@
 {
   "name": "d365-customer-service-architect",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Dynamics 365 Customer Service and Contact Center solution architect: an assessment interview with a decision log that never invents answers, solution fit (Customer Service Professional, Enterprise or Premium, Contact Center, or a custom Power Apps build), licensing estimates from Microsoft published list prices that ask for a quote where none is published, unified routing and channel design (chat, voice, digital messaging), case, SLA, entitlement and knowledge design, Copilot in Customer Service and Copilot Studio agents for self service, architecture decision records, and build handoff to Microsoft's official plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

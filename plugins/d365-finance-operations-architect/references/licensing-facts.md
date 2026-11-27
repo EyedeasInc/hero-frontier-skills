@@ -6,11 +6,11 @@ The authoritative long-form sources are the [Dynamics 365 Licensing Guide](https
 
 ## Prices: what is published and what needs a quote
 
-Microsoft Learn publishes no list prices for Dynamics 365 finance and operations licenses. Microsoft's product pricing pages on microsoft.com show some per user figures, and each of those pages says the prices are for informational purposes only, may vary by country, region and currency, and that the actual price is shown at checkout. Treat them as reference figures, label them as such, and replace them with the customer's quote before anyone budgets.
+Microsoft Learn publishes no list prices for Dynamics 365 finance and operations licenses. Microsoft's product pricing pages on microsoft.com show some per user figures, and each of those pages says the prices are for informational purposes only, may vary by country, region and currency, and that the actual price is shown at checkout. `pricing.json` holds them as US list prices and the calculator uses them by default, marked "pricing page reference". Label them as such, and replace them with the customer's quote before anyone budgets.
 
 | License | Reference figure | Where it is shown | Status in the calculator |
 |---|---|---|---|
-| Dynamics 365 Finance | $210 per user per month, paid yearly | [Finance pricing page](https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing) | Quote needed; reference figure used only with `--use-pricing-page` |
+| Dynamics 365 Finance | $210 per user per month, paid yearly | [Finance pricing page](https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing) | US list price, used by default and labelled; a quote overrides it |
 | Dynamics 365 Finance Premium | $300 per user per month, paid yearly, includes 1,000 Copilot Credits per user per month | Same page | Same |
 | Dynamics 365 Supply Chain Management | $210 per user per month, paid yearly | [Supply Chain Management pricing page](https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing) | Same |
 | Dynamics 365 Supply Chain Management Premium | $300 per user per month, paid yearly, includes 1,000 Copilot Credits per user per month | Same page | Same |

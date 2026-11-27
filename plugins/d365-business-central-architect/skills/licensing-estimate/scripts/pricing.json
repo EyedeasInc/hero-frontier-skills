@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-11-27",
   "currency": "USD",
-  "note": "items holds only prices Microsoft Learn publishes, so they match every other pricing.json in this repository (the validator checks shared SKUs). A null price means Learn publishes none: pass the customer's CSP quote with --price sku=value. published_list_prices holds the figures on Microsoft's Business Central pricing page, which Microsoft labels informational; the calculator shows them only as an indicative line and never as a quote.",
+  "note": "items holds Microsoft Learn prices and the US list prices from Microsoft's pricing pages, keyed and priced exactly as in every other pricing.json in this repository (the validator checks shared SKUs). Business Central user prices come from Microsoft's Business Central pricing page, which Microsoft labels informational; the calculator labels them and the customer's CSP quote, passed with --price sku=value, overrides them. A null price means Microsoft publishes none. published_list_prices keeps a copy of the pricing page figures.",
   "items": {
     "business_central_essentials": {
       "label": "Business Central Essentials",

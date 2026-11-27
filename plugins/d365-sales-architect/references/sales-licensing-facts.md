@@ -8,7 +8,7 @@ The authoritative source for use rights is the [Dynamics 365 Licensing Guide](ht
 
 | License | Price | Where it is published | How this plugin uses it |
 |---|---|---|---|
-| Sales Professional | $65 per user per month, paid yearly | Microsoft's [Sales pricing page](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), with the caveat that prices may not reflect the actual list price for every currency, country or region | Quote needed by default; shown only with `--use-pricing-page`, labelled |
+| Sales Professional | $65 per user per month, paid yearly | Microsoft's [Sales pricing page](https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing), with the caveat that prices may not reflect the actual list price for every currency, country or region | US list price in `pricing.json`, labelled with the caveat; a quote overrides it |
 | Sales Enterprise | $105 per user per month, paid yearly | Same page | Same |
 | Sales Premium | $150 per user per month, paid yearly; the page says it includes 1,000 Copilot Credits per user per month | Same page | Same; the included credits are offset in the Copilot Credit estimate and flagged for confirmation |
 | Microsoft Relationship Sales | Not published; 10-seat minimum, contact sales | Same page; Learn says it is not available for direct purchase ([Buy Dynamics 365 Sales](https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales)) | Quote needed |

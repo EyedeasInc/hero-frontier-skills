@@ -7,7 +7,7 @@ AI skills that help you decide how to serve a sales organization with Dynamics 3
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.
-- **It never guesses a price.** Microsoft Learn does not publish Dynamics 365 Sales prices, so the calculator says "quote needed" until you supply a quote, or shows Microsoft's pricing page figures only when you ask, with Microsoft's caveat attached. Power Apps and Copilot Credit prices come from Learn with the date checked.
+- **It never guesses a price.** Sales seats use the US list prices from Microsoft's Sales pricing page, labelled with Microsoft's caveat, and your quote always overrides them; prices Microsoft does not publish say "quote needed" until you supply a quote. Power Apps and Copilot Credit prices come from Learn with the date checked.
 - **It knows what each tier really includes.** Forecasting, sequences, predictive scoring, conversation intelligence, relationship insights and Sales agent access are checked per persona, along with Team Members limits and restricted tables.
 - **It tracks deprecations.** The Sales Close Agent, the Sales Hub Dialer, playbooks, forecast snapshots, outbound marketing and other retired paths are flagged with dates and replacements.
 

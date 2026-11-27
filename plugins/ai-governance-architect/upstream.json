@@ -38,7 +38,7 @@
       "name": "frontier-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/frontier-engineer",
-      "testedVersion": "0.2.1",
+      "testedVersion": "0.2.2",
       "license": "MIT",
       "usedFor": "Executive framing, solution selection and the board brief that an AI governance program sits inside (community companion in this marketplace)"
     },

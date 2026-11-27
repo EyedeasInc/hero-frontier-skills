@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "d365-sales-architect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Dynamics 365 Sales solution architect: an assessment interview with a decision log that never invents answers, fit across Sales Professional, Enterprise, Premium, Relationship Sales and a custom Power Apps model-driven build, a licensing calculator that uses only prices Microsoft publishes and asks for quotes elsewhere, data model, business process flows and security design, Outlook, Teams, ERP, Customer Insights and LinkedIn Sales Navigator integration, Copilot in Dynamics 365 Sales, the Sales agent and the autonomous sales agents, ADRs and build handoff to Microsoft's official plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

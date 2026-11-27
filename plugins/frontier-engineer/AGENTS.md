@@ -21,7 +21,7 @@ Supporting AI skills, used when the work needs them:
 
 ## Rules for this plugin
 
-- **Never invent answers, numbers or prices.** Unknowns become open items with owners. Prices Learn does not publish come from the customer's quote, and estimates stay marked incomplete until they arrive.
+- **Never invent answers, numbers or prices.** Unknowns become open items with owners. Prices Microsoft does not publish come from the customer's quote, and estimates stay marked incomplete until they arrive.
 - **Microsoft Learn wins.** Ground product, limit, lifecycle and licensing statements in Learn (Microsoft Learn MCP server when available) and cite URLs with the date checked. When community advice differs, follow Learn and say so.
 - **Hand depth to the Hero specialists.** All 15 other plugins in this marketplace are listed in `references/product-map.md`. Stay at decision level only where none covers the line (Azure outside Foundry, Microsoft 365 workloads outside Copilot today), and flag what a specialist should validate.
 - **Paraphrase and credit** community material in `references/community-credits.md`. Never paste text from blogs, books or courses.

@@ -70,7 +70,7 @@
       "name": "ai-governance-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/ai-governance-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Agent governance, agent identity, Purview data security and responsible AI review (community companion in this marketplace)"
     },

@@ -62,7 +62,7 @@
       "name": "ai-governance-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/ai-governance-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Governance, security, Responsible AI, Agent 365, Purview and audit depth for agents this plugin designs (community companion in this marketplace)"
     },
@@ -86,7 +86,7 @@
       "name": "d365-sales-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-sales-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot in Dynamics 365 Sales and the sales agents (community companion in this marketplace)"
     },
@@ -94,7 +94,7 @@
       "name": "d365-customer-service-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-customer-service-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Copilot in Dynamics 365 Customer Service and the service agents (community companion in this marketplace)"
     },
@@ -102,7 +102,7 @@
       "name": "d365-field-service-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-field-service-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Copilot in Dynamics 365 Field Service and its agents (community companion in this marketplace)"
     },
@@ -110,7 +110,7 @@
       "name": "d365-project-operations-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-project-operations-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Copilot in Dynamics 365 Project Operations and its agents (community companion in this marketplace)"
     },
@@ -118,7 +118,7 @@
       "name": "d365-finance-operations-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-finance-operations-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot and ERP agents in Dynamics 365 finance and operations apps (community companion in this marketplace)"
     },
@@ -134,7 +134,7 @@
       "name": "d365-business-central-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-business-central-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot and agents in Business Central (community companion in this marketplace)"
     }

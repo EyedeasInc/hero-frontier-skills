@@ -77,7 +77,7 @@ python3 scripts/roi_tco.py model.json --price m365_copilot=<quoted price> --json
 python3 scripts/roi_tco.py --list                      # SKUs readable from pricing.json
 ```
 
-The script reads `../estimate-licensing/scripts/pricing.json` and never edits it. A cost line takes its price from the model (with a `source`), from `--price` (marked as a customer quote) or from `pricing.json`. Lines with `quote_needed: true`, or SKUs whose Learn price is null, are excluded and the option is marked incomplete: its ROI and payback are upper bounds until the quote arrives. `already_owned: true` records an owned license at zero incremental cost. Benefit lines without an owner or source are flagged as unvalidated.
+The script reads `../estimate-licensing/scripts/pricing.json` and never edits it. A cost line takes its price from the model (with a `source`), from `--price` (marked as a customer quote) or from `pricing.json`. Lines with `quote_needed: true`, or SKUs whose price is null in `pricing.json`, are excluded and the option is marked incomplete: its ROI and payback are upper bounds until the quote arrives. `already_owned: true` records an owned license at zero incremental cost. Benefit lines without an owner or source are flagged as unvalidated.
 
 ## Output
 

@@ -12,7 +12,7 @@ Read `references/sales-licensing-facts.md` and `skills/licensing-estimate/SKILL.
 ## Method
 
 1. Find or build the scenario JSON. `python3 skills/licensing-estimate/scripts/calc_sales_licensing.py --example` shows the format. Every input must come from the user or the assessment; if one is missing, list it and stop, or run with a clearly labelled assumption only if the caller says to.
-2. Run the calculator. Pass quoted prices with `--price key=value`. Use `--use-pricing-page` only if the caller asks for Microsoft's pricing page figures, and keep the label. Never type a price that is not in `pricing.json`, the pricing page reference or a quote.
+2. Run the calculator. Pass quoted prices with `--price key=value`. Sales seats use the US list prices from Microsoft's Sales pricing page in `pricing.json`; keep the list price label and say a quote overrides them. Never type a price that is not in `pricing.json` or a quote.
 3. Check `pricing.json` `checkedOn`. If it is more than 90 days old, say so at the top of the report.
 4. Walk through every rule in "Rules that change designs" in `sales-licensing-facts.md` and state, for this scenario, whether it applies and what it changes.
 5. If you are reviewing an existing quote, compare it line by line with the calculator and explain each difference (discount, different tier, missing Team Members or LinkedIn lines, agent credits, or an error).

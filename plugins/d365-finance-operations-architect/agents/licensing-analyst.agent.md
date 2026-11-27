@@ -12,7 +12,7 @@ Read `references/licensing-facts.md` and `skills/licensing-estimate/SKILL.md` in
 ## Method
 
 1. Find or build the scenario JSON. `python3 skills/licensing-estimate/scripts/calc_fo_licensing.py --example` shows the format. Every input comes from the user or the assessment; if one is missing, list it and stop, or run with a clearly labelled assumption only if the caller says to.
-2. Run the calculator. Pass quoted prices with `--price key=value`. Use `--use-pricing-page` only when the caller wants an early order of magnitude, and say that those figures are informational.
+2. Run the calculator. Pass quoted prices with `--price key=value`. Base license lines use the US list prices from Microsoft's pricing pages by default; say those figures are informational and that the quote overrides them.
 3. Check `pricing.json` `checkedOn`; if it is more than 90 days old, say so at the top.
 4. Walk through every rule in "Rules that catch people out" in `licensing-facts.md` and state whether it applies and what it changes. Pay most attention to personas that span apps (base choice and attach count) and to light personas (could a role hold a write privilege?).
 5. Reviewing a quote: compare line by line with the calculator and explain each difference (discount, different base choice, missing attach, Premium versus standard, capacity add-ons, or an error).

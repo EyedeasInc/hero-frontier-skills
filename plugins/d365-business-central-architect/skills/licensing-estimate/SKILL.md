@@ -12,7 +12,7 @@ metadata:
 Turn the user and solution design into a licensing estimate the customer and the CSP partner can check. Three rules come before anything else:
 
 1. **Never quote a price from memory.** Run `scripts/calc_bc_licensing.py`. It reads `scripts/pricing.json`, which records the date checked and a source URL for every figure. If the date is more than three months old, re-check the sources (use the Microsoft Learn MCP tools when available) and update the file first.
-2. **Keep three kinds of price apart.** Learn prices (Copilot Credits pay-as-you-go, Power Apps Premium, Power Automate Premium) are used directly. The Business Central user prices on Microsoft's pricing page are informational by Microsoft's own statement, so the calculator shows them only in a separate indicative total. Everything else (Device, Additional Environment Add-on, database capacity, Copilot Studio packs, Power BI Pro, and the real user prices) comes from the customer's CSP quote with `--price sku=value`.
+2. **Keep three kinds of price apart.** Learn prices (Copilot Credits pay-as-you-go, Power Apps Premium, Power Automate Premium) are used directly. Business Central Essentials ($80), Premium ($110) and Team Member ($8) per user per month, paid yearly, and the Copilot Studio capacity pack ($200) are US list prices from Microsoft's pricing pages; the calculator uses them, and Microsoft calls the Business Central figures informational, so label them as list prices and say the CSP quote overrides them. Everything else (Device, Additional Environment Add-on, database capacity, Power BI Pro, and the negotiated user prices) comes from the customer's CSP quote with `--price sku=value`.
 3. **Business Central is sold only through CSP partners.** The quote from the partner is the price. Say so in every estimate.
 
 ## Steps
@@ -42,7 +42,7 @@ To check what users hold today in an existing tenant, the **User Details** page 
 
 ## Output format
 
-1. One sentence: the monthly and annual totals at Learn and quoted prices, the indicative total if the pricing page figures were used, and that it is an estimate, not a quote.
+1. One sentence: the monthly and annual totals at list and quoted prices, which lines still need the CSP quote, and that it is an estimate, not a quote.
 2. The calculator's table.
 3. **Choices that drive the number:** edition per company, Team Member versus full users, devices, environments, storage, agent volumes.
 4. **Rules checked:** each rule above with its result.

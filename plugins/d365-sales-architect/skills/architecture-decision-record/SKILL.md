@@ -28,7 +28,7 @@ An ADR captures one decision that is expensive to reverse, why it was made, and 
    - Context: the requirement and constraints, quoting assessment IDs (for example A2, D-3, O-5).
    - Options: at least two real options, including the rejected one, with trade-offs in business terms (cost per seller, time to value, what sellers gain or lose, maintenance).
    - Decision: one unambiguous sentence.
-   - Consequences: licensing and cost, security, ALM, seller adoption, Copilot and credits, support, exit cost. For license decisions include the calculator output (`licensing-estimate`) and note which prices are quotes, pricing page figures or missing.
+   - Consequences: licensing and cost, security, ALM, seller adoption, Copilot and credits, support, exit cost. For license decisions include the calculator output (`licensing-estimate`) and note which prices are customer quotes, US list prices or missing.
    - Sources: Microsoft Learn pages with the date checked; community sources credited by name.
 4. **Status values:** Proposed, Accepted, Superseded by ADR-nnn, Deprecated. When a decision changes, write a new ADR that supersedes the old one.
 5. **Update the index** `adr/README.md` (create it if missing): number, title, status, date, owner.

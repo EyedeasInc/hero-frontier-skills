@@ -118,7 +118,7 @@
       "name": "ai-governance-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/ai-governance-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Depth on AI governance and security: Agent 365, Entra Agent ID, Purview, Defender, responsible AI review (community companion in this marketplace)"
     },
@@ -134,7 +134,7 @@
       "name": "d365-sales-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-sales-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Sales (community companion in this marketplace)"
     },
@@ -142,7 +142,7 @@
       "name": "d365-customer-service-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-customer-service-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Customer Service and Contact Center (community companion in this marketplace)"
     },
@@ -150,7 +150,7 @@
       "name": "d365-field-service-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-field-service-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Field Service (community companion in this marketplace)"
     },
@@ -158,7 +158,7 @@
       "name": "d365-project-operations-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-project-operations-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Project Operations (community companion in this marketplace)"
     },
@@ -166,7 +166,7 @@
       "name": "d365-finance-operations-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-finance-operations-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Finance, Supply Chain Management and Commerce (community companion in this marketplace)"
     },
@@ -182,7 +182,7 @@
       "name": "d365-business-central-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-business-central-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Business Central (community companion in this marketplace)"
     }

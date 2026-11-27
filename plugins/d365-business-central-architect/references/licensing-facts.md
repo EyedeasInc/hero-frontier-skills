@@ -25,7 +25,7 @@ When a user holds more than one license, the greater use rights win. Source: [Ac
 
 | Item | Published price | Where | Status |
 |---|---|---|---|
-| Business Central Essentials | $80.00 per user/month, paid yearly | [Business Central pricing](https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing) | Microsoft states the page is informational and may not reflect the actual list price; actual price at checkout or from the CSP partner. Learn publishes no price. |
+| Business Central Essentials | $80.00 per user/month, paid yearly | [Business Central pricing](https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing) | US list price used by the calculator. Microsoft states the page is informational and may not reflect the actual list price; actual price at checkout or from the CSP partner, whose quote overrides it. Learn publishes no price. |
 | Business Central Premium | $110.00 per user/month, paid yearly | same | same |
 | Business Central Team Members | $8.00 per user/month, paid yearly | same | same |
 | Device | Not published | | Customer quote |
@@ -34,7 +34,7 @@ When a user holds more than one license, the greater use rights win. Source: [Ac
 | Copilot Credits, pay-as-you-go | $0.01 per Copilot Credit | [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) | Learn |
 | Copilot Studio capacity pack (25,000 Copilot Credits) | $200 per pack per month | | [Copilot Studio pricing](https://www.microsoft.com/en-us/copilot/pricing/copilot-studio), US list price checked 2026-11-27; a quote overrides it |
 
-The calculator keeps Learn-only prices in `items` (identical to the other plugins in this repository, so Business Central user prices there are `null`) and the pricing page figures in `published_list_prices`, labeled as indicative. A CSP quote always replaces them.
+The calculator holds the Business Central user prices in `items` as US list prices (identical to the other plugins in this repository that share the keys), keeps a copy in `published_list_prices`, and labels them as informational list prices. A CSP quote always replaces them.
 
 ## Environments and storage
 

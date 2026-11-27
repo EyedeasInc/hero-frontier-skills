@@ -54,7 +54,7 @@ Run this comparison when the customer asks for it or when cost per seller is the
 
 | Factor | Dynamics 365 Sales | Custom model-driven app on Power Apps Premium |
 |---|---|---|
-| License cost per user | Higher (Sales prices from the customer's quote or Microsoft's pricing page) | Power Apps Premium, $20 per user per month at list on Learn |
+| License cost per user | Higher (Sales US list prices from Microsoft's pricing page in `licensing-estimate`, or the customer's quote, which overrides them) | Power Apps Premium, $20 per user per month at list on Learn |
 | Data model | Lead, opportunity, quote, order, invoice, products and price lists with Microsoft's logic, maintained by Microsoft | Designed, built and maintained by the customer; read-only use of existing Sales tables is allowed, writing Goal is not |
 | Forecasting, sequences, predictive scoring, conversation intelligence, relationship analytics | Built in, by license tier | Rebuild or give up |
 | Copilot in Dynamics 365 Sales, the Sales agent CRM-only access, the autonomous sales agents | Available by license | Not available; custom Copilot Studio agents over your own tables instead, billed in Copilot Credits |

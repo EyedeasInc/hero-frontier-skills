@@ -16,7 +16,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date; assumptions are labelled.
-- **Never quote a price from memory.** Learn publishes no finance and operations list prices. Use the calculator with the customer's quote; pricing page figures are informational and labelled; everything else says a quote is needed.
+- **Never quote a price from memory.** Learn publishes no finance and operations list prices. The calculator uses the US list prices from Microsoft's pricing pages, labelled as informational, and the customer's quote overrides them; everything else says a quote is needed.
 - **Microsoft Learn wins.** Ground product, date, limit and licensing statements in Learn (use the Microsoft Learn MCP server when available) and cite the URL. Keep `references/platform-dates.md` current; dates and previews move.
 - **Read, don't write, environments.** When the ERP MCP server is connected during assessment or review, read only, under the user's own role. Writes and deployments belong to Microsoft's skills with their own confirmations.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.

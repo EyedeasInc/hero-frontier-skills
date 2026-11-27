@@ -62,7 +62,7 @@
       "name": "ai-governance-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/ai-governance-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "AI governance policy, Agent 365, Entra Agent ID, Purview and responsible AI review depth (community companion in this marketplace)"
     },

@@ -16,7 +16,7 @@ What it computes, per option, over the horizon in the model:
 Rules it enforces:
   - It never invents a price. A cost line takes its unit price from the model
     (with a source), from --price (marked as a customer quote), or from the
-    estimate-licensing pricing.json (Microsoft Learn list price). It does not edit that file.
+    estimate-licensing pricing.json (Microsoft list price). It does not edit that file.
   - A line with no price, or marked "quote_needed", is excluded from totals and
     the option is marked incomplete.
   - Benefit lines without an owner or source are flagged as unvalidated assumptions.

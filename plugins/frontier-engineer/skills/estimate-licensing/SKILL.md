@@ -11,15 +11,15 @@ metadata:
 
 Every option in `select-solution` gets a licensing estimate the board can check. Two rules:
 
-1. **Never quote from memory.** Use `scripts/estimate.py`, which reads `scripts/pricing.json` (US list prices from Microsoft Learn, with the date checked and a source URL per SKU). If the date is more than three months old, re-check the sources and update the file first.
-2. **Never fill a price Learn does not publish.** Learn has no list price for Microsoft 365 E3, E5 or Microsoft 365 Copilot for enterprise, most Dynamics 365 apps, Business Central, Power BI Pro or Premium Per User, Fabric capacity, or Azure services. Use the customer's quote (`--price sku=value`). Until then the option shows "needs quotes" and its total covers known lines only. Say this plainly in anything you share. Dynamics 365 Field Service and Project Operations are the exceptions: their list prices come from Microsoft's official pricing pages and are in `pricing.json`.
+1. **Never quote from memory.** Use `scripts/estimate.py`, which reads `scripts/pricing.json` (US list prices from Microsoft Learn and Microsoft's official pricing pages, with the date checked and a source URL per SKU). If the date is more than three months old, re-check the sources and update the file first.
+2. **Never fill a price Microsoft does not publish.** `pricing.json` holds US list prices from Microsoft's official pricing pages for Microsoft 365 Copilot ($30 enterprise, $21 Business), the Copilot Studio capacity pack ($200), Dynamics 365 Sales Enterprise, Customer Service Enterprise and Field Service ($105 each), Finance and Supply Chain Management ($210 each), Project Operations and Human Resources ($135 each), and Business Central Essentials ($80), Premium ($110) and Team Member ($8). Label them as US list prices and say the customer's quote overrides them. There is no published price for Microsoft 365 E3 or E5, Dynamics 365 Team Members, Power BI Pro or Premium Per User, Fabric capacity, or Azure services: use the customer's quote (`--price sku=value`). Until then the option shows "needs quotes" and its total covers known lines only. Say this plainly in anything you share.
 
 For a detailed Power Platform estimate (per user versus pay-as-you-go by user group, Dataverse capacity), hand over to the `power-platform-architect` plugin's `estimate-licensing`. For Fabric capacity sizing, to `fabric-powerbi-architect`. For Azure consumption, to Microsoft's `azure-cost` plugin. Bring their results back as lines.
 
 ## Steps
 
 1. Read the options from `select-solution` and the estate map. Count only what is **new**: seats or capacity the customer does not already own. Record reused entitlements separately; they are part of the value story.
-2. For each option, list lines (SKU and quantity) and agents (conversations per month and what a typical conversation does). `python3 scripts/estimate.py --example` shows the format; `--list` shows every SKU and whether Learn publishes its price.
+2. For each option, list lines (SKU and quantity) and agents (conversations per month and what a typical conversation does). `python3 scripts/estimate.py --example` shows the format; `--list` shows every SKU and whether Microsoft publishes its price.
 3. Run `python3 scripts/estimate.py options.json`, adding `--price sku=value` for each quoted price.
 4. Check the rules the calculator cannot see, in `../../references/licensing-notes.md`:
    - Microsoft 365 Copilot users acting interactively are not charged Copilot Credits for Copilot Studio agents; autonomous runs are.

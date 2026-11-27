@@ -151,7 +151,8 @@ def estimate(s, pricing):
                    "packs_needed": packs, "packs_monthly": pack_cost}
         if pack_cost is not None and pack_cost <= payg:
             lines.append({"item": "Copilot Studio capacity packs", "quantity": packs,
-                          "unit_price": pack["price"], "monthly": pack_cost, "status": "quote",
+                          "unit_price": pack["price"], "monthly": pack_cost,
+                          "status": "quote" if pack.get("from_quote") else "list price",
                           "source": pack.get("source")})
         else:
             lines.append({"item": "Copilot Credits, pay-as-you-go (estimate)",

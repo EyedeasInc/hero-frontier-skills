@@ -6,13 +6,13 @@ Usage:
                                   [--use-pricing-page] [--json]
   python3 calc_sales_licensing.py --example     # print an example scenario
 
-Prices come from pricing.json next to this script. Microsoft Learn does not
-publish Dynamics 365 Sales list prices, so those lines show "quote needed"
-unless you pass the customer's quote with --price, or pass --use-pricing-page
-to use the figures shown on Microsoft's Dynamics 365 Sales pricing page
-(labelled as such, with Microsoft's caveat that they may not reflect the
-actual list price for every country). Copilot Credit rates and Power Apps
-prices come from Microsoft Learn.
+Prices come from pricing.json next to this script. Dynamics 365 Sales seats
+use the US list prices shown on Microsoft's Sales pricing page, which says they
+may not reflect the actual list price for every country; the customer's quote,
+passed with --price, always overrides them. Prices Microsoft does not publish
+(Team Members, Relationship Sales, LinkedIn) show "quote needed". Copilot
+Credit rates and Power Apps prices come from Microsoft Learn. --use-pricing-page
+is kept for older scenarios and changes nothing now that items hold the prices.
 
 The script also checks the scenario against licensing rules that change the
 design: Sales Professional versus Sales Hub features, the Sales Enterprise
@@ -318,10 +318,8 @@ def estimate(s, pricing, use_page):
     known = sum(l["monthly"] for l in lines if l["monthly"] is not None)
     if missing:
         flags.insert(0, "Missing prices: {}. The total covers only priced lines. Ask for "
-                        "the customer's quote and pass it with --price key=value{}.".format(
-                            "; ".join(missing),
-                            "" if use_page else ", or rerun with --use-pricing-page to show "
-                            "Microsoft's pricing page figures"))
+                        "the customer's quote and pass it with --price key=value.".format(
+                            "; ".join(missing)))
     return {"scenario": s.get("name"), "pricing_checked_on": pricing["checkedOn"],
             "used_pricing_page": use_page, "lines": lines,
             "monthly_total_priced_lines": known, "annual_total_priced_lines": known * 12,
@@ -333,10 +331,11 @@ def render(r):
     out = ["# Dynamics 365 Sales licensing estimate: {}".format(r["scenario"]), "",
            "US prices checked on {}. Excludes discounts and negotiated agreements. This is an "
            "estimate, not a quote.".format(r["pricing_checked_on"]), ""]
-    if r["used_pricing_page"]:
-        out += ["> Dynamics 365 Sales prices come from Microsoft's Sales pricing page, which says "
-                "they may not reflect the actual list price for every currency, country or "
-                "region. Confirm them in the customer's quote.", ""]
+    if r["used_pricing_page"] or any(l["item"].startswith("Dynamics 365 Sales")
+                                     and "pricing" in l.get("source", "") for l in r["lines"]):
+        out += ["> Dynamics 365 Sales prices are US list prices from Microsoft's Sales pricing "
+                "page, which says they may not reflect the actual list price for every currency, "
+                "country or region. The customer's quote overrides them.", ""]
     age = (date.today() - date.fromisoformat(r["pricing_checked_on"])).days
     if age > 90:
         out += ["> Prices are {} days old. Re-check the sources in pricing.json before sharing "

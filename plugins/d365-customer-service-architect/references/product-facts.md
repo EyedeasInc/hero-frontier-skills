@@ -23,7 +23,7 @@ Microsoft now calls Copilot Studio bots "agents" and human agents "customer serv
 | License | List price | What the pricing page says it includes | Source |
 |---|---|---|---|
 | Dynamics 365 Customer Service Professional | $50 per user per month | Customer Service without Teams integration and without Copilot in Customer Service | [Customer Service pricing](https://www.microsoft.com/dynamics-365/products/customer-service/pricing) |
-| Dynamics 365 Customer Service Enterprise | Listed on the pricing page; held as quote needed in this plugin's `pricing.json` so it matches the other plugins in this marketplace (pass the current figure with `--price`) | Teams integration and Copilot in Customer Service. Customer Service agents need Copilot Credits, sold separately. | Same page |
+| Dynamics 365 Customer Service Enterprise | $105 per user per month | Teams integration and Copilot in Customer Service. Customer Service agents need Copilot Credits, sold separately. | Same page |
 | Dynamics 365 Customer Service Premium | $195 per user per month | Enterprise plus base Copilot Credit capacity (the amount is not stated on the page) | Same page |
 | Dynamics 365 Contact Center | $110 per user per month | Voice and digital channels. Discount pricing exists when bought with Customer Service Enterprise; that price is not published. | [Contact Center pricing](https://www.microsoft.com/dynamics-365/products/contact-center/pricing) |
 | Dynamics 365 Contact Center Digital | $95 per user per month | Digital channels | Same page |

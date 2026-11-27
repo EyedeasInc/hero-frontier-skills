@@ -7,7 +7,7 @@ AI skills that help you decide what to implement on Dynamics 365 Finance, Supply
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.
-- **It never quotes prices from memory.** Microsoft Learn publishes no finance and operations list prices, so the calculator takes the customer's quote, labels any figure from Microsoft's pricing pages as informational, and marks the total incomplete until every price is known.
+- **It never quotes prices from memory.** The calculator uses the US list prices from Microsoft's product pricing pages, labelled as informational, lets the customer's quote override them, and marks the total incomplete until attach, Team Members and other unpublished prices are known.
 - **It knows the dates.** The Lifecycle Services project freeze, the one-way move to the Power Platform admin center, Export to Data Lake stopping on November 30, 2026, the retired static ERP MCP server and the service update rules are built into the advice, each linked to Learn.
 - **It decides; Microsoft builds.** X++ work goes to the `erp-xpp` AI skill in Microsoft's `dataverse` plugin; agents use the Dynamics 365 ERP MCP server.
 

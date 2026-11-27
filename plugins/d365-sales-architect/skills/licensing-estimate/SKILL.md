@@ -1,6 +1,6 @@
 ---
 name: licensing-estimate
-description: "Estimate and explain Dynamics 365 Sales licensing for a design: Sales Professional, Enterprise, Premium and Relationship Sales seats per persona, Team Members and Power Apps for light users, LinkedIn Sales Navigator, Copilot Credits for the Sales Qualification Agent, Sales MCP tools and custom agents, included credits, and a side-by-side cost of a custom Power Apps build. Uses a bundled calculator that takes prices only from Microsoft Learn, or from Microsoft's pricing page when asked, and says quote needed everywhere else. Checks the rules that change the bill: one app per license, Enterprise monthly capacity for sequences and scoring, Team Members limits, restricted tables, Sales agent data access, in-context Power Automate. WHEN: how much will Dynamics 365 Sales cost, Sales licensing estimate, Professional vs Enterprise cost, is Sales Premium worth it, Team Members or Power Apps for support staff, Copilot Credits for sales agents, cost of Sales vs custom Power Apps, check a Dynamics 365 quote."
+description: "Estimate and explain Dynamics 365 Sales licensing for a design: Sales Professional, Enterprise, Premium and Relationship Sales seats per persona, Team Members and Power Apps for light users, LinkedIn Sales Navigator, Copilot Credits for the Sales Qualification Agent, Sales MCP tools and custom agents, included credits, and a side-by-side cost of a custom Power Apps build. Uses a bundled calculator with Microsoft Learn prices and the labelled US list prices from Microsoft's Sales pricing page (a customer quote always overrides them), and says quote needed everywhere else. Checks the rules that change the bill: one app per license, Enterprise monthly capacity for sequences and scoring, Team Members limits, restricted tables, Sales agent data access, in-context Power Automate. WHEN: how much will Dynamics 365 Sales cost, Sales licensing estimate, Professional vs Enterprise cost, is Sales Premium worth it, Team Members or Power Apps for support staff, Copilot Credits for sales agents, cost of Sales vs custom Power Apps, check a Dynamics 365 quote."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -12,7 +12,7 @@ metadata:
 Turn the persona table from `solution-fit` into an estimate the customer can check. Three rules come first:
 
 1. **Never quote a price from memory.** Run `scripts/calc_sales_licensing.py`. It reads `scripts/pricing.json`, which records the date checked and a source for each figure. If the date is more than three months old, re-check the sources first.
-2. **Microsoft Learn does not publish Dynamics 365 Sales prices.** By default those lines say "quote needed". Microsoft's Sales pricing page shows prices with a caveat that they may not reflect the actual list price everywhere; use them only when the user asks, with `--use-pricing-page`, and keep the label in the output. The customer's quote always wins: pass it with `--price key=value`.
+2. **Sales seats use US list prices from Microsoft's Sales pricing page.** `pricing.json` holds Sales Professional ($65), Sales Enterprise ($105) and Sales Premium ($150) per user per month, paid yearly. Microsoft Learn does not publish them, and the pricing page says they may not reflect the actual list price in every currency, country or region, so label them as US list prices in the output and say the customer's quote overrides them. The customer's quote always wins: pass it with `--price key=value`.
 3. **Never fill a price nobody published.** Team Members, Relationship Sales, LinkedIn Sales Navigator, Customer Insights and Teams Phone come from the customer's quote. Microsoft 365 Copilot ($30 per user per month) and the Copilot Studio capacity pack ($200 per month) use US list prices from Microsoft's pricing pages until a quote overrides them. If you do not have them, the estimate says so and the total is marked incomplete.
 
 ## Steps
@@ -24,7 +24,7 @@ Turn the persona table from `solution-fit` into an estimate the customer can che
    - whether to compare with a custom Power Apps build.
    Anything unknown becomes an open item in the assessment. Run with a labelled assumption only if the user agrees.
 2. **Write a scenario file.** `python3 scripts/calc_sales_licensing.py --example` prints the format and the allowed license and need keys.
-3. **Run it:** `python3 scripts/calc_sales_licensing.py scenario.json`, adding `--price d365_sales_enterprise=<quote>` and similar for each quoted line, `--use-pricing-page` only if the user wants Microsoft's pricing page figures, and `--json` for machine-readable output.
+3. **Run it:** `python3 scripts/calc_sales_licensing.py scenario.json`, adding `--price d365_sales_enterprise=<quote>` and similar for each quoted line, and `--json` for machine-readable output.
 4. **Apply the rules the calculator cannot know** (see `../../references/sales-licensing-facts.md`) and state each result:
    - Do any Power Apps or Team Members users actually create and update opportunities, quotes or goals? They need a Sales license.
    - Do flows run outside the Sales app's context (for example ERP sync jobs unrelated to Sales data sources)? They need standalone Power Automate licensing.
@@ -40,7 +40,7 @@ Turn the persona table from `solution-fit` into an estimate the customer can che
 2. The calculator's table.
 3. **Choices that drive the number:** license per persona and why, agents and credits, custom build comparison if run.
 4. **Licensing rules checked:** the calculator's checks plus the rules in step 4.
-5. **Check before sharing:** missing prices and who supplies them, assumptions, pricing page labels.
+5. **Check before sharing:** missing prices and who supplies them, assumptions, the US list price label on Sales seats.
 6. **Sources:** "Prices checked on <date>" with the URLs from `pricing.json`, and the [Dynamics 365 Licensing Guide](https://go.microsoft.com/fwlink/?LinkId=866544) for terms.
 
 Always add: "List prices exclude enterprise agreements, education, nonprofit, government and negotiated discounts. Confirm with your Microsoft licensing partner before you budget."

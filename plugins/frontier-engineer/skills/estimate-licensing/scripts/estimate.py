@@ -4,7 +4,7 @@
 Usage:
   python3 estimate.py options.json [--price sku=value ...] [--json]
   python3 estimate.py --example
-  python3 estimate.py --list            # show every SKU and whether Learn publishes a price
+  python3 estimate.py --list            # show every SKU and whether Microsoft publishes a price
 
 Prices come from pricing.json next to this script. Learn does not publish list
 prices for most enterprise suites (Microsoft 365 E3/E5, Microsoft 365 Copilot

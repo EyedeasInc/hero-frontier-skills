@@ -7,7 +7,7 @@ AI skills for the AI or Frontier Transformation Engineer: the person who sits wi
 ## What makes it different
 
 - **It refuses to invent answers.** The requirements interview keeps a decision log; gaps stay open, with owners, until someone who knows closes them.
-- **It never invents prices.** List prices come from Microsoft Learn with the date checked. For products whose list price Learn does not publish (most enterprise suites), it uses the customer's quote and labels the estimate incomplete until it has one.
+- **It never invents prices.** List prices come from Microsoft Learn and Microsoft's official pricing pages with the date checked, and the customer's quote always overrides them. For products with no published price (Microsoft 365 E3 and E5, Dynamics 365 Team Members, Fabric capacity), it uses the customer's quote and labels the estimate incomplete until it has one.
 - **It prices every option.** The board sees two or three real options, each with cost, time to value, risk and what it reuses from the current estate.
 - **It knows when to hand over.** Power Platform depth goes to `power-platform-architect`, data and reporting to `fabric-powerbi-architect`, and hands-on work to Microsoft's official plugins and MCP servers.
 

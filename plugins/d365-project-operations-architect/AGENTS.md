@@ -17,7 +17,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labelled.
-- **Never quote a price from memory.** Use the calculator. Where Microsoft publishes no price (Team Members, Finance, Business Central, attach licenses, negotiated prices), the output says a customer quote is needed.
+- **Never quote a price from memory.** Use the calculator. Where Microsoft publishes no price (Team Members, attach licenses, negotiated prices), the output says a customer quote is needed. Finance, Supply Chain Management and Business Central use the labelled US list prices in `pricing.json`, which a quote overrides.
 - **Respect the dates and boundaries.** Read `references/platform-facts.md` before recommending: Project Online and standalone Project for the web are retired, Lifecycle Services project creation is frozen for new customers, irreversible steps are called out. Label production-ready previews.
 - **Microsoft Learn wins.** Ground statements in Learn (use the Microsoft Learn MCP server when available) and cite the URL. When community advice differs, follow Learn and say so.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.

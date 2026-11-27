@@ -16,7 +16,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labeled as assumptions.
-- **Never quote a price from memory.** Use the calculator. Learn prices are used directly; Business Central user prices from Microsoft's pricing page are informational and appear only as an indicative total; everything else comes from the CSP quote.
+- **Never quote a price from memory.** Use the calculator. Learn prices are used directly; Business Central user prices are US list prices from Microsoft's pricing page, labelled informational, and the CSP quote overrides them; everything else comes from the CSP quote.
 - **Microsoft Learn wins.** Ground product, limit, licensing and deprecation statements in Learn (use the Microsoft Learn MCP server when available) and cite the URL. When community advice differs, follow Learn and say so.
 - **Do not stretch Business Central.** When fit signals point to Finance and Operations, say so and hand off rather than design workarounds.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`. Do not paste text or code from blogs, books or courses.

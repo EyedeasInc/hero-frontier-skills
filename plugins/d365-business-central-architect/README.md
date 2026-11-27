@@ -8,7 +8,7 @@ AI skills that help you decide whether Business Central online fits, what it wil
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.
 - **It is honest about fit.** It names the signals that point to Finance and Operations and hands off instead of stretching Business Central.
-- **It never quotes prices from memory.** A bundled calculator uses Learn prices, shows the informational list prices from Microsoft's Business Central pricing page as an indicative total, and asks for the CSP quote for everything Microsoft does not publish.
+- **It never quotes prices from memory.** A bundled calculator uses Learn prices and the labelled US list prices from Microsoft's Business Central pricing page (the CSP quote overrides them), and asks for the CSP quote for everything Microsoft does not publish.
 - **It plans for the update calendar.** Every extension, integration and migration decision is checked against the April and October major updates and Microsoft's published deprecations.
 
 ## Skills

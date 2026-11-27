@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-11-27",
   "currency": "USD",
-  "note": "Microsoft Learn publishes no list prices for Dynamics 365 finance and operations licenses, so every user license price below is null: pass the customer's quote with --price key=value. The reference_prices block holds figures shown on Microsoft's product pricing pages, which state they are informational, vary by region and are confirmed at checkout; the calculator uses them only with --use-pricing-page and labels every such line. Shared SKUs (for example d365_finance, copilot_credit_payg) must match other pricing.json files in this repository.",
+  "note": "Microsoft Learn publishes no list prices for Dynamics 365 finance and operations licenses. Base licenses hold the US list prices shown on Microsoft's product pricing pages (copied in reference_prices), which state they are informational, vary by region and are confirmed at checkout; the calculator labels every such line \"pricing page reference\". A null price means nothing is published: pass the customer's quote with --price key=value, which also overrides any list price. Shared SKUs (for example d365_finance, copilot_credit_payg) must match other pricing.json files in this repository.",
   "items": {
     "d365_finance": {
       "label": "Dynamics 365 Finance",

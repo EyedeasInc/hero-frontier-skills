@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontier-engineer",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "AI and Frontier Transformation Engineer for executive teams: a structured requirements interview with a decision log that refuses to invent answers, a map of what the customer already licenses and where data lives, solution selection across Microsoft 365 and Copilot, Dynamics 365 (including Business Central), Power Platform, Azure, Microsoft Foundry, Fabric and GitHub, licensing estimates from Microsoft list prices, architecture validation against governance, security and limits, and a board-ready executive brief with options, costs, risks and citations. Hands depth to the Hero product architects and build work to Microsoft's official plugins and MCP servers.",
   "author": {
     "name": "Victor Dantas",

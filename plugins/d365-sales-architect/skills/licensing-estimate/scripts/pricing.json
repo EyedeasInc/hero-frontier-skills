@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-11-27",
   "currency": "USD",
-  "note": "items holds prices Microsoft publishes on Microsoft Learn, keyed and priced exactly as in the other pricing.json files in this repository (the validator checks shared keys). A null price means Learn does not publish one: pass the customer's quote with --price key=value. Dynamics 365 Sales list prices are shown on Microsoft's Sales pricing page, which says they may not reflect the actual list price in every currency, country or region; they live in pricing_page_reference and are used only when the user passes --use-pricing-page, labelled as such. Prices exclude enterprise agreements, education, nonprofit, government and negotiated discounts.",
+  "note": "items holds prices Microsoft publishes on Microsoft Learn, keyed and priced exactly as in the other pricing.json files in this repository (the validator checks shared keys). Dynamics 365 Sales seats hold the US list prices from Microsoft's Sales pricing page, which says they may not reflect the actual list price in every currency, country or region; label them as list prices. A null price means Microsoft does not publish one: pass the customer's quote with --price key=value, which always overrides a list price. pricing_page_reference keeps the page's figures and the included Copilot Credits for reference. Prices exclude enterprise agreements, education, nonprofit, government and negotiated discounts.",
   "items": {
     "d365_sales_professional": {
       "label": "Dynamics 365 Sales Professional",
@@ -99,7 +99,7 @@
     "source": "https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing",
     "checkedOn": "2026-11-27",
     "unit": "user/month, paid yearly",
-    "caveat": "Microsoft's pricing page states that prices may not reflect the actual list price because of currency, country and regional factors. Use only with --use-pricing-page and confirm every figure in the customer's quote.",
+    "caveat": "Microsoft's pricing page states that prices may not reflect the actual list price because of currency, country and regional factors. Label these as US list prices and confirm every figure in the customer's quote.",
     "prices": {
       "d365_sales_professional": 65,
       "d365_sales_enterprise": 105,

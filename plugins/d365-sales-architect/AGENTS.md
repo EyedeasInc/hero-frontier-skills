@@ -16,7 +16,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labelled as assumptions.
-- **Never quote a price from memory.** Use the calculator. Microsoft Learn does not publish Dynamics 365 Sales prices: those lines say "quote needed" unless the user supplies a quote or asks for Microsoft's pricing page figures, which stay labelled.
+- **Never quote a price from memory.** Use the calculator. Sales seats use the US list prices from Microsoft's Sales pricing page in `pricing.json`, labelled as list prices that the customer's quote overrides. Prices Microsoft does not publish (Team Members, Relationship Sales, LinkedIn) say "quote needed".
 - **Microsoft Learn wins.** Ground product, license, limit and deprecation statements in Learn (use the Microsoft Learn MCP server when available) and cite the URL. When community advice differs, follow Learn and say so.
 - **Check deprecations on the day.** `references/deprecations-and-dates.md` lists what not to design with; re-check Learn because Sales AI features change often.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.

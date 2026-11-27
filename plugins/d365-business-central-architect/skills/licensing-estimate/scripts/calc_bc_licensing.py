@@ -16,11 +16,11 @@ What it computes:
     from Microsoft's published event rates, priced pay-as-you-go;
   - optional Power Apps, Power Automate and Power BI lines.
 
-Prices: every figure comes from pricing.json next to this script. Prices that
-Microsoft Learn does not publish are null and must come from the customer's CSP
-quote (--price sku=value). Business Central user prices shown on Microsoft's
-pricing page are informational; they appear only in a separate, labeled
-indicative total and never replace a quote.
+Prices: every figure comes from pricing.json next to this script. Business
+Central user prices are the US list prices shown on Microsoft's pricing page,
+which Microsoft calls informational; they are labelled and the customer's CSP
+quote (--price sku=value) overrides them. Prices Microsoft does not publish are
+null and must come from the quote.
 """
 import argparse
 import json
@@ -267,14 +267,22 @@ def render(r):
     if age > 90:
         out += ["> Prices are {} days old. Re-check the sources in pricing.json before sharing "
                 "this estimate.".format(age), ""]
-    out += ["| Item | Quantity | Unit price | Monthly | Indicative unit price (Microsoft pricing page) |",
-            "|---|---|---|---|---|"]
+    show_ind = any(l["indicative_unit_price"] is not None for l in r["lines"])
+    if show_ind:
+        out += ["| Item | Quantity | Unit price | Monthly | Indicative unit price (Microsoft pricing page) |",
+                "|---|---|---|---|---|"]
+    else:
+        out += ["| Item | Quantity | Unit price | Monthly |", "|---|---|---|---|"]
     for l in r["lines"]:
         ind = "" if l["indicative_unit_price"] is None else money(l["indicative_unit_price"])
-        out.append("| {} | {:,} {} | {} | {} | {} |".format(l["item"], l["quantity"], l["unit"].split("/")[0],
-                                                       money(l["unit_price"]), money(l["monthly"]), ind))
-    out += ["", "- Total at Learn and quoted prices: **{}** per month, **{}** per year (lines marked "
+        row = "| {} | {:,} {} | {} | {} |".format(l["item"], l["quantity"], l["unit"].split("/")[0],
+                                                money(l["unit_price"]), money(l["monthly"]))
+        out.append(row + (" {} |".format(ind) if show_ind else ""))
+    out += ["", "- Total at list and quoted prices: **{}** per month, **{}** per year (lines marked "
             "'quote needed' excluded).".format(money(r["monthly_known"]), money(r["annual_known"]))]
+    if any("business-central/pricing" in l["price_source"] for l in r["lines"] if l["unit_price"] is not None):
+        out.append("- Business Central user prices are US list prices from Microsoft's Business Central "
+                   "pricing page, which Microsoft labels informational. The CSP quote overrides them.")
     if r["monthly_indicative"] != r["monthly_known"]:
         excl = " Still excluded: {}.".format(", ".join(r["indicative_excludes"])) if r["indicative_excludes"] else ""
         out.append("- Indicative total with the published list prices from Microsoft's Business Central "

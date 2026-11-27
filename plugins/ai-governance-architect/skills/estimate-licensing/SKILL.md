@@ -1,6 +1,6 @@
 ---
 name: estimate-licensing
-description: "Estimate licensing for an AI governance program from Microsoft published prices only: Microsoft Agent 365 per user by role group (owners, makers, sponsors, admins, users of managed agents), Microsoft 365 E7 versus E5 plus Microsoft 365 Copilot plus Agent 365 (with the customer's quoted prices), Copilot Credits pay-as-you-go, and metered items (Purview pay-as-you-go for non-Microsoft 365 AI, Defender for AI Services, Security Copilot SCUs) as quote needed. Checks the rules a calculator cannot guess: per user not per agent, eligible base, Entra ID P1 for Conditional Access for agents, core versus premium capabilities, the July 1, 2026 Defender change, Restricted SharePoint Search retirement. WHEN: Agent 365 cost, Agent 365 licensing, E7 versus E5, how much does AI governance cost, who needs an Agent 365 license, licensing for agent security, DSPM for AI licensing, Purview pay-as-you-go for AI, Defender for AI cost."
+description: "Estimate licensing for an AI governance program from Microsoft published prices only: Microsoft Agent 365 per user by role group (owners, makers, sponsors, admins, users of managed agents), Microsoft 365 E7 versus E5 plus Microsoft 365 Copilot plus Agent 365 (with the customer's quoted E5 price and the $30 Microsoft 365 Copilot list price, which a quote overrides), Copilot Credits pay-as-you-go, and metered items (Purview pay-as-you-go for non-Microsoft 365 AI, Defender for AI Services, Security Copilot SCUs) as quote needed. Checks the rules a calculator cannot guess: per user not per agent, eligible base, Entra ID P1 for Conditional Access for agents, core versus premium capabilities, the July 1, 2026 Defender change, Restricted SharePoint Search retirement. WHEN: Agent 365 cost, Agent 365 licensing, E7 versus E5, how much does AI governance cost, who needs an Agent 365 license, licensing for agent security, DSPM for AI licensing, Purview pay-as-you-go for AI, Defender for AI cost."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -20,7 +20,7 @@ Read `../../references/licensing-facts.md` first. Use the calculator; never quot
    ```bash
    python3 scripts/calc_licensing.py --example > scenario.json   # edit with real inputs
    python3 scripts/calc_licensing.py scenario.json
-   python3 scripts/calc_licensing.py scenario.json --price m365_e5=NN --price m365_copilot=NN
+   python3 scripts/calc_licensing.py scenario.json --price m365_e5=NN   # add --price m365_copilot=NN only to override the list price with a quote
    python3 scripts/calc_licensing.py --prices                     # keys, prices, sources
    ```
 

@@ -10,9 +10,10 @@ What it computes:
   1. Microsoft Agent 365 licenses per user group, after removing users already
      covered by Agent 365 or Microsoft 365 E7.
   2. Optionally, for groups marked compare_e7, Microsoft 365 E7 versus the
-     add-on path (E5 + Microsoft 365 Copilot + Agent 365). E5 and Copilot have
-     no published price in pricing.json, so the comparison runs only when you
-     pass the customer's quoted prices with --price m365_e5=NN --price
+     add-on path (E5 + Microsoft 365 Copilot + Agent 365). E5 has no published
+     price in pricing.json, so the comparison runs only when you pass the
+     customer's quoted price with --price m365_e5=NN. Microsoft 365 Copilot
+     uses its $30 US list price unless a quote is passed with --price
      m365_copilot=NN.
   3. Copilot Credit pay-as-you-go cost for a monthly credit estimate.
   4. Metered items (Purview pay-as-you-go for non-Microsoft 365 AI,
