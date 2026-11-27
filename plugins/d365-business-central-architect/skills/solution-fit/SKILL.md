@@ -25,7 +25,7 @@ Microsoft positions Business Central as a business management solution for small
 
 Rules:
 - Do not invent a numeric cutoff. Microsoft publishes none. Say which signals point where and why.
-- When three or more signals point to Finance and Operations, say so plainly and hand off: recommend a Finance and Operations solution assessment, and use the `frontier-engineer` plugin in this marketplace to compare Dynamics 365 options at executive level. Microsoft's `dataverse` plugin covers hands-on Finance and Operations work (`erp-sql`, `erp-xpp`). Do not keep designing Business Central workarounds for an enterprise problem.
+- When three or more signals point to Finance and Operations, say so plainly and hand off: hand off to the `d365-finance-operations-architect` plugin in this marketplace for a Finance and Operations solution assessment, and use `frontier-engineer` to compare Dynamics 365 options at executive level. Microsoft's `dataverse` plugin covers hands-on Finance and Operations work (`erp-sql`, `erp-xpp`). Do not keep designing Business Central workarounds for an enterprise problem.
 - When the customer is small and coming from QuickBooks, say that Business Central ships QuickBooks Desktop and QuickBooks Online data migration extensions ([Change from QuickBooks](https://learn.microsoft.com/dynamics365/business-central/across-quickbooks-to-business-edition)).
 - Record the outcome as a decision (load-bearing decision 1) or as a load-bearing open item with an owner.
 

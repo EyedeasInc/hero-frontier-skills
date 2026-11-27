@@ -24,13 +24,25 @@
     {
       "name": "fabric-powerbi-architect",
       "source": "./plugins/fabric-powerbi-architect",
-      "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and Power BI licensing, Link to Fabric for Dataverse and Dynamics 365, and semantic model and report standards. A thin layer over Microsoft's skills-for-fabric plugins and Fabric and Power BI MCP servers.",
+      "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and Power BI licensing, Link to Fabric for Dataverse and Dynamics 365, semantic model and report standards, and Fabric IQ design with ontology, data agents and operations agents. A thin layer over Microsoft's skills-for-fabric plugins and Fabric and Power BI MCP servers.",
       "category": "architecture"
     },
     {
       "name": "power-pages-architect",
       "source": "./plugins/power-pages-architect",
-      "description": "Build, integrate, and secure non-SPA Power Pages sites (enhanced data model, mspp_*) through the Dataverse Web API and the pac CLI. Companion to Microsoft's power-pages plugin.",
+      "description": "Power Pages architect, a superset of Microsoft's power-pages plugin: runs an assessment interview with a decision log that never guesses missing answers, decides classic (non-SPA, enhanced data model) versus SPA code site from Microsoft Learn, records architecture decisions, plans security and licensing, builds classic sites record by record with its pp-* AI skills (pages, templates, forms, lists, navigation, Liquid, Web API, web roles, table and column permissions, headers, WAF, data model and Bootstrap migration, licensing estimates) and hands SPA work to Microsoft's plugin by skill name. Formerly powerpages-non-spa-site. Works in Claude Code and GitHub Copilot (CLI and VS Code).",
+      "category": "architecture"
+    },
+    {
+      "name": "d365-sales-architect",
+      "source": "./plugins/d365-sales-architect",
+      "description": "Dynamics 365 Sales solution architect: assessment interview with a decision log, license fit across Sales Professional, Enterprise, Premium, Relationship Sales and a custom Power Apps build, a licensing calculator that never guesses prices, data model, process and security design, Outlook, Teams, ERP, Customer Insights and LinkedIn integration, Copilot and sales agents, ADRs, and build handoff to Microsoft's official plugins.",
+      "category": "architecture"
+    },
+    {
+      "name": "d365-customer-service-architect",
+      "source": "./plugins/d365-customer-service-architect",
+      "description": "Dynamics 365 Customer Service and Contact Center architect: assessment interview with a decision log, solution fit across Customer Service Professional, Enterprise and Premium, Contact Center and custom Power Apps builds, licensing estimates with license fit checks, unified routing and channel design, cases, SLAs, entitlements and knowledge, Copilot and self service agents, ADRs and build handoff to Microsoft's official plugins.",
       "category": "architecture"
     },
     {
@@ -43,6 +55,24 @@
       "name": "d365-project-operations-architect",
       "source": "./plugins/d365-project-operations-architect",
       "description": "Dynamics 365 Project Operations architect: assessment interview with a decision log, deployment fit (Core, integrated with ERP, manufacturing and the modern architecture, Business Central, Planner premium), licensing estimates from Microsoft published prices with quotes asked for everywhere else, quote to cash design, resource management, ADRs and build handoff.",
+      "category": "architecture"
+    },
+    {
+      "name": "d365-finance-operations-architect",
+      "source": "./plugins/d365-finance-operations-architect",
+      "description": "Dynamics 365 finance and operations architect: assessment interview with a decision log, solution fit (including when Business Central fits better), base and attach licensing with PPR and capacity math, environments and ALM in the Power Platform admin center, extensibility, integration patterns, data migration, Copilot and ERP MCP agents, ADRs, and build handoff to Microsoft's dataverse plugin (erp-xpp).",
+      "category": "architecture"
+    },
+    {
+      "name": "d365-human-resources-architect",
+      "source": "./plugins/d365-human-resources-architect",
+      "description": "Dynamics 365 Human Resources architect on the finance and operations infrastructure: assessment interview with a decision log, solution fit versus the Finance HR module and custom Power Apps, licensing estimates from Microsoft published prices, hire to retire process design, payroll integration API and integrations, HR data privacy and security roles, ADRs, and build handoff.",
+      "category": "architecture"
+    },
+    {
+      "name": "d365-business-central-architect",
+      "source": "./plugins/d365-business-central-architect",
+      "description": "Dynamics 365 Business Central architect: assessment interview with a decision log, Business Central versus finance and operations fit, editions, environments and storage, licensing and agent Copilot Credit estimates from published Microsoft figures, AppSource versus per tenant extensions with AL upgrade discipline, integration patterns, data migration, Copilot and agents, ADRs and build handoff.",
       "category": "architecture"
     }
   ]

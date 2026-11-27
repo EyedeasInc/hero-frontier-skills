@@ -5,55 +5,72 @@
   "items": {
     "d365_finance": {
       "label": "Dynamics 365 Finance",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
       "kind": "base",
       "rank": 2,
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_finance_premium": {
       "label": "Dynamics 365 Finance Premium",
-      "price": null,
+      "price": 300,
       "unit": "user/month",
       "kind": "base",
       "rank": 3,
       "copilot_credits_included_per_user": 1000,
       "mcp_tool_charge_exempt": true,
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_supply_chain": {
       "label": "Dynamics 365 Supply Chain Management",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
       "kind": "base",
       "rank": 2,
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_supply_chain_premium": {
       "label": "Dynamics 365 Supply Chain Management Premium",
-      "price": null,
+      "price": 300,
       "unit": "user/month",
       "kind": "base",
       "rank": 3,
       "copilot_credits_included_per_user": 1000,
       "mcp_tool_charge_exempt": true,
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_commerce": {
       "label": "Dynamics 365 Commerce",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
       "kind": "base",
       "rank": 2,
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_project_operations": {
       "label": "Dynamics 365 Project Operations",
-      "price": null,
+      "price": 135,
       "unit": "user/month",
       "kind": "base",
       "rank": 1,
-      "source": "https://learn.microsoft.com/power-platform/admin/view-license-consumption-finops-apps"
+      "source": "https://www.microsoft.com/dynamics-365/products/project-operations/pricing",
+      "condition": "Paid yearly",
+      "checkedOn": "2026-11-27"
     },
     "d365_finance_attach": {
       "label": "Dynamics 365 Finance Attach to Qualifying Dynamics 365 Base Offer",
@@ -103,17 +120,21 @@
     },
     "commerce_ecommerce_addon": {
       "label": "Dynamics 365 Commerce e-Commerce add-on",
-      "price": null,
+      "price": 4000,
       "unit": "tenant/month",
       "kind": "tenant",
-      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "commerce_headless_addon": {
       "label": "Dynamics 365 Commerce headless add-on",
-      "price": null,
+      "price": 4200,
       "unit": "tenant/month",
       "kind": "tenant",
-      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "ppr_addon_pack": {
       "label": "Power Platform Requests add-on pack (50,000 PPRs)",
@@ -140,14 +161,38 @@
   "reference_prices": {
     "note": "Shown on Microsoft's product pricing pages, paid yearly, US. The pages say prices are for informational purposes only and actual prices appear at checkout. No figure is shown for attach licenses, Team Members, Operations - Activity, PPR packs or capacity add-ons.",
     "checkedOn": "2026-11-27",
-    "d365_finance": {"price": 210, "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing"},
-    "d365_finance_premium": {"price": 300, "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing"},
-    "d365_supply_chain": {"price": 210, "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing"},
-    "d365_supply_chain_premium": {"price": 300, "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing"},
-    "d365_commerce": {"price": 210, "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"},
-    "commerce_ecommerce_addon": {"price": 4000, "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"},
-    "commerce_headless_addon": {"price": 4200, "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"},
-    "d365_project_operations": {"price": 135, "source": "https://www.microsoft.com/en-us/dynamics-365/products/project-operations/pricing"}
+    "d365_finance": {
+      "price": 210,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing"
+    },
+    "d365_finance_premium": {
+      "price": 300,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing"
+    },
+    "d365_supply_chain": {
+      "price": 210,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing"
+    },
+    "d365_supply_chain_premium": {
+      "price": 300,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing"
+    },
+    "d365_commerce": {
+      "price": 210,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+    },
+    "commerce_ecommerce_addon": {
+      "price": 4000,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+    },
+    "commerce_headless_addon": {
+      "price": 4200,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+    },
+    "d365_project_operations": {
+      "price": 135,
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/project-operations/pricing"
+    }
   },
   "capacity_rules": {
     "source": "https://learn.microsoft.com/power-platform/admin/unified-experience/elastic-compute",

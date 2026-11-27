@@ -26,27 +26,37 @@
     },
     "d365_finance": {
       "label": "Dynamics 365 Finance",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_supply_chain": {
       "label": "Dynamics 365 Supply Chain Management",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "business_central_essentials": {
       "label": "Business Central Essentials",
-      "price": null,
+      "price": 80,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "business_central_premium": {
       "label": "Business Central Premium",
-      "price": null,
+      "price": 110,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "power_apps_premium": {
       "label": "Power Apps Premium",

@@ -142,15 +142,19 @@
     },
     "d365_sales_enterprise": {
       "label": "Dynamics 365 Sales Enterprise",
-      "price": null,
+      "price": 105,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_customer_service_enterprise": {
       "label": "Dynamics 365 Customer Service Enterprise",
-      "price": null,
+      "price": 105,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/customer-service/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_field_service": {
       "label": "Dynamics 365 Field Service",
@@ -162,15 +166,19 @@
     },
     "d365_finance": {
       "label": "Dynamics 365 Finance",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_supply_chain": {
       "label": "Dynamics 365 Supply Chain Management",
-      "price": null,
+      "price": 210,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_project_operations": {
       "label": "Dynamics 365 Project Operations",
@@ -182,9 +190,11 @@
     },
     "d365_human_resources": {
       "label": "Dynamics 365 Human Resources",
-      "price": null,
+      "price": 135,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/human-resources/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_team_members": {
       "label": "Dynamics 365 Team Members",
@@ -194,21 +204,30 @@
     },
     "business_central_essentials": {
       "label": "Business Central Essentials",
-      "price": null,
+      "price": 80,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "business_central_premium": {
       "label": "Business Central Premium",
-      "price": null,
+      "price": 110,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "business_central_team_member": {
       "label": "Business Central Team Member",
-      "price": null,
+      "price": 8,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "azure_consumption": {
       "label": "Azure consumption (estimate with the Azure pricing calculator or azure-cost plugin)",

@@ -64,6 +64,14 @@
       "testedVersion": "0.1.0",
       "license": "MIT",
       "usedFor": "Executive level option comparison across Dynamics 365, including Finance and Operations, when Business Central is not the right fit (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-finance-operations-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-finance-operations-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Finance and Operations solution assessment when Business Central is not the right fit (community companion in this marketplace)"
     }
   ],
   "mcpServers": [

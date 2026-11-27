@@ -5,21 +5,27 @@
   "items": {
     "d365_sales_professional": {
       "label": "Dynamics 365 Sales Professional",
-      "price": null,
+      "price": 65,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_sales_enterprise": {
       "label": "Dynamics 365 Sales Enterprise",
-      "price": null,
+      "price": 105,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "d365_sales_premium": {
       "label": "Dynamics 365 Sales Premium",
-      "price": null,
+      "price": 150,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing",
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "relationship_sales": {
       "label": "Microsoft Relationship Sales (Sales Enterprise plus LinkedIn Sales Navigator)",

@@ -12,10 +12,11 @@
     },
     "d365_customer_service_enterprise": {
       "label": "Dynamics 365 Customer Service Enterprise",
-      "price": null,
+      "price": 105,
       "unit": "user/month",
-      "condition": "Held as quote needed so it matches the other plugins in this marketplace. Pass the customer's quote or the current figure from the pricing page with --price.",
-      "source": "https://www.microsoft.com/dynamics-365/products/customer-service/pricing"
+      "condition": "US list price from Microsoft's pricing page, paid yearly. Microsoft notes local prices may differ and the actual price comes from the customer's quote; a quote always overrides this figure.",
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/customer-service/pricing",
+      "checkedOn": "2026-11-27"
     },
     "d365_customer_service_premium": {
       "label": "Dynamics 365 Customer Service Premium",
@@ -109,7 +110,14 @@
   },
   "restricted_tables": {
     "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-restricted-entities",
-    "professional_or_enterprise": ["incident", "sla"],
-    "enterprise_only": ["entitlement", "knowledgearticle", "routingrule"]
+    "professional_or_enterprise": [
+      "incident",
+      "sla"
+    ],
+    "enterprise_only": [
+      "entitlement",
+      "knowledgearticle",
+      "routingrule"
+    ]
   }
 }
