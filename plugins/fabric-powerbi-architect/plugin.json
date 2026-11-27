@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fabric-powerbi-architect",
+  "version": "0.1.0",
+  "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and licensing (Pro, Premium Per User, the F64 viewer threshold), Link to Fabric for Dataverse and Dynamics 365 including finance and operations tables, and semantic model and report standards (star schema, storage mode, security, ALM, accessibility). A thin layer over Microsoft's skills-for-fabric plugins and the Fabric and Power BI MCP servers, grounded in Microsoft Learn.",
+  "author": {
+    "name": "Victor Dantas",
+    "url": "https://github.com/EyedeasInc"
+  },
+  "homepage": "https://github.com/EyedeasInc/hero-skills/tree/main/plugins/fabric-powerbi-architect",
+  "repository": "https://github.com/EyedeasInc/hero-skills",
+  "license": "MIT",
+  "keywords": [
+    "microsoft fabric",
+    "power bi",
+    "f sku",
+    "capacity",
+    "fabric licensing",
+    "link to fabric",
+    "dataverse",
+    "dynamics 365",
+    "finance and operations",
+    "semantic model",
+    "direct lake",
+    "star schema",
+    "report standards",
+    "onelake"
+  ]
+}

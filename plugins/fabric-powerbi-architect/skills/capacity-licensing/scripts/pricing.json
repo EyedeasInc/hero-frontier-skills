@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "Learn does not publish list prices for Power BI Pro, Premium Per User or Fabric F SKUs. Pass the customer's quote or the Azure price the customer confirms with --price. Capacity units per SKU come from Learn.",
+  "items": {
+    "power_bi_pro": {
+      "label": "Power BI Pro",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/fabric/enterprise/licenses"
+    },
+    "power_bi_ppu": {
+      "label": "Power BI Premium Per User",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/fabric/enterprise/licenses"
+    }
+  },
+  "f_skus": {
+    "source": "https://learn.microsoft.com/fabric/enterprise/licenses",
+    "capacity_units": {
+      "F2": 2,
+      "F4": 4,
+      "F8": 8,
+      "F16": 16,
+      "F32": 32,
+      "F64": 64,
+      "F128": 128,
+      "F256": 256,
+      "F512": 512,
+      "F1024": 1024,
+      "F2048": 2048,
+      "F4096": 4096,
+      "F8192": 8192
+    },
+    "free_viewers_from": "F64"
+  }
+}

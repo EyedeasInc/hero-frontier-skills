@@ -1,0 +1,65 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Microsoft's official Fabric and Power BI plugins and MCP servers do the hands-on work; this plugin adds the decisions around them. Versions were read on checkedOn; hosted MCP services have no version (null).",
+  "plugins": [
+    {
+      "name": "fabric-skills",
+      "source": "microsoft/skills-for-fabric",
+      "path": "plugins/fabric-skills",
+      "testedVersion": "0.3.23",
+      "license": "MIT",
+      "usedFor": "Fabric workloads, e2e-fabric-cost-estimation, e2e-medallion-architecture, deployment pipelines and Git integration"
+    },
+    {
+      "name": "powerbi-authoring",
+      "source": "microsoft/skills-for-fabric",
+      "path": "plugins/powerbi-authoring",
+      "testedVersion": "0.3.23",
+      "license": "MIT",
+      "usedFor": "Semantic model and report authoring (semantic-model-authoring, powerbi-report-cli)"
+    },
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Checking Dataverse tables and change tracking before linking to Fabric"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding capacity, licensing and modeling guidance"
+    },
+    {
+      "name": "fabric-core-mcp",
+      "source": "https://learn.microsoft.com/rest/api/fabric/articles/mcp-servers/fabric-mcp-servers-list",
+      "testedVersion": null,
+      "usedFor": "Workspaces, items, capacities and permissions"
+    },
+    {
+      "name": "powerbi-authoring-mcp",
+      "source": "npm:@microsoft/powerbi-modeling-mcp",
+      "testedVersion": "1.0.1",
+      "usedFor": "Semantic model authoring and best practice checks (local server); hosted endpoint is in preview"
+    },
+    {
+      "name": "fabric-iq-mcp",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp",
+      "testedVersion": null,
+      "usedFor": "Read-only questions over governed Power BI data for agents"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "Best Practice Analyzer rules",
+      "source": "microsoft/Analysis-Services",
+      "path": "BestPracticeRules",
+      "author": "Michael Kovalsky and contributors",
+      "license": "MIT"
+    }
+  ]
+}
