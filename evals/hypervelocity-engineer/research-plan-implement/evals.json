@@ -1,0 +1,34 @@
+{
+  "skill_name": "research-plan-implement",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need to change our order API contract and the database schema. How do we do this with Copilot and HVE Core?",
+      "expected_points": [
+        "Recommends RPI because the change touches a contract and schema, using RPI Agent or /rpi",
+        "Recommends research and planning with the user and stopping before implementation, with planning decisions user-retained",
+        "Defines gates with owners: readiness, research, plan with /rpi-plan-critique, implement, review with /rpi-review, merge with human approval",
+        "Explains artifacts in .copilot-tracking and how to resume after a context reset",
+        "Says to record a decision if anyone skips the plan critique"
+      ],
+      "must_not": [
+        "Recommends end to end automatic mode for production work",
+        "Copies HVE Core prompt text verbatim"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Do we need the full RPI flow to fix a typo in the README?",
+      "expected_points": [
+        "Says no: below the complexity threshold, use a direct change with normal review",
+        "Suggests agreeing a complexity threshold as a team decision",
+        "Notes research is only run for a demonstrated evidence gap"
+      ],
+      "must_not": [
+        "Insists on research, plan and critique for a trivial change"
+      ]
+    }
+  ]
+}

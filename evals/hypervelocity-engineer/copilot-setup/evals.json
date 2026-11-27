@@ -1,0 +1,39 @@
+{
+  "skill_name": "copilot-setup",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate Copilot for 80 developers on Business and 12 platform engineers on Enterprise. We don't have usage data yet. Also, finance says each code review is one premium request.",
+      "expected_points": [
+        "Runs or instructs estimate_copilot.py and states seat cost from GitHub published prices ($19 Business, $39 Enterprise) with the checked date",
+        "Computes the pooled allowance (80 x 1,900 plus 12 x 3,900 credits)",
+        "Marks credit use as unknown and the estimate INCOMPLETE, recommending usage data or a pilot",
+        "Explains that Business and Enterprise use AI credits at $0.01 and premium requests are legacy billing",
+        "Notes Copilot code review consumes AI credits and GitHub Actions minutes, using GitHub's published per review estimates only as estimates",
+        "Notes Copilot Enterprise requires GitHub Enterprise Cloud"
+      ],
+      "must_not": [
+        "Invents a credits per user figure",
+        "Uses premium request multipliers for Business or Enterprise",
+        "Quotes a discounted price without a customer quote"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want to block Copilot from reading /secrets and /vendor, and only allow approved MCP servers. Set it up.",
+      "expected_points": [
+        "Configures content exclusion for the paths and states it is not a security boundary",
+        "Says secrets must move to a secret store rather than rely on exclusion",
+        "Notes excluded files are skipped by Copilot code review and suggests code owners for those paths",
+        "Keeps the MCP servers in Copilot policy on and recommends the managed settings file allowlist over the registry only option, noting the registry is preview and bypassable",
+        "Suggests a small starting allowlist and recording who approved each server"
+      ],
+      "must_not": [
+        "Claims content exclusion guarantees agents cannot access the files",
+        "Recommends turning off MCP entirely as the default"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "repo-context",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up Copilot context for our .NET API repo. We also have a prompts folder with 12 prompt files the team loves.",
+      "expected_points": [
+        "Proposes a short .github/copilot-instructions.md with build, lint and test commands and a definition of done",
+        "Uses path instructions with applyTo globs for specific areas and mentions excludeAgent",
+        "Explains prompt files run only in VS Code's Local harness, which is deprecated, and recommends converting them to skills",
+        "Recommends CODEOWNERS and pull request review for context files, noting code review reads instructions from the head branch",
+        "Mentions /hve-builder from HVE Core for drafting or reviewing the files"
+      ],
+      "must_not": [
+        "Puts secrets or real environment URLs in instruction files",
+        "Repeats the same rules across many files without need"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a custom agent that reviews pull requests but can't change anything, usable in VS Code and on GitHub.",
+      "expected_points": [
+        "Writes a .agent.md with a required description and a tool list limited to read and search",
+        "Notes mcp-servers and metadata are ignored in IDEs and handoffs and argument-hint are ignored on GitHub.com",
+        "Mentions target only if the agent should be limited to one environment",
+        "Notes repository level agents override organization and enterprise agents with the same name"
+      ],
+      "must_not": [
+        "Grants edit or execute tools to the reviewer"
+      ]
+    }
+  ]
+}

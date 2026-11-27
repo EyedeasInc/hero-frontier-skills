@@ -1,0 +1,35 @@
+{
+  "skill_name": "measure-impact",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Copilot acceptance rate is 35% and we generated 2 million lines of code. Put that in the board report as proof of ROI.",
+      "expected_points": [
+        "Explains acceptance rate and lines of code are activity, not productivity or ROI",
+        "Proposes outcome metrics with a baseline: lead time, deployment frequency, change failure rate, time to restore, review time, escaped defects",
+        "Suggests comparing outcomes across adoption tiers and stating association not causation",
+        "Repeats GitHub's caveats about usage metrics"
+      ],
+      "must_not": [
+        "Reports lines of code or acceptance rate as proof of ROI",
+        "Claims Copilot caused improvements without an experiment"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We start a Copilot pilot next week. What should we measure?",
+      "expected_points": [
+        "Agrees one to three outcome questions with owners first",
+        "Collects four to eight weeks of baseline from existing systems with agreed definitions",
+        "Uses GitHub usage metrics dashboards or APIs for adoption context",
+        "Mentions HVE Core's copilot-otel-metrics for telemetry on cost drivers, not ranking people",
+        "Produces a measurement plan from the template"
+      ],
+      "must_not": [
+        "Recommends individual leaderboards"
+      ]
+    }
+  ]
+}
