@@ -37,6 +37,14 @@ The outcome, the number today and the target (from the customer), and what happe
 
 The recommended option and the three strongest reasons, in business terms.
 
+## Industry and regulatory context
+
+The regulations that shaped this recommendation, each with Microsoft's compliance offering link, and any Microsoft industry offering used, with its status. A compliance offering supports the customer's obligations; it does not discharge them.
+
+## AI value and governance (if agents are included)
+
+ROI summary per option from roi-and-tco (complete or quotes needed), operating model (AI CoE) and the responsible AI verdict from validation.
+
 ## Risks and how we manage them
 
 | Risk | Likelihood | Impact | Mitigation | Owner |

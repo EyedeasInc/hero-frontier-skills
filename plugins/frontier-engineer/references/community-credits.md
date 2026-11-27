@@ -34,6 +34,26 @@ Strategy and selection
 - Power Platform Well-Architected: https://learn.microsoft.com/power-platform/well-architected/
 - Fabric licenses: https://learn.microsoft.com/fabric/enterprise/licenses
 
+Microsoft IQ
+- Microsoft IQ documentation: https://learn.microsoft.com/microsoft-iq/
+- What is Fabric IQ?: https://learn.microsoft.com/fabric/iq/overview
+- What is Foundry IQ?: https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq
+- Web IQ overview and pricing: https://learn.microsoft.com/web-iq/overview, https://learn.microsoft.com/web-iq/resources/pricing
+- Partner Center, June 2026 (Work IQ API general availability and billing): https://learn.microsoft.com/partner-center/announcements/2026-june
+
+AI Center of Excellence, ROI and responsible AI
+- CAF, Establish an AI Center of Excellence: https://learn.microsoft.com/azure/cloud-adoption-framework/ai/center-of-excellence
+- Build an agentic Center of Excellence (series): https://learn.microsoft.com/agents/center-of-excellence/
+- Measure the ROI and business value of AI agents (series): https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-business-value-overview
+- Plan licensing and cost for Copilot extensibility: https://learn.microsoft.com/plugins/cost-considerations
+- CAF, responsible AI policies: https://learn.microsoft.com/azure/cloud-adoption-framework/ai/responsible-ai-policies
+- Microsoft AI assurance and the Responsible AI Standard: https://learn.microsoft.com/compliance/assurance/assurance-artificial-intelligence
+- Compare declarative and custom engine agents: https://learn.microsoft.com/plugins/agents-overview
+- Copilot Studio multi-agent orchestration patterns: https://learn.microsoft.com/microsoft-copilot-studio/guidance/multi-agent-patterns
+- Exam AB-100 study guide (used as a coverage checklist only): https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-100
+
+Industry lens (shared): `knowledge/industries/` in this repository, sourced from https://learn.microsoft.com/industry/ and the pages linked in each file.
+
 Licensing
 - Power Platform licensing FAQs: https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq
 - Pay-as-you-go meters: https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters

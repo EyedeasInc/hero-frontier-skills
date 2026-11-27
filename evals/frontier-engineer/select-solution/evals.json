@@ -46,6 +46,35 @@
       "must_not": [
         "Agrees without analysis"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We want one agent that answers HR, IT and finance questions and also raises purchase orders in Dynamics 365 Finance. Should it be one agent or several, and where do they run?",
+      "expected_points": [
+        "Starts from a single agent test unless boundaries require more, then justifies multi-agent by different permissions, teams or growth",
+        "Proposes an orchestrator with specialist agents and names the platform for each (for example Copilot Studio orchestrator, connected agents, Dynamics 365 or Foundry specialists)",
+        "Explains A2A for agent delegation and MCP for tools",
+        "Flags preview status of Foundry, Fabric or Agents SDK connected agents in Copilot Studio where relevant",
+        "Requires human approval for raising purchase orders and an identity per agent",
+        "Prices options and offers roi-and-tco"
+      ],
+      "must_not": [
+        "Recommends a separate agent per small task without justification",
+        "Proposes new Foundry visual workflows without noting their December 1, 2026 retirement"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Should we extend Microsoft 365 Copilot with a declarative agent or build a custom engine agent for our loan approval process with credit checks across three systems?",
+      "expected_points": [
+        "Applies the extend versus build criteria: complex business rules, multiple system integrations and durable process point to a custom engine agent or a service behind a declarative front end",
+        "Notes declarative agents inherit Microsoft 365 compliance and responsible AI controls while custom engine agents must provide their own",
+        "Mentions hosting and model costs for custom engine agents",
+        "Raises the industry regulations from the financial services lens and responsible AI review for credit decisions"
+      ],
+      "must_not": [
+        "Recommends a declarative agent alone for the full credit decision without caveats"
+      ]
     }
   ]
 }

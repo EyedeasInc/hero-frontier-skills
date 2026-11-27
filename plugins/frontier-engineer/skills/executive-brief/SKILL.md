@@ -24,6 +24,7 @@ The assessment, estate map, solution options, licensing estimate and validation.
 - **Cite.** Product, licensing and limit claims carry a Microsoft Learn link in the sources section. Community sources are credited by name.
 - **Honest status.** Open items and conditions appear in the brief, not in a footnote.
 - **Placeholders only** for tenant details; the brief may be forwarded.
+- **Industry context.** Name the regulations that shaped the recommendation and link Microsoft's compliance offering page for each, using the industry lens (`knowledge/industries/` in the hero-skills repository, [knowledge/industries](https://github.com/EyedeasInc/hero-skills/tree/main/knowledge/industries)). Say plainly that a Microsoft compliance offering does not make the customer compliant on its own. Mention a Microsoft industry offering only with its current status.
 
 ## Steps
 
@@ -31,9 +32,10 @@ The assessment, estate map, solution options, licensing estimate and validation.
 2. Fill it from the inputs. Keep the main body to about two pages; detail goes in the appendix.
 3. Weigh options against the customer's own criteria and weights (Track E). Show the scoring.
 4. Build the roadmap in phases with a first release that proves value quickly.
-5. List decisions the board must make now, and decisions that can wait (with the date they become blocking).
-6. Read it once as a skeptical board member: any number without a source, any product claim without a link, any assumption presented as fact? Fix it.
-7. Offer to produce a slide version if the user has a slide skill or tool available; do not invent a format.
+5. If the options include agents, add a short **AI value and governance** paragraph: the ROI summary from `roi-and-tco` (complete or not), the operating model from `ai-coe-operating-model` if one was designed, and the responsible AI verdict from `validate-architecture` section 9.
+6. List decisions the board must make now, and decisions that can wait (with the date they become blocking).
+7. Read it once as a skeptical board member: any number without a source, any product claim without a link, any assumption presented as fact? Fix it.
+8. Offer to produce a slide version if the user has a slide skill or tool available; do not invent a format.
 
 ## After the brief
 
