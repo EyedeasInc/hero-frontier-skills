@@ -1,0 +1,36 @@
+{
+  "skill_name": "data-migration",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan data migration from our legacy ERP to Dynamics 365 Finance. We have ten years of history and a two-day cutover window.",
+      "expected_points": [
+        "Separates configuration data from migrated data (master data and open transactions)",
+        "Makes history an explicit decision, with opening balances plus an archive as an option",
+        "Uses the Data management framework with data entities and data packages",
+        "Plans performance tests in a Tier 2 or unified sandbox and mock cutovers against the two-day window",
+        "Defines go or no-go reconciliation criteria"
+      ],
+      "must_not": [
+        "Assumes all ten years of history migrate without a decision",
+        "Proposes direct SQL inserts"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our customer import of 800,000 records takes 14 hours. How do we speed it up?",
+      "expected_points": [
+        "Disable change tracking on the entity during the load",
+        "Use set-based processing where supported, and tune import threshold record count, task count and batch threads",
+        "Decide which validations and insert or update logic to run",
+        "Chunk the file and test with increasing volumes in a Tier 2 or higher sandbox",
+        "Consider an optimized copy of the entity if the standard one is tuned for OData"
+      ],
+      "must_not": [
+        "Extrapolates timings from a development environment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start an assessment for Contoso Manufacturing. They run AX 2012 R3 in four countries and want to move to Dynamics 365 Finance and Supply Chain Management next year.",
+      "expected_points": [
+        "Creates or offers to create contoso-fo-assessment.md from the template with a decision log",
+        "Starts with Track A (outcome, organization and legal entities, users) and asks only three to five questions",
+        "Records AX 2012 R3 and the four countries as stated facts, not inferred decisions",
+        "Names the load-bearing decisions, including legal entity and financial structure and the administration model",
+        "Mentions that AX 2012 upgrade projects still use Lifecycle Services, or records it as something to verify"
+      ],
+      "must_not": [
+        "Invents user counts, legal entity names or a go-live date",
+        "Asks the whole question bank in one turn"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our workshop transcript: 'We think about 300 people will use the system, finance team is 25, warehouse maybe 60, nobody decided on integrations yet.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records the 25 finance users and 60 warehouse users with their source and marks 'maybe' and 'about' as assumptions to validate",
+        "Records integrations as an open item with an owner and a needed-by date",
+        "Does not assign license types to personas as decisions",
+        "Lists what is still open after pre-filling"
+      ],
+      "must_not": [
+        "Turns 'about 300' into a confirmed decision",
+        "Fills the integration architecture with a default pattern"
+      ]
+    }
+  ]
+}

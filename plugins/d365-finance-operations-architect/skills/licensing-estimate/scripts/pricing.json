@@ -1,0 +1,170 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "Microsoft Learn publishes no list prices for Dynamics 365 finance and operations licenses, so every user license price below is null: pass the customer's quote with --price key=value. The reference_prices block holds figures shown on Microsoft's product pricing pages, which state they are informational, vary by region and are confirmed at checkout; the calculator uses them only with --use-pricing-page and labels every such line. Shared SKUs (for example d365_finance, copilot_credit_payg) must match other pricing.json files in this repository.",
+  "items": {
+    "d365_finance": {
+      "label": "Dynamics 365 Finance",
+      "price": null,
+      "unit": "user/month",
+      "kind": "base",
+      "rank": 2,
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_finance_premium": {
+      "label": "Dynamics 365 Finance Premium",
+      "price": null,
+      "unit": "user/month",
+      "kind": "base",
+      "rank": 3,
+      "copilot_credits_included_per_user": 1000,
+      "mcp_tool_charge_exempt": true,
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing"
+    },
+    "d365_supply_chain": {
+      "label": "Dynamics 365 Supply Chain Management",
+      "price": null,
+      "unit": "user/month",
+      "kind": "base",
+      "rank": 2,
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_supply_chain_premium": {
+      "label": "Dynamics 365 Supply Chain Management Premium",
+      "price": null,
+      "unit": "user/month",
+      "kind": "base",
+      "rank": 3,
+      "copilot_credits_included_per_user": 1000,
+      "mcp_tool_charge_exempt": true,
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing"
+    },
+    "d365_commerce": {
+      "label": "Dynamics 365 Commerce",
+      "price": null,
+      "unit": "user/month",
+      "kind": "base",
+      "rank": 2,
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_project_operations": {
+      "label": "Dynamics 365 Project Operations",
+      "price": null,
+      "unit": "user/month",
+      "kind": "base",
+      "rank": 1,
+      "source": "https://learn.microsoft.com/power-platform/admin/view-license-consumption-finops-apps"
+    },
+    "d365_finance_attach": {
+      "label": "Dynamics 365 Finance Attach to Qualifying Dynamics 365 Base Offer",
+      "price": null,
+      "unit": "user/month",
+      "kind": "attach",
+      "app": "finance",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_supply_chain_attach": {
+      "label": "Dynamics 365 Supply Chain Management Attach to Qualifying Dynamics 365 Base Offer",
+      "price": null,
+      "unit": "user/month",
+      "kind": "attach",
+      "app": "supply_chain",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/prepare-for-user-validation"
+    },
+    "d365_commerce_attach": {
+      "label": "Dynamics 365 Commerce Attach to Qualifying Dynamics 365 Base Offer",
+      "price": null,
+      "unit": "user/month",
+      "kind": "attach",
+      "app": "commerce",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_project_operations_attach": {
+      "label": "Dynamics 365 Project Operations Attach to Qualifying Dynamics 365 Base Offer",
+      "price": null,
+      "unit": "user/month",
+      "kind": "attach",
+      "app": "project_operations",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_team_members": {
+      "label": "Dynamics 365 Team Members",
+      "price": null,
+      "unit": "user/month",
+      "kind": "light",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/prepare-for-user-validation"
+    },
+    "d365_operations_activity": {
+      "label": "Dynamics 365 Operations - Activity",
+      "price": null,
+      "unit": "user/month",
+      "kind": "light",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/prepare-for-user-validation"
+    },
+    "commerce_ecommerce_addon": {
+      "label": "Dynamics 365 Commerce e-Commerce add-on",
+      "price": null,
+      "unit": "tenant/month",
+      "kind": "tenant",
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+    },
+    "commerce_headless_addon": {
+      "label": "Dynamics 365 Commerce headless add-on",
+      "price": null,
+      "unit": "tenant/month",
+      "kind": "tenant",
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"
+    },
+    "ppr_addon_pack": {
+      "label": "Power Platform Requests add-on pack (50,000 PPRs)",
+      "price": null,
+      "unit": "pack/month",
+      "kind": "capacity",
+      "source": "https://learn.microsoft.com/power-platform/admin/unified-experience/elastic-compute"
+    },
+    "operations_database_capacity": {
+      "label": "Dynamics 365 Operations database capacity add-on",
+      "price": null,
+      "unit": "GB/month",
+      "kind": "capacity",
+      "source": "https://learn.microsoft.com/power-platform/admin/finance-operations-storage-capacity"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "kind": "meter",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    }
+  },
+  "reference_prices": {
+    "note": "Shown on Microsoft's product pricing pages, paid yearly, US. The pages say prices are for informational purposes only and actual prices appear at checkout. No figure is shown for attach licenses, Team Members, Operations - Activity, PPR packs or capacity add-ons.",
+    "checkedOn": "2026-11-27",
+    "d365_finance": {"price": 210, "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing"},
+    "d365_finance_premium": {"price": 300, "source": "https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing"},
+    "d365_supply_chain": {"price": 210, "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing"},
+    "d365_supply_chain_premium": {"price": 300, "source": "https://www.microsoft.com/en-us/dynamics-365/products/supply-chain-management/pricing"},
+    "d365_commerce": {"price": 210, "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"},
+    "commerce_ecommerce_addon": {"price": 4000, "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"},
+    "commerce_headless_addon": {"price": 4200, "source": "https://www.microsoft.com/en-us/dynamics-365/products/commerce/pricing"},
+    "d365_project_operations": {"price": 135, "source": "https://www.microsoft.com/en-us/dynamics-365/products/project-operations/pricing"}
+  },
+  "capacity_rules": {
+    "source": "https://learn.microsoft.com/power-platform/admin/unified-experience/elastic-compute",
+    "ppr_tenant_base": 500000,
+    "ppr_per_user_license": 5000,
+    "ppr_per_addon_pack": 50000,
+    "ppr_per_aos": 650000,
+    "aos_min_per_environment": 2,
+    "aos_max_per_environment": 80,
+    "minimum_user_licenses_in_learn_example": 20,
+    "operations_database_gb_per_base_license": 4,
+    "operations_database_source": "https://learn.microsoft.com/power-platform/admin/finance-operations-storage-capacity"
+  },
+  "agent_rules": {
+    "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing",
+    "copilot_studio_agent_action_credits": 5,
+    "copilot_studio_rates_source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "other_client_credits_per_tool_call": 0.1
+  }
+}

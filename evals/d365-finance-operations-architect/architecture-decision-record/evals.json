@@ -1,0 +1,35 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR for using dual-write for customers and products between Sales and Finance.",
+      "expected_points": [
+        "Uses the ADR template with status, date, decided by and assessment references",
+        "Considers at least two options, including virtual tables or an integration platform",
+        "Consequences cover licensing, security, ALM and service updates, integration and data, support and exit cost",
+        "Sources list Microsoft Learn pages with the date checked",
+        "Status is Proposed if no named person has decided"
+      ],
+      "must_not": [
+        "Writes 'the project decided' instead of a named person"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Record our decision to stay on Lifecycle Services for now even though we could migrate sandboxes.",
+      "expected_points": [
+        "Captures the context: migration is a one-way public preview, production not recommended during preview",
+        "Lists options (stay, migrate sandboxes now, full migration later) with trade-offs",
+        "Records consequences such as the need for UDEs and pipelines before migration",
+        "Cites the Learn migration page with the date checked",
+        "Adds an Architect's note if the architect disagrees"
+      ],
+      "must_not": [
+        "Presents the preview as generally available"
+      ]
+    }
+  ]
+}

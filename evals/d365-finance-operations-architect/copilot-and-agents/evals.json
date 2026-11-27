@@ -1,0 +1,35 @@
+{
+  "skill_name": "copilot-and-agents",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want an agent in Claude Code that reads purchase orders and updates delivery dates in Dynamics 365 Supply Chain Management. What do we need?",
+      "expected_points": [
+        "Use the dynamic Dynamics 365 ERP MCP server; the static server retired October 1, 2026",
+        "Prerequisites: version 10.0.47 or the listed PQUs, the feature enabled, the client on Allowed MCP Clients, Tier 2 or UDE",
+        "Run under an identity with a least privilege role; results are trimmed to that role",
+        "Cost: 0.1 Copilot Credits per tool call plus the client's token charges, Premium users exempt",
+        "Notes limits such as unsupported controls and downtime during servicing"
+      ],
+      "must_not": [
+        "Suggests the static ERP MCP server",
+        "Suggests a shared administrator account for the agent"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Does our autonomous reconciliation agent need its own Dynamics 365 Finance license?",
+      "expected_points": [
+        "Agent identities are exempt from user licensing when assigned the System agent role and built in Copilot Studio or connected through an ERP MCP server",
+        "System agent grants no permissions; add separate least privilege roles",
+        "People who chat with an agent still need their own user license",
+        "Mentions the prebuilt Account Reconciliation agent (production ready preview) before building custom"
+      ],
+      "must_not": [
+        "Adds privileges to the System agent role"
+      ]
+    }
+  ]
+}
