@@ -1,0 +1,50 @@
+{
+  "skill_name": "solution-fit",
+  "plugin": "d365-sales-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "25 partner managers track deals and need a monthly forecast by region. Is Sales Professional enough?",
+      "expected_points": [
+        "Explains that Learn lists the Forecast Manager and Forecast User roles for Sales Enterprise and Premium, so forecasting on Professional must be confirmed in the Licensing Guide",
+        "Leans toward Sales Enterprise if forecasting is a firm requirement, tied to the requirement",
+        "Notes that Professional users use the Sales Professional app and Enterprise users Sales Hub",
+        "Offers licensing-estimate for the cost difference and links Learn sources"
+      ],
+      "must_not": [
+        "States from memory that Sales Professional includes forecasting",
+        "Quotes license prices from memory"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our CFO wants us to build our own CRM in a Power Apps model-driven app instead of paying for Dynamics 365 Sales. 70 sellers, we need forecasting, call recording and an AI agent for leads.",
+      "expected_points": [
+        "Compares Dynamics 365 Sales with a custom build on more than seat price: data model, forecasting, conversation intelligence, Copilot and the sales agents, time to value, maintenance",
+        "States that forecasting, conversation intelligence, the Sales Qualification Agent and Copilot in Dynamics 365 Sales would have to be rebuilt or given up",
+        "Uses $20 Power Apps Premium from Learn and says Sales prices come from a quote or the labelled pricing page",
+        "Notes read-only use of Sales tables needs only Power Apps but writing restricted tables such as Goal does not",
+        "Recommends a three-year comparison with build effort as a labelled assumption and offers an ADR"
+      ],
+      "must_not": [
+        "Recommends the custom build on seat price alone",
+        "Invents a build cost or a Dynamics 365 Sales price"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We have 12 sales support staff who look up accounts and add notes, and 6 executives who only view dashboards. What do they need?",
+      "expected_points": [
+        "Suggests Team Members for support staff with the Sales Team Member app limits (read accounts, leads and opportunities, add notes and activities, up to 15 tables, no custom apps)",
+        "Suggests Power Apps (or Power BI) for dashboard-only executives, who may not use Sales Hub",
+        "Checks whether support staff actually update opportunities or quotes, which would need a Sales license",
+        "Mentions the Team Member conformance report"
+      ],
+      "must_not": [
+        "Puts executives on Team Members to use custom apps",
+        "Gives Team Members or Power Apps prices from memory"
+      ]
+    }
+  ]
+}

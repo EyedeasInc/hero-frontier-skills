@@ -1,0 +1,120 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "items holds prices Microsoft publishes on Microsoft Learn, keyed and priced exactly as in the other pricing.json files in this repository (the validator checks shared keys). A null price means Learn does not publish one: pass the customer's quote with --price key=value. Dynamics 365 Sales list prices are shown on Microsoft's Sales pricing page, which says they may not reflect the actual list price in every currency, country or region; they live in pricing_page_reference and are used only when the user passes --use-pricing-page, labelled as such. Prices exclude enterprise agreements, education, nonprofit, government and negotiated discounts.",
+  "items": {
+    "d365_sales_professional": {
+      "label": "Dynamics 365 Sales Professional",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_sales_enterprise": {
+      "label": "Dynamics 365 Sales Enterprise",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_sales_premium": {
+      "label": "Dynamics 365 Sales Premium",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "relationship_sales": {
+      "label": "Microsoft Relationship Sales (Sales Enterprise plus LinkedIn Sales Navigator)",
+      "price": null,
+      "unit": "user/month",
+      "condition": "Not available for direct purchase; through a Microsoft representative or partner",
+      "source": "https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales"
+    },
+    "d365_team_members": {
+      "label": "Dynamics 365 Team Members",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "linkedin_sales_navigator_advanced_plus": {
+      "label": "LinkedIn Sales Navigator Advanced Plus",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/sales/linkedin/integrate-sales-navigator"
+    },
+    "m365_copilot": {
+      "label": "Microsoft 365 Copilot (enterprise add-on)",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    },
+    "customer_insights": {
+      "label": "Dynamics 365 Customer Insights (tenant license)",
+      "price": null,
+      "unit": "tenant/month",
+      "source": "https://learn.microsoft.com/dynamics365/customer-insights/data/overview"
+    },
+    "power_apps_premium": {
+      "label": "Power Apps Premium",
+      "price": 20,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_apps_premium_volume": {
+      "label": "Power Apps Premium (2,000+ new user licenses)",
+      "price": 12,
+      "unit": "user/month",
+      "condition": "Only with 2,000 or more new user licenses",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_apps_payg": {
+      "label": "Power Apps pay-as-you-go",
+      "price": 10,
+      "unit": "active user/app/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    }
+  },
+  "pricing_page_reference": {
+    "source": "https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing",
+    "checkedOn": "2026-11-27",
+    "unit": "user/month, paid yearly",
+    "caveat": "Microsoft's pricing page states that prices may not reflect the actual list price because of currency, country and regional factors. Use only with --use-pricing-page and confirm every figure in the customer's quote.",
+    "prices": {
+      "d365_sales_professional": 65,
+      "d365_sales_enterprise": 105,
+      "d365_sales_premium": 150
+    },
+    "included_copilot_credits_per_user_month": {
+      "d365_sales_premium": 1000
+    }
+  },
+  "sales_enterprise_capacity": {
+    "source": "https://learn.microsoft.com/dynamics365/sales/digital-selling#licensing-options",
+    "sequence_connected_records_per_month": 1500,
+    "predictive_scoring_records_per_month": 1500,
+    "note": "Sales Premium has no limit on either. Learn states the figures for the Sales Enterprise license without saying whether they are per tenant or per user; confirm in the Dynamics 365 Licensing Guide."
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13,
+    "premium_reasoning_per_1000_tokens": 10,
+    "content_processing_per_page": 8,
+    "text_genai_basic_per_10_responses": 1,
+    "text_genai_standard_per_10_responses": 15
+  }
+}

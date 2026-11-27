@@ -1,0 +1,47 @@
+{
+  "skill_name": "integration-patterns",
+  "plugin": "d365-sales-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Sellers want their Outlook emails on opportunities and want to call from the CRM with recording.",
+      "expected_points": [
+        "Server-side synchronization with Exchange plus Dynamics 365 App for Outlook, with mailbox approval",
+        "Teams dialer and conversation intelligence with Teams Phone, Calling Plan or Direct Routing, numbers and storage choice",
+        "Records the obligation to notify callers and get consent where required",
+        "Avoids the removed Sales Hub Dialer and the legacy Outlook add-in"
+      ],
+      "must_not": [
+        "Recommends the Sales Hub Dialer",
+        "Recommends the legacy Dynamics 365 for Outlook add-in"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Orders, prices and stock live in Supply Chain Management. Sellers quote in Sales. How should they connect?",
+      "expected_points": [
+        "Recommends dual-write prospect to cash and asks which system is the price master",
+        "Mentions Sales pricing settings (system pricing calculation, line item discount) or the newer pricing integration",
+        "Mentions separate number sequences and required site and warehouse on lines",
+        "Names the system of record per domain in an integration map"
+      ],
+      "must_not": [
+        "Proposes a custom nightly CSV sync as the first option"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Marketing runs Customer Insights Journeys and wants to hand qualified leads to sales and keep SMS opt-outs right.",
+      "expected_points": [
+        "Uses real-time journeys qualification with live scoring models to mark leads sales ready, then assignment or a sales sequence",
+        "Notes outbound marketing is being removed and must not be used",
+        "Explains that STOP and START text replies do not update Contact Point Consent automatically and plans a flow, crediting the community source",
+        "Aligns consent with the Sales Qualification Agent's own opt-out handling if agents are used"
+      ],
+      "must_not": [
+        "Designs with outbound marketing lead scoring"
+      ]
+    }
+  ]
+}

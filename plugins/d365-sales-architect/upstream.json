@@ -1,0 +1,97 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins and MCP servers this plugin hands build work to. testedVersion is the version read from each plugin's .claude-plugin/plugin.json (or npm) on checkedOn; hosted MCP services have no version (null). Dynamics 365 Sales itself is configured through the Sales Hub app and the Power Platform admin center, which no official plugin automates; the build briefs say so where it applies. When a newer version ships, re-run the evals before raising it.",
+  "plugins": [
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Tables, columns, relationships, business units, teams, security roles and solutions in the Dynamics 365 Sales environment"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Custom model-driven apps beside Sales Hub (executive, partner or operations apps) and generative pages inside Sales Hub"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "Cloud flows around the sales process (approvals, notifications, ERP and marketing hand-offs) and custom assistant cards"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Custom standard harness agents that extend sales scenarios, and the glossary and synonyms of the Copilot in Dynamics 365 Sales agent"
+    },
+    {
+      "name": "mcs-assistant",
+      "source": "microsoft/copilot-studio-plugin",
+      "path": ".",
+      "testedVersion": "1.0.2",
+      "license": "MIT",
+      "usedFor": "Microsoft Copilot harness agents and declarative agents that extend the Sales agent in Microsoft 365 Copilot"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Environment strategy, ALM, data policies and governance around the Sales environment (community companion in this marketplace)"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/fabric-powerbi-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Sales reporting, Link to Fabric for Dataverse and Power BI licensing (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding product, licensing, limits and deprecation statements in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "dynamics-365-sales-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/sales/model-context-protocol-sales-overview",
+      "testedVersion": null,
+      "usedFor": "Sales Qualification Agent, Sales Opportunity Agent and Copilot in Dynamics 365 Sales tools plus Dataverse record operations for custom agents; tool calls consume Copilot Credits"
+    },
+    {
+      "name": "dataverse-mcp",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp",
+      "testedVersion": null,
+      "usedFor": "Reading and writing Dataverse records and metadata from agents; tools are billed at Copilot Credit rates"
+    },
+    {
+      "name": "copilot-studio-mcp",
+      "source": "npm:@microsoft/copilot-studio-mcp",
+      "testedVersion": "1.0.4",
+      "usedFor": "Microsoft Copilot harness agents, workflows and Copilot Credit consumption"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}
