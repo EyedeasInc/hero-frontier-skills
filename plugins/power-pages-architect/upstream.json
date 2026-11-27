@@ -1,0 +1,61 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins, MCP servers, tools and services this plugin builds on or hands work to. testedVersion is the version read from each plugin's .claude-plugin/plugin.json in its GitHub repository, or from the installed tool, on checkedOn; null means a hosted service with no version to pin. When a newer version ships, re-run the evals in evals/power-pages-architect/ before raising it.",
+  "plugins": [
+    {
+      "name": "power-pages",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-pages",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Creating and activating sites (classic and SPA), editing downloaded classic sites (/edit-site), every SPA build step (/setup-datamodel, /integrate-webapi, /setup-auth, /create-webroles, /deploy-site, /test-site), data model and Bootstrap migration, firewall, headers, security review and ALM. This plugin is a superset: its architect AI skills decide, and its pp-* AI skills edit live classic site records that Microsoft's plugin does not build."
+    },
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Dataverse connection, tables, columns, relationships and solutions behind a site (/dv-connect, /dv-metadata, /dv-solution); the pp-* scripts reuse its auth pattern when present"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding the site type decision, security, licensing and limits in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    }
+  ],
+  "tools": [
+    {
+      "name": "pac",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/introduction",
+      "testedVersion": "2.13.1",
+      "usedFor": "pac pages download, upload, migrate-datamodel and bootstrap-migrate, pac power-pages site lifecycle and WAF commands (Preview), and pac pages upload-code-site for SPA sites"
+    }
+  ],
+  "hostedServices": [
+    {
+      "name": "Dataverse Web API",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/overview",
+      "testedVersion": null,
+      "usedFor": "Reading and patching mspp_* records and powerpagecomponent rows on enhanced data model sites"
+    },
+    {
+      "name": "Power Pages",
+      "source": "https://learn.microsoft.com/power-pages/",
+      "testedVersion": null,
+      "usedFor": "The site runtime, Web API (/_api), server logic, caching and the design studio"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}
