@@ -7,12 +7,12 @@ metadata:
   version: "0.2.0"
 ---
 
-# The Power Pages Web API for a table — enable, consume, audit, disable
+# The Power Pages Web API for a table: enable, consume, audit, disable
 
 > **Microsoft's plugin.** Microsoft's power-pages plugin plans Web API work on a downloaded site copy with `/integrate-webapi` (non-SPA route) and cleans up wildcard fields with `/migrate-webapi-selectall`. Use this skill to change the live Web API site settings and write the `safeAjax` calls.
 
 The **Power Pages Web API** lets front-end JavaScript on a page read and write Dataverse
-records through same-origin `/_api/*` endpoints — no custom back end. On a **non-SPA
+records through same-origin `/_api/*` endpoints, with no custom back end. On a **non-SPA
 (enhanced-data-model, `mspp_*`)** site you turn it on **per table** with two site-setting
 records, then call it from the page with the platform's `webapi.safeAjax` wrapper.
 
@@ -26,7 +26,7 @@ hand-rolled `fetch`). Both are covered below.
 
 ## The model: two site settings per table
 
-The Web API is configured through **`mspp_sitesetting`** records — name/value rows scoped to one
+The Web API is configured through **`mspp_sitesetting`** records: name/value rows scoped to one
 website (`_mspp_websiteid_value`). To expose table `<table>` (its **entity LogicalName**, e.g.
 `account`, `contact`, `nnn_project`) you create:
 
@@ -34,19 +34,19 @@ website (`_mspp_websiteid_value`). To expose table `<table>` (its **entity Logic
 |---|---|---|
 | `Webapi/<table>/enabled` | `true` | Switches the `/_api/<entityset>` endpoint on for this table |
 | `Webapi/<table>/fields` | `col1,col2,col3` (or `*`) | The exact columns the API may read/write |
-| `Webapi/<table>/errors/innererror` | `true` *(optional)* | Returns full inner-error text — handy while developing, drop it in prod |
+| `Webapi/<table>/errors/innererror` | `true` *(optional)* | Returns full inner-error text. Handy while developing; drop it in prod |
 
 Notes that matter:
 
 - `<table>` is the **entity LogicalName** (singular, e.g. `nnn_project`), **not** the entity-set
   (plural) name you put in the URL. The endpoint URL uses the entity-set: `/_api/nnn_projects`.
-- **`fields` is a comma-separated list of column LogicalNames — case-sensitive.** `Name` and
+- **`fields` is a comma-separated list of column LogicalNames, case-sensitive.** `Name` and
   `name` are different; a wrong case silently drops the column. Verify each name against table
   metadata (below); don't guess.
 - **Prefer least-field over `*`.** `*` exposes every column of the table to any web role that has
-  a table permission — including columns the page never touches. List only what the page reads or
+  a table permission, including columns the page never touches. List only what the page reads or
   writes. Widen later if needed; you can't un-leak.
-- These are ordinary `mspp_sitesetting` rows — read them live, then PATCH the existing one or POST
+- These are ordinary `mspp_sitesetting` rows. Read them live, then PATCH the existing one or POST
   a new one. **Never batch-upload the whole site to push one setting.**
 
 ### Get the exact column LogicalNames (don't guess)
@@ -61,9 +61,9 @@ GET /api/data/v9.2/EntityDefinitions(LogicalName='nnn_project')/Attributes
 Pick the columns the page needs (plus the primary key `nnn_projectid` and typically
 `statecode`/`statuscode` if you show status). That set becomes your `fields` value.
 
-## Step 1 — Read live: does the setting already exist?
+## Step 1: Read live: does the setting already exist?
 
-Scope by **website** — a tenant can host several sites, each with its own settings.
+Scope by **website**. A tenant can host several sites, each with its own settings.
 
 ```
 GET /api/data/v9.2/mspp_sitesettings
@@ -71,12 +71,12 @@ GET /api/data/v9.2/mspp_sitesettings
     &$filter=_mspp_websiteid_value eq <SITEID> and startswith(mspp_name,'Webapi/nnn_project/')
 ```
 
-If a setting exists, you **PATCH** it (don't create a duplicate — two rows with the same name is
+If a setting exists, you **PATCH** it (don't create a duplicate; two rows with the same name is
 ambiguous and the runtime may pick either). If not, you **POST** it.
 
-## Step 2 — Create or update the two settings
+## Step 2: Create or update the two settings
 
-**Create (POST)** — bind the website with `@odata.bind`:
+**Create (POST)**: bind the website with `@odata.bind`:
 
 ```jsonc
 POST /api/data/v9.2/mspp_sitesettings
@@ -96,7 +96,7 @@ POST /api/data/v9.2/mspp_sitesettings
 }
 ```
 
-**Update (PATCH)** an existing row by id — change only the value:
+**Update (PATCH)** an existing row by id, changing only the value:
 
 ```
 PATCH /api/data/v9.2/mspp_sitesettings(<SETTINGID>)   { "mspp_value": "nnn_projectid,nnn_name,nnn_status" }
@@ -104,7 +104,7 @@ PATCH /api/data/v9.2/mspp_sitesettings(<SETTINGID>)   { "mspp_value": "nnn_proje
 
 The bundled script does the read-live → PATCH-else-POST for both settings idempotently.
 
-## Step 3 — Call it from the page (the client-side rule)
+## Step 3: Call it from the page (the client-side rule)
 
 **You MUST include the "Power Apps Web API Wrapper Function" template and call
 `webapi.safeAjax(...)`. Do not roll your own wrapper.** The wrapper attaches the
@@ -112,13 +112,13 @@ The bundled script does the read-live → PATCH-else-POST for both settings idem
 hand-rolled `fetch`/`$.ajax` will get **403** on writes because it's missing that token.
 
 Add the template to the page (Studio: *Sync* → the page's content, or include it in the web
-template) — it defines the global `webapi.safeAjax`:
+template). It defines the global `webapi.safeAjax`:
 
 ```html
 {% include 'Power Apps Web API Wrapper Function' %}
 ```
 
-**GET** (list / read) — safeAjax returns a jQuery promise; the payload is in `data.value`:
+**GET** (list / read): safeAjax returns a jQuery promise; the payload is in `data.value`:
 
 ```html
 <script>
@@ -136,7 +136,7 @@ template) — it defines the global `webapi.safeAjax`:
 </script>
 ```
 
-**POST** (create) — send only columns that are in your `fields` list:
+**POST** (create): send only columns that are in your `fields` list:
 
 ```html
 <script>
@@ -157,12 +157,12 @@ template) — it defines the global `webapi.safeAjax`:
 **PATCH / DELETE** follow the same shape (`type: "PATCH"` with a body, or `type: "DELETE"`) against
 `/_api/nnn_projects(<recordId>)`.
 
-> ⚠️ **File columns.** For `/_api/file/*` (uploading to a File/Image column) you must **also** go
-> through `webapi.safeAjax` — **never** call `fetch()` against `/_api/file/*`. The file endpoint
+> **File columns.** For `/_api/file/*` (uploading to a File/Image column) you must **also** go
+> through `webapi.safeAjax`. **Never** call `fetch()` against `/_api/file/*`. The file endpoint
 > needs the same verification token and header handling the wrapper provides; a raw `fetch` will
 > fail or 403.
 
-## Step 4 — Security is still enforced (table permissions + web roles)
+## Step 4: Security is still enforced (table permissions + web roles)
 
 The Web API respects the site's **table permissions** and **web roles** exactly like server-rendered
 Liquid does. Two settings turn the endpoint *on*; they do **not** grant access.
@@ -176,7 +176,7 @@ for PATCH, Delete for DELETE) and a scope (Global / Contact / Account / Self…)
 - Anonymous pages need the permission bound to the **Anonymous Users** web role; authenticated pages
   to **Authenticated Users** (or a custom role).
 
-Set these up with the **pp-tablepermission** workflow — enabling the Web API is orthogonal to it, and
+Set these up with the **pp-tablepermission** workflow. Enabling the Web API is orthogonal to it, and
 you almost always need both. If a page "silently returns nothing," check the table permission and its
 web-role binding **before** re-checking the site settings.
 
@@ -214,16 +214,16 @@ webapi.safeAjax({
 - Use `<fetch count="..." page="...">` or paging cookies for large reads; simple paging stops at
   50,000 rows.
 
-## Step 5 — Publish & verify
+## Step 5: Publish & verify
 
-1. **Clear the portal cache:** site settings are cached — open `/_services/about` and click
+1. **Clear the portal cache:** site settings are cached. Open `/_services/about` and click
    **Clear cache**, or the new `Webapi/*` values won't take effect.
-2. **Verify the endpoint** while signed in as a user who has the table permission — load
+2. **Verify the endpoint** while signed in as a user who has the table permission: load
    `/_api/nnn_projects?$select=nnn_name&$top=1` in the browser. A JSON `{ "value": [ … ] }` means
    enabled + permitted. `{ "value": [] }` on data you expect → a table-permission/web-role gap.
    A `404`/`"resource not found"` on the entity set → the `enabled` setting is missing or the
    `<table>` name is wrong.
-3. **Verify a column** you expect is present in the response — a column absent from `fields`
+3. **Verify a column** you expect is present in the response. A column absent from `fields`
    (or misspelled/wrong-case) simply won't appear.
 
 ## Bundled helper
@@ -237,7 +237,7 @@ python scripts/set_webapi_setting.py --url https://org.crm.dynamics.com --site <
   [--innererror] [--dry-run]
 ```
 
-- `--fields "*"` exposes all columns (least-field is preferred — pass the explicit list).
+- `--fields "*"` exposes all columns (least-field is preferred, so pass the explicit list).
 - `--innererror` also sets `Webapi/<table>/errors/innererror = true` (dev aid; omit in prod).
 - `--dry-run` prints what it would create/update without writing.
 
@@ -247,20 +247,20 @@ from `--url` or the env var of the same name.
 
 ## Field & option reference
 
-- Table: `mspp_sitesetting` (columns `mspp_name`, `mspp_value`, lookup `mspp_websiteid`) — enhanced
+- Table: `mspp_sitesetting` (columns `mspp_name`, `mspp_value`, lookup `mspp_websiteid`), enhanced
   data model (`mspp_*`, **not** `adx_*`).
 - Setting names (exact): `Webapi/<table>/enabled`, `Webapi/<table>/fields`,
-  `Webapi/<table>/errors/innererror` — `<table>` is the entity **LogicalName** (singular).
+  `Webapi/<table>/errors/innererror`. `<table>` is the entity **LogicalName** (singular).
 - Endpoint URL uses the entity **set** (plural): `/_api/<entityset>` and `/_api/<entityset>(<id>)`.
 - `fields` = comma-separated **case-sensitive** column LogicalNames, or `*`. Expose least.
 - Client rule: include `{% include 'Power Apps Web API Wrapper Function' %}` and call
   `webapi.safeAjax(...)`. Never roll your own wrapper; never `fetch()` `/_api/file/*`.
-- Security: still gated by **table permissions + web roles** — enabling the API grants nothing.
+- Security: still gated by **table permissions + web roles**. Enabling the API grants nothing.
 - Always scope by **website** (`_mspp_websiteid_value`); read live, PATCH-else-POST, never
   batch-upload; clear the cache after changing settings.
 
 ## Microsoft docs & shared references
 
-- **Wildcard `Webapi/<table>/fields = *` is being removed** — no new sites Aug 2026; removed for **all sites Sept 14, 2026**. Use an explicit least-privilege column list, or set `Webapi/<table>/UseFieldsFromView = True` with a public **`Power Pages Web API Columns`** view (site v9.8.8.x+). No column is exempt (list file/image/rich-text explicitly).
-- The Web API serves **data tables only** — `mspp_`/`adx_` config tables are unsupported. A `GET` with nested Parental/Contact/Account permissions may need **FetchXML** (`?fetchXml=`, see Step 4).
+- **Wildcard `Webapi/<table>/fields = *` is being removed**: no new sites Aug 2026; removed for **all sites Sept 14, 2026**. Use an explicit least-privilege column list, or set `Webapi/<table>/UseFieldsFromView = True` with a public **`Power Pages Web API Columns`** view (site v9.8.8.x+). No column is exempt (list file/image/rich-text explicitly).
+- The Web API serves **data tables only**; `mspp_`/`adx_` config tables are unsupported. A `GET` with nested Parental/Contact/Account permissions may need **FetchXML** (`?fetchXml=`, see Step 4).
 - Full detail: `../../references/webapi-field-configuration.md`.

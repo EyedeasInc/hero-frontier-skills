@@ -1,6 +1,6 @@
 ---
 name: pp-headers
-description: "Inspect and configure the security response headers a non-SPA (enhanced-data-model, mspp_*) Power Pages site sends to browsers — Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, HSTS, referrer/permissions policy, and cookie/CORS behavior — through the mspp_sitesetting records that drive them, then verify the live responses. If Microsoft's power-pages plugin is installed, prefer its /manage-headers; use this skill when that plugin is not installed, or to patch the live mspp_sitesetting records directly. WHEN: configure security headers, add or fix a Content Security Policy, set CSP on a portal, add X-Frame-Options / HSTS / nosniff, fix CSP errors, harden browser headers, clickjacking protection, cookie SameSite, manage-headers, why is my portal missing security headers."
+description: "Inspect and configure the security response headers a non-SPA (enhanced-data-model, mspp_*) Power Pages site sends to browsers (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, HSTS, referrer/permissions policy, and cookie/CORS behavior) through the mspp_sitesetting records that drive them, then verify the live responses. If Microsoft's power-pages plugin is installed, prefer its /manage-headers; use this skill when that plugin is not installed, or to patch the live mspp_sitesetting records directly. WHEN: configure security headers, add or fix a Content Security Policy, set CSP on a portal, add X-Frame-Options / HSTS / nosniff, fix CSP errors, harden browser headers, clickjacking protection, cookie SameSite, manage-headers, why is my portal missing security headers."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -12,7 +12,7 @@ metadata:
 > **Microsoft's plugin.** Microsoft's power-pages plugin ships `/manage-headers` for the same headers. Prefer it when that plugin is installed; use this skill without it, or when you want to patch the live `mspp_sitesetting` records directly and check the responses on the wire.
 
 Configure the **security response headers** a non-SPA (enhanced-data-model, `mspp_*`) Power
-Pages site sends to browsers — driven by **`mspp_sitesetting`** records — then verify the live
+Pages site sends to browsers, driven by **`mspp_sitesetting`** records, then verify the live
 responses carry them. This is the header/CSP layer referenced by `pp-securityreview` (check #5).
 
 > Read `../../references/non-spa-site-editing-model.md` first. Headers are **site settings**, so
@@ -25,7 +25,7 @@ responses carry them. This is the header/CSP layer referenced by `pp-securityrev
 > first** (below) and match the names already in use; confirm against Microsoft's Power Pages
 > security-header docs before inventing a new one.
 
-## Step 1 — List the current header settings (scope by site)
+## Step 1: List the current header settings (scope by site)
 
 ```
 GET /api/data/v9.2/mspp_sitesettings?$filter=_mspp_websiteid_value eq <SITEID>
@@ -43,7 +43,7 @@ Scan for the header-related names in use, typically among:
 | Referrer | `HTTP/Referrer-Policy` | `strict-origin-when-cross-origin` |
 | Permissions | `HTTP/Permissions-Policy` | least-privilege feature list |
 
-## Step 2 — Create or update a header setting
+## Step 2: Create or update a header setting
 
 Update an existing setting's value:
 
@@ -62,7 +62,7 @@ POST /api/data/v9.2/mspp_sitesettings
 }
 ```
 
-## Content-Security-Policy — the high-value one
+## Content-Security-Policy: the high-value one
 
 A missing or `unsafe-inline` CSP turns a single XSS into full script execution. Build a policy
 that reflects what the site actually loads, then tighten:
@@ -77,18 +77,18 @@ frame-ancestors 'self';
 ```
 
 If the site has inline scripts you can't remove, prefer **nonces/hashes** over
-`unsafe-inline`. Roll a strict CSP out carefully — a too-tight policy blanks pages; watch the
+`unsafe-inline`. Roll a strict CSP out carefully: a too-tight policy blanks pages; watch the
 browser console for `Refused to …` violations and widen only what's genuinely needed.
 
-## Step 3 — Cookies & CORS (related settings)
+## Step 3: Cookies & CORS (related settings)
 
 Cookie `SameSite`/secure behavior and cross-origin sharing are governed by their own site
-settings (names vary by version — list them as in Step 1). Prefer `SameSite=Lax`/`Strict` and a
+settings (names vary by version; list them as in Step 1). Prefer `SameSite=Lax`/`Strict` and a
 narrowly-scoped CORS allow-list; never reflect an arbitrary `Origin`.
 
-## Step 4 — Flush cache & verify on the wire
+## Step 4: Flush cache & verify on the wire
 
-Header settings are cached — flush (`pp-cache`), then confirm the **live response** carries the
+Header settings are cached. Flush (`pp-cache`), then confirm the **live response** carries the
 header (not just that the setting exists):
 
 ```
@@ -100,15 +100,15 @@ violations on a normal page load.
 
 ## Notes
 
-- **List first, match existing names** — don't create a duplicate under a different naming
+- **List first, match existing names.** Don't create a duplicate under a different naming
   scheme; that leaves two half-configured settings.
-- Set the header, flush, then **verify on the wire** — an `mspp_sitesetting` row present but not
+- Set the header, flush, then **verify on the wire**. An `mspp_sitesetting` row present but not
   reflected in the response usually means the cache wasn't flushed or the name is wrong.
-- Headers are defense-in-depth; they reduce XSS blast radius but don't replace escaping — see
+- Headers are defense-in-depth; they reduce XSS blast radius but don't replace escaping. See
   `pp-securityreview` and `pp-liquid`.
 - Auth: Dataverse MCP or a Web API bearer token (`DATAVERSE_TOKEN`), per the shared backbone.
 
 ## Microsoft docs & shared references
 
-- `Cache-Control` and **HSTS** (`HTTP/Strict-Transport-Security`) are **platform-managed** — a site setting has no effect. SameSite is set via `HTTP/SameSite/Default` and `HTTP/SameSite/{CookieName}` (default Lax). Newer environments enforce a stricter CSP.
+- `Cache-Control` and **HSTS** (`HTTP/Strict-Transport-Security`) are **platform-managed**; a site setting has no effect. SameSite is set via `HTTP/SameSite/Default` and `HTTP/SameSite/{CookieName}` (default Lax). Newer environments enforce a stricter CSP.
 - Full detail: `../../references/site-settings-catalog.md`.

@@ -1,11 +1,11 @@
-# Non-SPA (enhanced-data-model) Power Pages — editing model
+# Non-SPA (enhanced-data-model) Power Pages: editing model
 
 Shared backbone for every skill in this plugin. Read this first; individual skills assume it.
 
 ## What "non-SPA site" means here
 
 A **non-SPA Power Pages site** is a Studio/Liquid site built on the **enhanced data model**
-(`mspp_*` Dataverse tables) — web pages, web templates, web files, content snippets, site
+(`mspp_*` Dataverse tables): web pages, web templates, web files, content snippets, site
 settings, web roles, table permissions, and Liquid. This is **not** a code site (React/Vite SPA);
 those are covered by Microsoft's `power-pages` code-site plugin. This plugin fills the gap for the
 classic, Dataverse-backed sites.
@@ -17,10 +17,10 @@ classic, Dataverse-backed sites.
 
 Enhanced-model components can be touched two ways. Know which a skill uses:
 
-1. **Dedicated `mspp_*` tables** — `mspp_webpage`, `mspp_webrole`, `mspp_entitypermission`,
+1. **Dedicated `mspp_*` tables**: `mspp_webpage`, `mspp_webrole`, `mspp_entitypermission`,
    `mspp_sitesetting`, `mspp_weblinkset`… Use these for records that have first-class tables
    (pages, roles, permissions, settings, nav).
-2. **The unified `powerpagecomponent` table** — the surface the Studio and the Power Pages
+2. **The unified `powerpagecomponent` table**: the surface the Studio and the Power Pages
    management API use for *content* components. Rows are distinguished by
    `powerpagecomponenttype` and carry a `content` JSON string (and/or a `filecontent` File
    column). This is what you PATCH for **web templates, web files, and server logic**.
@@ -31,22 +31,22 @@ Enhanced-model components can be touched two ways. Know which a skill uses:
 |---|---|---|
 | **8** | Web template | `content` = JSON **`{"source": "<liquid/html>", "mimetype": ...}`** |
 | **3** | Web file (CSS/JS/image/binary) | bytes in the **`filecontent`** File column (base64 on the wire) |
-| **15** | Server logic — **code** | `content` = JSON **`{"source": "<js>", "webroles": [...]}`** |
-| **35** | Server logic — **metadata** | `content` = JSON (web roles, display name, description) |
+| **15** | Server logic: **code** | `content` = JSON **`{"source": "<js>", "webroles": [...]}`** |
+| **35** | Server logic: **metadata** | `content` = JSON (web roles, display name, description) |
 
-Always scope by website — `_powerpagesiteid_value` on components, `_mspp_websiteid_value` on
+Always scope by website: `_powerpagesiteid_value` on components, `_mspp_websiteid_value` on
 `mspp_*` rows. One tenant/env can host several sites.
 
 ## Golden rules (learned the hard way)
 
-1. **Read live before you edit — every time.** A local `src-control` / pac-download folder is a
+1. **Read live before you edit, every time.** A local `src-control` / pac-download folder is a
    **stale snapshot**. GET the live component from Dataverse, apply your change onto *that*, then
    PATCH it back. Never patch on top of a local copy without refreshing first.
 2. **Patch components individually via the Dataverse Web API. Never batch-upload.** Do not
-   `pac pages upload` a whole site to push one change — it can clobber live edits made in Studio.
+   `pac pages upload` a whole site to push one change, because it can clobber live edits made in Studio.
    Each skill PATCHes the single component it owns.
 3. **Parse the component `content` robustly.** It is a JSON string. `json.loads(raw)` it
-   **directly**. Do **not** `html.unescape()` it first — for most components that corrupts
+   **directly**. Do **not** `html.unescape()` it first; for most components that corrupts
    legitimate `&`/`"`/`<` inside the source and throws `JSONDecodeError`. Only fall back to
    `html.unescape` if the direct parse fails.
 4. **PowerShell payload trap.** If you must push a component `source` from PowerShell, read the
@@ -61,7 +61,7 @@ Always scope by website — `_powerpagesiteid_value` on components, `_mspp_websi
 
 ## Auth pattern (shared by every bundled script)
 
-Each script acquires a token the same way — reuse a workspace `scripts/auth.py` if present, else a
+Each script acquires a token the same way: reuse a workspace `scripts/auth.py` if present, else a
 bearer token from the environment:
 
 ```python
@@ -88,4 +88,4 @@ File-column and bulk writes.
 ## Never commit secrets
 
 These skills are generic tooling. Never hardcode a tenant id, site id, service-principal secret,
-portal URL, or any customer specifics into a skill or script — take them as arguments/env vars.
+portal URL, or any customer specifics into a skill or script; take them as arguments/env vars.

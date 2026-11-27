@@ -7,7 +7,7 @@ metadata:
   version: "0.2.0"
 ---
 
-# Power Pages licensing — estimate, explain, compare
+# Power Pages licensing: estimate, explain, compare
 
 Power Pages is licensed **per website, per month**, by unique **authenticated** and **anonymous**
 users. You either buy **capacity packs** (subscription) and allocate them to environments, or
@@ -65,7 +65,7 @@ The calculator has two modes, one for each direction:
 Use `python3` on macOS and Linux. Add `--json` for machine-readable output and
 `--no-env-minimums` to see the effect of the allocation minimums.
 
-## Packs-first — what do these packs cover?
+## Packs-first: what do these packs cover?
 
 ```
 python scripts/calc_licensing.py --packs AUTH_PACKS:ANON_PACKS [--env NAME[:AUTH:ANON] ...]
@@ -89,7 +89,7 @@ than 100 at $75). With a planned split (`--env NAME:AUTH:ANON`) it flags allocat
 minimums or above capacity, shows the headroom, and prices pay-as-you-go for the same users so
 you can see whether the packs pay off.
 
-## Usage-first — what should we buy?
+## Usage-first: what should we buy?
 
 Gather, for **each website** (or read them from the consumption reports below):
 
@@ -133,7 +133,7 @@ Not counted, in either model:
 - Someone who browses anonymously and signs in the same UTC day counts once, as authenticated.
 - Bots and crawlers. Point uptime monitors at `/_services/about` so they aren't counted.
 - Internal users with Power Apps per user (any number of sites), Power Apps per app (one site),
-  or Dynamics 365 enterprise licenses (sites mapped to that app's environment) — same tenant,
+  or Dynamics 365 enterprise licenses (sites mapped to that app's environment), same tenant,
   Entra ID provider only. **B2B guest users are not internal** and must be licensed.
 
 **Counting quirks:** uniqueness is per **website**, so one person on two sites counts twice.
@@ -160,7 +160,7 @@ pay-as-you-go report.
 
 ## Microsoft docs & shared references
 
-- [Power Platform licensing FAQ: Power Pages](https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages) — packs, tiers, minimums, who is counted.
+- [Power Platform licensing FAQ: Power Pages](https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages): packs, tiers, minimums, who is counted.
 - [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) and [its FAQ](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-issues-faq).
 - Microsoft's official Power Pages plugin has no licensing skill; this one fills that gap.
 - Credit: Tino Rabe's [Power Pages pricing calculator](https://tinorabe.de/en/tools/power-pages-pricing-calculator/) inspired this skill and its per-environment minimum rule. The prices and rules here come from Learn.

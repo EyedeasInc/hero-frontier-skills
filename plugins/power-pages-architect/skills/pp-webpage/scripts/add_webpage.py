@@ -3,7 +3,7 @@
 
 Enhanced data model: a page = a ROOT mspp_webpage (mspp_isroot=true; partialurl/parent/
 template/publishing) + a CONTENT mspp_webpage (mspp_isroot=false; links to root, language,
-mspp_copy). Creating the root can auto-create an empty content page — this reuses it and
+mspp_copy). Creating the root can auto-create an empty content page. This reuses it and
 repairs its lookups rather than creating a duplicate.
 
 Auth (in order):

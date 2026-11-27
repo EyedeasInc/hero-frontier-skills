@@ -1,6 +1,6 @@
 ---
 name: pp-firewall
-description: "Inspect and configure the Web Application Firewall (WAF) and IP allow-list in front of a production Power Pages site using the pac power-pages CLI (Preview) — enable/disable WAF, read and create managed/custom rules (IP/country/path blocks, rate limits), set enforcement mode (Prevention vs Detection), and restrict access to an IP allow-list. If Microsoft's power-pages plugin is installed, prefer its /manage-firewall; use this skill when that plugin is not installed. WHEN: enable the Power Pages WAF, configure the web application firewall, block an IP or country on the portal, add a rate limit, set WAF to prevention or detection mode, restrict the site to an IP allow-list, pac power-pages waf, harden a production portal against bots/brute force, check WAF status."
+description: "Inspect and configure the Web Application Firewall (WAF) and IP allow-list in front of a production Power Pages site using the pac power-pages CLI (Preview): enable/disable WAF, read and create managed/custom rules (IP/country/path blocks, rate limits), set enforcement mode (Prevention vs Detection), and restrict access to an IP allow-list. If Microsoft's power-pages plugin is installed, prefer its /manage-firewall; use this skill when that plugin is not installed. WHEN: enable the Power Pages WAF, configure the web application firewall, block an IP or country on the portal, add a rate limit, set WAF to prevention or detection mode, restrict the site to an IP allow-list, pac power-pages waf, harden a production portal against bots/brute force, check WAF status."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -13,18 +13,18 @@ metadata:
 
 Inspect and configure the **WAF** (Azure Front Door-backed) and the **IP restriction allow-list**
 in front of a Power Pages site with the **`pac power-pages`** CLI command group (Preview). This
-is edge protection — brute-force/bot mitigation, geo/IP/path blocks, rate limits — layered in
+is edge protection (brute-force/bot mitigation, geo/IP/path blocks, rate limits) layered in
 front of the site; it complements, but never replaces, fixing the app itself (see
 `pp-securityreview`).
 
-> ⚠️ **Preview & production.** These commands are Preview, and WAF is a **production-site**
-> capability (often gated by CDN/WAF being enabled — see `pp-website`
+> **Preview & production.** These commands are Preview, and WAF is a **production-site**
+> capability (often gated by CDN/WAF being enabled; see `pp-website`
 > `convert-trial-to-production --enable-waf`). Verify flags against the live reference:
 > https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/power-pages
 
 ## Auth & site id
 
-`pac` CLI — a `pac auth` profile (see `pp-website`), then the site id:
+`pac` CLI: a `pac auth` profile (see `pp-website`), then the site id:
 
 ```
 pac auth list
@@ -81,7 +81,7 @@ reference / the WAF rule schema.)
 
 ## IP allow-list (restrict who can reach the site)
 
-Lock the site to known networks (corp VPN, office ranges) — anything not on the list is refused:
+Lock the site to known networks (corp VPN, office ranges). Anything not on the list is refused:
 
 ```
 pac power-pages add-allowed-ip-addresses    --id <SITEID> --ip-addresses '["203.0.113.10","198.51.100.0/24"]'
@@ -89,13 +89,13 @@ pac power-pages remove-allowed-ip-addresses --id <SITEID> --ip-addresses '["203.
 pac power-pages get-allowed-ip-addresses    --id <SITEID>
 ```
 
-> An **IP allow-list makes the whole site private to those ranges** — use it for internal/staging
+> An **IP allow-list makes the whole site private to those ranges**. Use it for internal/staging
 > portals, not a public site. Don't lock yourself out: include your own egress IP.
 
 ## Notes
 
 - **Read → stage in Detection → enforce.** Always `get-waf-status`/`get-waf-rules` before you
   change anything, and keep the previous rule JSON as a rollback.
-- WAF/IP are **defense-in-depth**. A firewall in front of an unescaped XSS sink is not a fix —
-  run `pp-securityreview` for the application-level issues.
+- WAF/IP are **defense-in-depth**. A firewall in front of an unescaped XSS sink is not a fix.
+  Run `pp-securityreview` for the application-level issues.
 - Everything here is Preview; if a flag is rejected, re-check the live CLI reference.

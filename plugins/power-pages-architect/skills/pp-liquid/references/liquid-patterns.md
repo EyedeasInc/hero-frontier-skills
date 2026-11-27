@@ -1,4 +1,4 @@
-# Liquid patterns — copy-paste cheat sheet
+# Liquid patterns: copy-paste cheat sheet
 
 Correct, safe snippets for non-SPA (enhanced-data-model, `mspp_*`) Power Pages sites.
 Companion to `../SKILL.md`. Replace `mspp_product` / field names with your table's.
@@ -10,13 +10,13 @@ Companion to `../SKILL.md`. Replace `mspp_product` / field names with your table
 `nil != blank` is **TRUE** in Power Pages Liquid. Test collections with `.size`, never `blank`.
 
 ```liquid
-{% comment %} WRONG — fires even with zero rows {% endcomment %}
+{% comment %} WRONG: fires even with zero rows {% endcomment %}
 {% if results.entities != blank %} ...has rows... {% endif %}
 
 {% comment %} RIGHT {% endcomment %}
 {% if results.entities.size > 0 %} ...has rows... {% else %} none {% endif %}
 
-{% comment %} RIGHT — unless variant {% endcomment %}
+{% comment %} RIGHT: unless variant {% endcomment %}
 {% unless results.entities.size > 0 %} none {% endunless %}
 ```
 
@@ -46,8 +46,8 @@ never for a collection / query result.
   <ul>
   {% for p in products.results.entities %}
     <li>
-      <a href="/product?id={{ p.mspp_productid | url_escape }}">{{ p.mspp_name | escape }}</a>
-      — {{ p.mspp_price }}
+      <a href="/product?id={{ p.mspp_productid | url_escape }}">{{ p.mspp_name | escape }}</a>:
+      {{ p.mspp_price }}
     </li>
   {% endfor %}
   </ul>
@@ -172,7 +172,7 @@ require.
 ```
 
 Rules: never roll your own `$.ajax`/`fetch` for `/_api/*` (you lose CSRF handling); never
-`fetch()` against `/_api/file/*` — use `safeAjax`. Web API access needs the `Webapi/<table>/…`
+`fetch()` against `/_api/file/*`; use `safeAjax`. Web API access needs the `Webapi/<table>/…`
 site settings **and** table permissions for the caller's web role.
 
 ---
@@ -199,7 +199,7 @@ site settings **and** table permissions for the caller's web role.
 
 ---
 
-## Common objects — quick reference
+## Common objects: quick reference
 
 ```liquid
 {% if user %}Hello {{ user.fullname | escape }}{% else %}Sign in{% endif %}
@@ -215,4 +215,4 @@ site settings **and** table permissions for the caller's web role.
 ```
 
 Everything sourced from Dataverse (`entities`, entity lists, `user`'s child data) is untrusted on
-output — `escape` it — and its collections follow the `.size` rule, never `blank`.
+output, so `escape` it. Its collections follow the `.size` rule, never `blank`.

@@ -10,7 +10,7 @@ and, with --innererror, the optional:
 For each setting it reads live (by name, scoped to the website): PATCH if a row exists,
 POST otherwise. It never batch-uploads and never touches other settings.
 
-Enabling the Web API does NOT bypass security — the caller's web role still needs a matching
+Enabling the Web API does NOT bypass security. The caller's web role still needs a matching
 table permission on <table> for a call to return data / accept a write.
 
 <table> is the entity LogicalName (singular, e.g. nnn_project); the endpoint URL uses the
@@ -116,7 +116,7 @@ def main():
             print(f"[{'ok ' if ok else 'FAIL'}] POST  {name} = {value}"
                   + ("" if ok else f"  {r.status_code} {r.text[:200]}"))
 
-    print("\nDone." + ("  (dry run — nothing written)" if a.dry_run else
+    print("\nDone." + ("  (dry run, nothing written)" if a.dry_run else
           "  Next: /_services/about -> Clear cache, then verify /_api/<entityset>."))
     print("Reminder: also bind a TABLE PERMISSION for", a.table,
           "to the caller's web role, or the API returns nothing / 403.")

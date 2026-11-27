@@ -41,7 +41,7 @@ def main():
     if base not in CONTENT:
         return
     msg = (
-        f"Reminder after {base}: (1) mspp_ component changes are cached — run /pp-cache to flush "
+        f"Reminder after {base}: (1) mspp_ component changes are cached; run /pp-cache to flush "
         "the portal cache before they appear; (2) data is only reachable when table permissions + web "
         "roles allow it (see /pp-tablepermission, /pp-webrole)."
     )

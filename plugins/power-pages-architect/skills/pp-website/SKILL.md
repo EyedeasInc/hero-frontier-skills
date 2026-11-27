@@ -1,13 +1,13 @@
 ---
 name: pp-website
-description: "Provision and run the Power Pages WEBSITE itself — the site record and its lifecycle — on a non-SPA (enhanced-data-model, mspp_*) site, using the pac power-pages CLI command group (Preview). Create a new website from a template, list and inspect sites, start / stop / restart, convert a trial to production, change site visibility and the security group, and delete a site. This is the site container; page/template/web-file CONTENT is authored with the other pp-* skills through the mspp_ model. To create a new site from a template, prefer Microsoft's /create-site and /activate-site when the power-pages plugin is installed; this skill covers the running site's lifecycle. WHEN: create a Power Pages website, provision a new portal, spin up a site, list my Power Pages sites, get a website id, start or stop or restart a portal, take a site offline, convert a trial site to production, change site visibility, set the site security group, delete a Power Pages website, pac power-pages, which template to use for a new site."
+description: "Provision and run the Power Pages WEBSITE itself (the site record and its lifecycle) on a non-SPA (enhanced-data-model, mspp_*) site, using the pac power-pages CLI command group (Preview). Create a new website from a template, list and inspect sites, start / stop / restart, convert a trial to production, change site visibility and the security group, and delete a site. This is the site container; page/template/web-file CONTENT is authored with the other pp-* skills through the mspp_ model. To create a new site from a template, prefer Microsoft's /create-site and /activate-site when the power-pages plugin is installed; this skill covers the running site's lifecycle. WHEN: create a Power Pages website, provision a new portal, spin up a site, list my Power Pages sites, get a website id, start or stop or restart a portal, take a site offline, convert a trial site to production, change site visibility, set the site security group, delete a Power Pages website, pac power-pages, which template to use for a new site."
 license: MIT
 metadata:
   author: Victor Dantas
   version: "0.2.0"
 ---
 
-# The Power Pages website itself — provision, run, retire
+# The Power Pages website itself: provision, run, retire
 
 > **Microsoft's plugin.** To create a new site from a template, prefer Microsoft's `/create-site` and `/activate-site` when the power-pages plugin is installed. Use this skill for the running site: list, start, stop, restart, trial to production, visibility, security group and delete.
 
@@ -22,13 +22,13 @@ converting a trial to production, changing visibility, and deleting.
 > `pp-serverlogic`, `pp-liquid`) by writing `mspp_*` / `powerpagecomponent` rows directly.
 > Use this skill to stand a site up or manage its lifecycle; use those to build what's in it.
 
-> ⚠️ **Preview.** Every `pac power-pages` command is Preview and its surface can change.
+> **Preview.** Every `pac power-pages` command is Preview and its surface can change.
 > Verify against the live reference before relying on exact flags:
 > https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/power-pages
 
 ## Auth (once)
 
-These are `pac` CLI commands, not Dataverse Web API calls — they use a **pac auth profile**,
+These are `pac` CLI commands, not Dataverse Web API calls. They use a **pac auth profile**,
 not the `DATAVERSE_TOKEN` the content skills use. Create or select a profile first:
 
 ```
@@ -75,7 +75,7 @@ Required flags:
 
 `--website-record-id` is optional (supply a specific Dataverse record id for the site).
 
-> ⚠️ **Data model trap: check before you build.** Verified 2026-10-14 with pac 2.13.1:
+> **Data model trap: check before you build.** Verified 2026-10-14 with pac 2.13.1:
 > `create-website --template-name BlankPage` provisioned the site on the **Standard** (`adx_`)
 > data model (`templateName: PowerPages_BlankTemplate`, `packageInstallStatus: Installing` for
 > 20+ minutes, no `mspp_website` row). The **same template** created from the Power Pages home
@@ -119,7 +119,7 @@ model as described above:
   `EventPortal`, `CustomerSelfServicePortal`, `EmployeeSelfServicePortal`, `PartnerPortal`,
   `CustomerPortal`, `FieldService`
 
-Provisioning is **asynchronous** — the command triggers creation and returns; the site takes
+Provisioning is **asynchronous**: the command triggers creation and returns; the site takes
 a few minutes to come up. Poll `get-websites` until it appears, then `get-website-by-id` for
 its URL and status (`status`, `dataModel`, `packageInstallStatus`, `websiteRecordId`). For a blank
 non-SPA site to start from, **Blank page** (`BlankPage`) or **Starter layout 1**
@@ -135,7 +135,7 @@ pac power-pages stop-website     --id <SITEID>    # take it offline
 pac power-pages restart-website  --id <SITEID>    # restart (clears the running instance)
 ```
 
-> `restart-website` recycles the running site — useful when a change won't surface even after
+> `restart-website` recycles the running site. It is useful when a change won't surface even after
 > a content cache flush. It is **not** the content cache flush itself; for that, see `pp-cache`.
 
 ## Convert a trial to production
@@ -197,19 +197,19 @@ pac power-pages set-portal-bootstrap-v5-enabled --id <SITEID>
 a Standard site (see the data model warning under *Create a website*); only use it to correct a
 wrong flag on a site whose content is already in `mspp_*` / `powerpagecomponent`.
 
-## Delete a website  ⚠️ destructive
+## Delete a website (destructive)
 
 ```
 pac power-pages delete-website --id <SITEID>
 ```
 
-Triggers deletion of the site. This is **irreversible** — confirm the `--id` is the intended
+Triggers deletion of the site. This is **irreversible**. Confirm the `--id` is the intended
 site (run `get-website-by-id` first) and that the owner approved before you run it. Deleting
 the website does not, on its own, clean up the `mspp_*` content records the site referenced.
 
 ## Related surfaces (same command group)
 
-Not core lifecycle, but in `pac power-pages` when you need them — see the CLI reference:
+Not core lifecycle, but in `pac power-pages` when you need them (see the CLI reference):
 
 - **Security scans:** `start-quick-scan`, `start-deep-scan`, `get-security-scan-report`,
   `get-security-scan-score` → folded into the **`pp-securityreview`** skill.
@@ -221,7 +221,7 @@ Not core lifecycle, but in `pac power-pages` when you need them — see the CLI 
 
 ## Notes
 
-- The website id is the currency of this command group — resolve it once with `get-websites`
+- The website id is the currency of this command group. Resolve it once with `get-websites`
   and reuse it.
 - These commands act on the **environment's** sites; a tenant can host many, so always target
   by id, and confirm the active `pac auth` environment before a create or delete.

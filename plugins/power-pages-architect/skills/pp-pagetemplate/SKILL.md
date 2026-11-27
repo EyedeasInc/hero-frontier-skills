@@ -1,17 +1,17 @@
 ---
 name: pp-pagetemplate
-description: "Create, edit, and delete page templates (mspp_pagetemplate) on a non-SPA (enhanced-data-model, mspp_*) Power Pages site through the Dataverse Web API. A page template is the required link between a web page and the WEB TEMPLATE (Liquid layout) it renders in — every mspp_webpage binds mspp_pagetemplateid, so a page can't exist without one. Covers the Web Template type (modern), header/footer toggle, the default template, and an optional bound table. WHEN: create a page template, add a new layout for pages, why must a page have a page template, link a web template to pages, set the default page template, change which layout a page uses, manage mspp_pagetemplate, make a full-width or landing-page template, page template vs web template."
+description: "Create, edit, and delete page templates (mspp_pagetemplate) on a non-SPA (enhanced-data-model, mspp_*) Power Pages site through the Dataverse Web API. A page template is the required link between a web page and the WEB TEMPLATE (Liquid layout) it renders in: every mspp_webpage binds mspp_pagetemplateid, so a page can't exist without one. Covers the Web Template type (modern), header/footer toggle, the default template, and an optional bound table. WHEN: create a page template, add a new layout for pages, why must a page have a page template, link a web template to pages, set the default page template, change which layout a page uses, manage mspp_pagetemplate, make a full-width or landing-page template, page template vs web template."
 license: MIT
 metadata:
   author: Victor Dantas
   version: "0.1.0"
 ---
 
-# Page templates on a Power Pages site — create, edit, delete
+# Page templates on a Power Pages site: create, edit, delete
 
 Manage **page templates** (`mspp_pagetemplate`) on a non-SPA (enhanced-data-model, `mspp_*`)
 Power Pages site through the Dataverse Web API. A page template is the **required link** between
-a **web page** and the **web template** (Liquid layout) that renders it — every `mspp_webpage`
+a **web page** and the **web template** (Liquid layout) that renders it. Every `mspp_webpage`
 binds `mspp_pagetemplateid`, so **you can't create a page without a page template** (that's why
 `pp-webpage` reuses an existing one).
 
@@ -23,7 +23,7 @@ binds `mspp_pagetemplateid`, so **you can't create a page without a page templat
 > `pp-webtemplate` edits the **layout markup**; **this** skill manages the page template that
 > *selects* which layout a page uses; `pp-webpage` is the page that *consumes* it. Reach for
 > `pp-pagetemplate` when you need a **new layout choice** for pages (a landing page, a full-width
-> template, a sidebar-less template) — not just to edit existing markup.
+> template, a sidebar-less template), not just to edit existing markup.
 
 ## The model
 
@@ -33,7 +33,7 @@ A page template is a `powerpagecomponent`-family virtual table (`mspp_pagetempla
 |---|---|
 | `mspp_name` | The template's name (what makers pick in the page's settings). |
 | `mspp_type` | **Web Template** (modern) vs **Rewrite** (legacy ASPX). New non-SPA sites use Web Template. |
-| `mspp_webtemplateid` | Lookup → the `mspp_webtemplate` (Liquid layout) rendered — used when type = Web Template. |
+| `mspp_webtemplateid` | Lookup → the `mspp_webtemplate` (Liquid layout) rendered, used when type = Web Template. |
 | `mspp_usewebsiteheaderandfooter` | Wrap the layout in the site's shared header/footer (typical `true`), or a standalone shell (`false`). |
 | `mspp_isdefault` | Whether this is the site's default page template. Exactly one default per site. |
 | `mspp_entityname` | Optional: the Dataverse table this template is intended for (record-detail templates). |
@@ -43,7 +43,7 @@ A page template is a `powerpagecomponent`-family virtual table (`mspp_pagetempla
 > mirror the legacy `adx_pagetemplate` set; "Web Template" is the modern value). List an existing
 > template first (Step 1) and copy its shape.
 
-## Step 1 — List existing page templates (scope by site)
+## Step 1: List existing page templates (scope by site)
 
 ```
 GET /api/data/v9.2/mspp_pagetemplates?$filter=_mspp_websiteid_value eq <SITEID>
@@ -53,7 +53,7 @@ GET /api/data/v9.2/mspp_pagetemplates?$filter=_mspp_websiteid_value eq <SITEID>
 Copy the shape of a working template (especially `mspp_type` and the header/footer flag) rather
 than guessing.
 
-## Step 2 — Create a page template (Web Template type)
+## Step 2: Create a page template (Web Template type)
 
 First get the layout `mspp_webtemplate` id (see `pp-webtemplate` to list/create the layout), then:
 
@@ -72,10 +72,10 @@ POST /api/data/v9.2/mspp_pagetemplates
 The `mspp_webtemplateid` is the layout the page renders in. If you don't have a suitable layout
 yet, create the Liquid web template with `pp-webtemplate`, then bind it here.
 
-## Step 3 — Use it on a page
+## Step 3: Use it on a page
 
 A page template only takes effect when a page points at it. Bind it from the **root** (and
-content) `mspp_webpage` — this is exactly the `mspp_pagetemplateid` bind `pp-webpage` uses:
+content) `mspp_webpage`. This is exactly the `mspp_pagetemplateid` bind `pp-webpage` uses:
 
 ```
 PUT /api/data/v9.2/mspp_webpages(<WEBPAGEID>)/mspp_pagetemplateid/$ref
@@ -85,7 +85,7 @@ PUT /api/data/v9.2/mspp_webpages(<WEBPAGEID>)/mspp_pagetemplateid/$ref
 (`pp-webpage` sets this at page-create time; use the PUT above to re-point an existing page at a
 different template.)
 
-## Step 4 — Edit / set default / delete
+## Step 4: Edit / set default / delete
 
 ```
 PATCH  /api/data/v9.2/mspp_pagetemplates(<PTID>)  { "mspp_name": "Landing (wide)" }
@@ -95,11 +95,11 @@ DELETE /api/data/v9.2/mspp_pagetemplates(<PTID>)
 
 > **Before deleting**, check no page binds it: `GET mspp_webpages?$filter=_mspp_pagetemplateid_value eq <PTID>&$select=mspp_name`.
 > Pages bound to a deleted template lose their layout. Keep exactly **one** `mspp_isdefault = true`
-> per site — setting a new default, clear the old one.
+> per site. When setting a new default, clear the old one.
 
-## Step 5 — Flush cache & verify
+## Step 5: Flush cache & verify
 
-Templates are cached — flush (`pp-cache`), then load a page that uses this page template and
+Templates are cached. Flush (`pp-cache`), then load a page that uses this page template and
 confirm it renders in the intended layout (header/footer present or not, per the flag).
 
 ## Field & option reference
@@ -114,5 +114,5 @@ confirm it renders in the intended layout (header/footer present or not, per the
 
 ## Microsoft docs & shared references
 
-- **Render mode matters:** a Web-Template page template won't render entity-list **Calendar/Map** views — use a **Rewrite-mode** page template for those pages.
+- **Render mode matters:** a Web-Template page template won't render entity-list **Calendar/Map** views; use a **Rewrite-mode** page template for those pages.
 - Full detail: `../../references/web-template-components.md`.

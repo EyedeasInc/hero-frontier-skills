@@ -1,4 +1,4 @@
-# Server logic — Server.* objects, cloud flows, and Liquid invocation
+# Server logic: Server.* objects, cloud flows, and Liquid invocation
 
 Shared reference for Power Pages **server logic** (server-side JavaScript on the portal runtime).
 Used by `pp-serverlogic` and `pp-liquid`.
@@ -18,18 +18,18 @@ client script (over HTTP) or from Liquid during page render.
 |---|---|
 | `Server.Connector.HttpClient` | Call external services: `GetAsync(url, headers)`, `PostAsync(url, body, headers, contentType)`, `PutAsync`, `PatchAsync`, `DeleteAsync`. Learn currently lists text, form URL-encoded, binary (pass a base64 string) and multipart form-data bodies. Outbound HTTPS needs **TLS 1.3**; APIs that don't support it fail. |
 | `Server.Connector.Dataverse` | CRUD + custom APIs: `CreateRecord(entitySetName, payload)`, `RetrieveRecord(entitySetName, id[, options[, skipCache]])`, `RetrieveMultipleRecords(entitySetName[, options[, skipCache]])`, `UpdateRecord(...)`, `DeleteRecord(...)`, `InvokeCustomApi(method, url[, payload])`. **Use the EntitySetName** (e.g. `accounts`). |
-| `Server.Connector.CloudFlow` | **Trigger a Power Automate cloud flow** — `TriggerAsync(flowId, payload)` (see below). |
-| `Server.SiteSetting` | `Get("Search/Enabled")` — read a site setting. |
-| `Server.EnvironmentVariable` | `get("SITEPATH")` — read an environment variable. |
+| `Server.Connector.CloudFlow` | **Trigger a Power Automate cloud flow**: `TriggerAsync(flowId, payload)` (see below). |
+| `Server.SiteSetting` | `Get("Search/Enabled")`: read a site setting. |
+| `Server.EnvironmentVariable` | `get("SITEPATH")`: read an environment variable. |
 | `Server.Website` | Current website record, e.g. `Server.Website.adx_primarydomain`. |
 | `Server.User` | Signed-in user, e.g. `Server.User.fullname`. **`null` if anonymous.** |
-| `Server.Logger` | `Log(...)`, `Warn(...)`, `Error(...)` — diagnostics viewable in the DevTools extension. |
+| `Server.Logger` | `Log(...)`, `Warn(...)`, `Error(...)`: diagnostics viewable in the DevTools extension. |
 | `Server.Context` | Invocation context (see below). |
 
 Async connector calls return a response envelope: `{ StatusCode, Body, IsSuccessStatusCode,
 ReasonPhrase, ServerError, ServerErrorMessage, Headers }`. Mark calling functions `async` and `await`.
 
-> 🔐 **Never store secrets (API keys, credentials) in server-logic code.** Keep them in Azure Key
+> **Never store secrets (API keys, credentials) in server-logic code.** Keep them in Azure Key
 > Vault, surface them through environment variables, and reference them via site settings.
 
 ## Trigger a Power Automate cloud flow
@@ -59,7 +59,7 @@ before invoking it there.
 
 ## Two ways to invoke server logic
 
-**1. From a client script** — HTTP to `/_api/serverlogics/<name>` with a CSRF token (`safeAjax`):
+**1. From a client script**: HTTP to `/_api/serverlogics/<name>` with a CSRF token (`safeAjax`):
 
 ```javascript
 shell.safeAjax({
@@ -73,7 +73,7 @@ shell.safeAjax({
 
 Response: `{ RequestId, Success, Data, ExecutionTime, ServerLogicName, Error }`.
 
-**2. From Liquid** (server-side render — **no CSRF, no client request**):
+**2. From Liquid** (server-side render, **no CSRF, no client request**):
 
 ```liquid
 {% assign inputData = '{"category":"active","maximumResults":5}' %}
@@ -96,7 +96,7 @@ function getSummary() {
 
 Assign the server logic record to a web role the current user can access. **Validate input** before
 using it in Dataverse or external calls. Liquid invocation runs **during page render**, so
-long-running Dataverse/HTTP calls increase page response time — keep them light.
+long-running Dataverse/HTTP calls increase page response time, so keep them light.
 
 `Server.Context` properties: `ActivityId`, `FunctionName`, `ServerLogicName` (HTTP + Liquid);
 `Body`, `Headers`, `HttpMethod`, `QueryParameters`, `Url` (HTTP); `Input` (Liquid).
@@ -124,7 +124,7 @@ From Liquid, `{% serverlogic %}` returns `success`, `status_code` (`500` on an e
 `data` (parsed JSON) and `raw_result` (unparsed). Treat `data` as untrusted: `| escape` every string
 before it reaches HTML. ([Liquid objects: serverlogic](https://learn.microsoft.com/power-pages/configure/liquid/liquid-objects#serverlogic))
 
-## Limitations (authoritative — the sandbox is documented, not guesswork)
+## Limitations (authoritative: the sandbox is documented, not guesswork)
 
 Server logic runs on the server: **no browser APIs** (`fetch`, `XMLHttpRequest`, DOM). The runtime
 **rejects** scripts containing these patterns (dynamic execution / process control / prototype
@@ -138,5 +138,5 @@ with(   delete   Object.getPrototypeOf   Object.setPrototypeOf   Proxy(   Reflec
 Symbol.for   __proto__   prototype   debugger
 ```
 
-> *(This supersedes the community observation that server logic has "hidden" constraints — Microsoft
-> now publishes the exact list above. — Tino Rabe flagged the behavior; the list is authoritative.)*
+> *(This supersedes the community observation that server logic has "hidden" constraints. Microsoft
+> now publishes the exact list above. Tino Rabe flagged the behavior; the list is authoritative.)*

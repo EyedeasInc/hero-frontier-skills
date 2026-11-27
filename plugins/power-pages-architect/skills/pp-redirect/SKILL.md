@@ -1,17 +1,17 @@
 ---
 name: pp-redirect
-description: "Create, edit, and delete URL redirects (mspp_redirect) on a non-SPA (enhanced-data-model, mspp_*) Power Pages site through the Dataverse Web API — map an old/inbound URL to a target (a web page, a site marker, or an external URL) with a 301/302 status, so renamed or moved pages and vanity URLs keep resolving. WHEN: add a redirect, redirect an old URL, mspp_redirect, 301 redirect on the portal, vanity URL, forward a moved page, set up URL forwarding, fix broken inbound links after a page rename, redirect to an external site."
+description: "Create, edit, and delete URL redirects (mspp_redirect) on a non-SPA (enhanced-data-model, mspp_*) Power Pages site through the Dataverse Web API. Map an old/inbound URL to a target (a web page, a site marker, or an external URL) with a 301/302 status, so renamed or moved pages and vanity URLs keep resolving. WHEN: add a redirect, redirect an old URL, mspp_redirect, 301 redirect on the portal, vanity URL, forward a moved page, set up URL forwarding, fix broken inbound links after a page rename, redirect to an external site."
 license: MIT
 metadata:
   author: Victor Dantas
   version: "0.1.0"
 ---
 
-# URL redirects on a Power Pages site — create, edit, delete
+# URL redirects on a Power Pages site: create, edit, delete
 
 Manage **URL redirects** (`mspp_redirect`) on a non-SPA (enhanced-data-model, `mspp_*`) Power
-Pages site through the Dataverse Web API. A redirect maps an **inbound URL** to a **target** — a
-web page, a site marker, or an external URL — with a **301/302** status, so renamed/moved pages
+Pages site through the Dataverse Web API. A redirect maps an **inbound URL** to a **target** (a
+web page, a site marker, or an external URL) with a **301/302** status, so renamed/moved pages
 and vanity URLs keep resolving instead of 404ing.
 
 > Read `../../references/non-spa-site-editing-model.md` first. A redirect targets exactly one of:
@@ -24,9 +24,9 @@ and vanity URLs keep resolving instead of 404ing.
 |---|---|
 | `mspp_name` | Redirect name. |
 | `mspp_inboundurl` | The incoming path to catch (e.g. `/old-pricing`). |
-| `mspp_redirectwebpageid` | Target **web page** (root) — one of the three targets. |
-| `mspp_sitemarkerid` | Target **site marker** — one of the three targets. |
-| `mspp_redirecturl` | Target **external / absolute URL** — one of the three targets. |
+| `mspp_redirectwebpageid` | Target **web page** (root); one of the three targets. |
+| `mspp_sitemarkerid` | Target **site marker**; one of the three targets. |
+| `mspp_redirecturl` | Target **external / absolute URL**; one of the three targets. |
 | `mspp_statuscode` | **301** (permanent) or **302** (temporary). |
 | `_mspp_websiteid_value` | Site. |
 
@@ -34,16 +34,16 @@ and vanity URLs keep resolving instead of 404ing.
 > `mspp_statuscode` option values** against your environment (they mirror legacy `adx_redirect`);
 > read an existing redirect first.
 
-## Step 1 — List existing redirects (scope by site)
+## Step 1: List existing redirects (scope by site)
 
 ```
 GET /api/data/v9.2/mspp_redirects?$filter=_mspp_websiteid_value eq <SITEID>
     &$select=mspp_name,mspp_inboundurl,mspp_redirecturl,mspp_statuscode,_mspp_redirectwebpageid_value,_mspp_sitemarkerid_value,mspp_redirectid
 ```
 
-## Step 2 — Create a redirect
+## Step 2: Create a redirect
 
-**To a page** (survives URL changes — preferred):
+**To a page** (survives URL changes; preferred):
 
 ```jsonc
 POST /api/data/v9.2/mspp_redirects
@@ -72,17 +72,17 @@ POST /api/data/v9.2/mspp_redirects
 Use **301** for a permanent move (search engines transfer ranking) and **302** for a temporary
 one.
 
-## Step 3 — Edit / delete
+## Step 3: Edit / delete
 
 ```
 PATCH  /api/data/v9.2/mspp_redirects(<ID>)   { "mspp_statuscode": <302 option> }
 DELETE /api/data/v9.2/mspp_redirects(<ID>)
 ```
 
-## Step 4 — Flush cache & verify
+## Step 4: Flush cache & verify
 
 Flush (`pp-cache`), then request the inbound URL and confirm it returns the redirect (301/302) to
-the right target — test with redirects **not** followed so you see the status and `Location`:
+the right target. Test with redirects **not** followed so you see the status and `Location`:
 
 ```
 curl -sI https://<site-domain>/old-pricing | findstr /I "HTTP location"

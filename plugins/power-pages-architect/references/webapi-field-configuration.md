@@ -21,12 +21,12 @@ Set per table. **Use the table logical name** (e.g. `incident`) in the setting n
 | `Webapi/<table>/UseFieldsFromView` | `True`/`False`. Exposes columns from a public system view named **`Power Pages Web API Columns`** on that table. **Site version 9.8.8.x+.** Combinable with `fields` (union, de-duplicated). |
 | `Webapi/error/innererror` | `True`/`False`. Adds inner-error detail to error responses (debug only). |
 
-## The wildcard (`*`) is being removed — do not use it
+## The wildcard (`*`) is being removed: do not use it
 
 `Webapi/<table>/fields = *` (expose every column) is **deprecated and being removed**:
 
-- **August 2026** — newly created sites can no longer use `*`.
-- **September 14, 2026** — `*` stops working on **all** sites; requests fail until migrated.
+- **August 2026**: newly created sites can no longer use `*`.
+- **September 14, 2026**: `*` stops working on **all** sites; requests fail until migrated.
 
 Applies to standard **and** custom tables, **anonymous and authenticated** users, and to reads,
 writes, aggregates, FetchXML, **and file/image columns**. An admin can request a one-time ~90-day
@@ -34,7 +34,7 @@ extension (Power Platform admin center → *Manage exemptions*), but it only def
 
 ## Build the least-privilege column list
 
-List **only** the columns the site actually uses — never "all columns as a wildcard replacement."
+List **only** the columns the site actually uses, never "all columns as a wildcard replacement."
 Scan every Web API call and the code that reads its response for logical names in:
 
 - response properties (`result.fullname` → `fullname`),
@@ -48,7 +48,7 @@ Column-name rules:
 - Lookup **write** → the **navigation property** (the name used before `@odata.bind`).
 - **File / image / rich-text columns → list them explicitly by logical name.** There are **no
   exceptions.** *(Correction: a community post described `msdyn_richtextfile` as a wildcard
-  "exception" — Microsoft's guidance is that no column is exempt; verify the exact column name on a
+  "exception", but Microsoft's guidance is that no column is exempt; verify the exact column name on a
   live site and list it.)*
 
 ### Option: `UseFieldsFromView` (v9.8.8.x+)
@@ -60,7 +60,7 @@ included (not filter/sort-only columns, not related-table columns); lookups stil
 `_<logical>_value`; changes take **up to 5 minutes** to propagate.
 
 > **Alignment note:** Microsoft's *official* Power Pages plugin does **not** use `UseFieldsFromView`
-> yet — it writes explicit `fields` lists. `UseFieldsFromView` is a newer **platform** capability, not
+> yet; it writes explicit `fields` lists. `UseFieldsFromView` is a newer **platform** capability, not
 > "what the MS plugin does." Offer both; pick explicit `fields` when the column set is stable and you
 > want it in source control, the view when makers should manage columns without editing settings.
 
@@ -68,20 +68,20 @@ included (not filter/sort-only columns, not related-table columns); lookups stil
 
 The Web API is not a security boundary on its own. Every call is additionally gated by:
 
-- **Table permissions + web roles** (record-level access — see `references/security-model.md`), and
+- **Table permissions + web roles** (record-level access; see `references/security-model.md`), and
 - **Column permissions** (`pp-columnpermission`) for field-level restrictions.
 
 All Web API calls require a **CSRF token** (use the `safeAjax` wrapper). The Web API also benefits
-from server-side caching — clearing the portal cache causes brief performance degradation.
+from server-side caching: clearing the portal cache causes brief performance degradation.
 
 ## Web API is for data tables only
 
-Configuration tables are **not** accessible through the portal Web API — you cannot read/write
+Configuration tables are **not** accessible through the portal Web API: you cannot read/write
 `mspp_*` / `adx_*` config components (web page, web template, site setting, entity form, entity
 list, entity permission, page template, content snippet, web role, etc.) through `/_api`. Use the
 Dataverse Web API / the `pp-*` content skills for those.
 
-## Known issue — nested permissions on GET
+## Known issue: nested permissions on GET
 
 A `GET` on a table with multiple levels of 1:N / N:N table permissions using **Parental / Contact /
 Account** scopes can return a CDS error (the scope adds query conditions). Work around it by issuing
@@ -89,12 +89,12 @@ the query as **FetchXML** through the Web API.
 
 ## Practitioner notes (community, verify per site)
 
-- **FetchXML through the Web API** — once the table's Web API is enabled you can pass `?fetchXml=`
+- **FetchXML through the Web API**: once the table's Web API is enabled you can pass `?fetchXml=`
   (URL-encode it); table + column permissions still apply, aggregates work, but you cannot mix OData
-  `$` params and you hit the ~2048-char URL limit. *(Nicholas Hayduk — engineeredcode.com)*
-- **`#` in an OData `$filter` value can silently truncate the query** — encode/escape `#`. *(Tino
-  Rabe — powerportals.de)*
+  `$` params and you hit the ~2048-char URL limit. *(Nicholas Hayduk, engineeredcode.com)*
+- **`#` in an OData `$filter` value can silently truncate the query**: encode/escape `#`. *(Tino
+  Rabe, powerportals.de)*
 - **A PowerFx formula column can surface a computed value** without exposing the underlying
   restricted columns. Useful, but it is a workaround, not an MS-blessed pattern: the formula still
-  **publishes derived data**, so make sure it can't leak a restricted value. *(Michel Mendes —
+  **publishes derived data**, so make sure it can't leak a restricted value. *(Michel Mendes,
   michelcarlo.com)*

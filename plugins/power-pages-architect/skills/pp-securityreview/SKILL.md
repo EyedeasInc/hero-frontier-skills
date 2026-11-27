@@ -1,20 +1,20 @@
 ---
 name: pp-securityreview
-description: "Run a security review of a non-SPA (enhanced-data-model, mspp_*) Power Pages site, focused on the failure modes specific to this platform rather than generic web scanning — stored XSS in web templates and page JS that interpolates Dataverse fields raw, Web API column over-exposure, missing or over-broad table permissions, accidental anonymous access, weak security headers/CSP, Liquid data leaks, and secrets served to the browser. Produces a fill-in findings report. For a full release-readiness review (code, dependencies, live scan, headers, firewall, auth, permissions), run Microsoft's /security-review first when installed; this skill adds the platform-specific Liquid, Web API and permission checks. WHEN: security review a Power Pages site, audit portal security, check for portal XSS, review table permissions, find data exposure, portal security checklist, portal security audit, harden a Power Pages site, review web templates for XSS, check Web API exposure, review anonymous access, check CSP/security headers on a portal, run the platform security scan, start a quick or deep scan, get the security scan report or score, check or enable the Web Application Firewall (WAF)."
+description: "Run a security review of a non-SPA (enhanced-data-model, mspp_*) Power Pages site, focused on the failure modes specific to this platform rather than generic web scanning: stored XSS in web templates and page JS that interpolates Dataverse fields raw, Web API column over-exposure, missing or over-broad table permissions, accidental anonymous access, weak security headers/CSP, Liquid data leaks, and secrets served to the browser. Produces a fill-in findings report. For a full release-readiness review (code, dependencies, live scan, headers, firewall, auth, permissions), run Microsoft's /security-review first when installed; this skill adds the platform-specific Liquid, Web API and permission checks. WHEN: security review a Power Pages site, audit portal security, check for portal XSS, review table permissions, find data exposure, portal security checklist, portal security audit, harden a Power Pages site, review web templates for XSS, check Web API exposure, review anonymous access, check CSP/security headers on a portal, run the platform security scan, start a quick or deep scan, get the security scan report or score, check or enable the Web Application Firewall (WAF)."
 license: MIT
 metadata:
   author: Victor Dantas
   version: "0.2.0"
 ---
 
-# Security review — non-SPA Power Pages site
+# Security review: non-SPA Power Pages site
 
 > **Microsoft's plugin.** For a full release-readiness review, run Microsoft's `/security-review` first when the power-pages plugin is installed. It covers code, dependencies, the live scan, headers, firewall, authentication and permissions. This skill then adds the checks specific to this platform: raw Dataverse fields in Liquid and page JS, Web API column exposure, and permission gaps.
 
 Audit an **enhanced-data-model** (`mspp_*`) Power Pages site for the vulnerabilities that
 are *specific to this platform*: Dataverse data flowing into the browser through web
 templates and page JS, and the Dataverse-side access controls (Web API settings, table
-permissions, web roles) that gate it. This is not a generic web scanner — it targets the
+permissions, web roles) that gate it. This is not a generic web scanner. It targets the
 seams where portal content, Liquid, the Web API, and the security model meet.
 
 Read `../../references/non-spa-site-editing-model.md` first (the shared backbone: the
@@ -23,7 +23,7 @@ component tables, "read live before you edit", cache flush). Then work the check
 severity, and a fix. Record findings in the report format at the end of this file.
 
 > **Read live, change nothing (by default).** A review is read-only. GET the live
-> components from Dataverse — a local `src-control` / `pac pages download` folder is a
+> components from Dataverse. A local `src-control` / `pac pages download` folder is a
 > **stale snapshot** and will hide a vulnerability that was introduced in Studio. Only
 > remediate after the finding is confirmed and the owner approves; remediation follows the
 > `pp-webtemplate` / `pp-webapi` skills (patch the single live component, then
@@ -31,7 +31,7 @@ severity, and a fix. Record findings in the report format at the end of this fil
 
 ## Scope the review (do this first)
 
-Pin the **website** you are auditing — a tenant/env can host several. Everything below is
+Pin the **website** you are auditing, since a tenant/env can host several. Everything below is
 scoped by `_mspp_websiteid_value` on `mspp_*` rows and `_powerpagesiteid_value` on
 `powerpagecomponent` rows.
 
@@ -44,9 +44,9 @@ Then enumerate the surfaces you'll inspect: web templates (`powerpagecomponent`
 (`mspp_sitesetting`), web pages (`mspp_webpage`), web roles (`mspp_webrole`), table
 permissions (`mspp_entitypermission`), and content snippets (`mspp_contentsnippet`).
 
-## Step 0 — Run the platform's own scan first (`pac power-pages`)
+## Step 0: Run the platform's own scan first (`pac power-pages`)
 
-Before the manual checks, let the platform scan itself — it's free signal and it costs one
+Before the manual checks, let the platform scan itself. It's free signal and it costs one
 command. The `pac power-pages` command group (Preview) runs Microsoft's built-in Power Pages
 security scanner and returns a score plus a report. Authenticate once with `pac auth create`
 (or reuse the active profile), then, scoped by the **website id** (`get-websites` lists them):
@@ -54,14 +54,14 @@ security scanner and returns a score plus a report. Authenticate once with `pac 
 ```
 pac power-pages get-websites                              # find the site --id (website GUID)
 pac power-pages start-quick-scan   --id <SITEID>          # fast checks
-pac power-pages start-deep-scan    --id <SITEID>          # thorough, slower — run and come back
+pac power-pages start-deep-scan    --id <SITEID>          # thorough, slower; run and come back
 pac power-pages get-security-scan-score  --id <SITEID>    # single number to track over time
 pac power-pages get-security-scan-report --id <SITEID>    # the detailed findings
 ```
 
 Treat the scan as **complementary, not a substitute**: it catches configuration/header/WAF
 issues the platform knows about, but it does **not** see the platform-specific application
-flaws below — stored XSS from raw Dataverse interpolation, Web API `*` over-exposure, blind
+flaws below: stored XSS from raw Dataverse interpolation, Web API `*` over-exposure, blind
 table-permission gaps, or Liquid `nil != blank` leaks. Fold the scan's findings into the
 same report, then work the eight checks for everything the scanner can't reach.
 
@@ -69,20 +69,20 @@ same report, then work the eight checks for everything the scanner can't reach.
 > command group: `get-waf-status` / `get-waf-rules` / `enable-waf` / `update-waf-policy-settings`
 > (Prevention vs Detection mode), and `get-allowed-ip-addresses` / `add-allowed-ip-addresses`
 > to restrict who can reach the site. These are defense-in-depth on top of fixing the app
-> itself — a WAF in front of an unescaped sink is not a substitute for escaping it.
+> itself. A WAF in front of an unescaped sink is not a substitute for escaping it.
 
 ## The eight checks
 
 Each is detailed in `references/review-checklist.md`. In priority order:
 
-### 1. Stored XSS in web templates / page JS  ⚠️ highest value
+### 1. Stored XSS in web templates / page JS (highest value)
 
 The signature failure on this platform: portal JavaScript fetches Dataverse rows from the
 Web API (`/_api/<table>s?...`) and builds `innerHTML` by **interpolating field values raw**
-— search results, cards, nav menus, "most used" tiles. A Dataverse text field that contains
+(search results, cards, nav menus, "most used" tiles). A Dataverse text field that contains
 markup (`<img src=x onerror=...>`, `"><script>…`) then **executes in every visitor's
 browser**. The attacker only needs write access to that field via any intake path (a portal
-form, an internal app, an integration) — the payload is *stored* and fires for everyone.
+form, an internal app, an integration). The payload is *stored* and fires for everyone.
 
 **How to check.** Pull each web template's `source` and each JS web file live. Search for
 sinks fed by API data with no escaping:
@@ -94,7 +94,7 @@ sinks fed by API data with no escaping:
 - In Liquid, look for `{{ … }}` emitting record fields into an HTML/JS context **without**
   the `| escape` filter (or building an `onclick`/`href` from a field).
 
-**How to fix.** Define one `escapeHtml()` helper and apply it to **every** interpolation —
+**How to fix.** Define one `escapeHtml()` helper and apply it to **every** interpolation,
 element **bodies and attribute values alike**:
 
 ```js
@@ -111,18 +111,18 @@ function escapeHtml(s) {
 // href:      '<a href="' + escapeHtml(row.aeso_url) + '">'          // + validate scheme
 ```
 
-A `"`-only replace is **not enough** — you must escape `& < > " '`. Escaping only `"`
+A `"`-only replace is **not enough**. You must escape `& < > " '`. Escaping only `"`
 still lets a value break out of an unquoted/`'`-quoted attribute or inject a raw `<`. In
 Liquid, pipe every record-sourced output through `| escape` (and `| escape` again if it
 lands inside a JS string). This mirrors a real remediation: an `escapeHtml` helper added to
 a landing page whose search results, quick-links, and card titles all interpolated
-Dataverse fields raw — every sink wrapped, with a guard asserting the raw sinks were gone
+Dataverse fields raw. Every sink was wrapped, with a guard asserting the raw sinks were gone
 before the fix shipped. See the checklist for the drift-safe patch procedure.
 
 ### 2. Web API over-exposure
 
 The Web API is gated per table/column by **site settings**. `Webapi/<table>/fields = *`
-exposes *every* column — including ones your UI never uses — to anyone who can read the
+exposes *every* column (including ones your UI never uses) to anyone who can read the
 table under portal permissions. Combined with a table permission, `*` can leak PII, internal
 notes, or audit columns.
 
@@ -145,7 +145,7 @@ Missing permissions cause data leaks (if a broader one covers the table) or sile
 
 **How to check.** Read `mspp_entitypermission` for the site and inspect `mspp_scope`
 (Global / Contact / Account / Self) and the CRUD privilege flags per table. **Verify the
-web-role bindings via the `mspp_entitypermission_webroleset` intersect directly** — an
+web-role bindings via the `mspp_entitypermission_webroleset` intersect directly**. An
 `$expand` from the permission or role reads *blind* under an app-only service principal and
 will make an over-broad grant look empty. See the checklist for the exact intersect query.
 
@@ -158,7 +158,7 @@ that a Contact/Account scope depends on. Cross-ref the pp-tablepermission guidan
 Authenticated content leaks when a page or a table permission is bound to the **Anonymous
 Users** web role, or when a page's authentication settings are left open.
 
-**How to check.** Find the Anonymous web role and list what it's bound to — table
+**How to check.** Find the Anonymous web role and list what it's bound to: table
 permissions (via the intersect), web pages, and page access control rules. Inspect each
 sensitive `mspp_webpage`'s authentication settings (published state + any
 `mspp_webpageaccesscontrolrule`). Any authenticated-only page or PII table reachable by
@@ -175,7 +175,7 @@ clickjacking, and downgrade exposure.
 
 **How to check.** Inspect the site settings that drive headers
 (`HTTP/Content-Security-Policy`, `HTTP/X-Content-Type-Options`, `HTTP/X-Frame-Options`,
-`HTTP/Strict-Transport-Security` — names vary by version) and confirm the live responses
+`HTTP/Strict-Transport-Security`; names vary by version) and confirm the live responses
 carry them. Flag a CSP that allows `unsafe-inline`/`unsafe-eval` scripts (an XSS payload
 runs unimpeded) or no CSP at all.
 
@@ -185,15 +185,15 @@ hashes if the site has inline scripts), `X-Content-Type-Options: nosniff`,
 
 ### 6. Liquid data leaks
 
-Liquid runs server-side and can read Dataverse directly — a template that queries data and
+Liquid runs server-side and can read Dataverse directly. A template that queries data and
 renders it **without a permission gate** bypasses table permissions. And the classic
 platform quirk: **`nil != blank` is TRUE in Liquid**, so `{% if x != blank %}` on a FetchXML
 result is *always true* and can render a block (and its data) that should have been hidden.
 
 **How to check.** In each web template, find `{% fetchxml %}` / `{% entityview %}` /
 `{% assign … = entities… %}` blocks; confirm the surrounding page/section is permission-
-gated and that emptiness tests use `.size` or `{% unless %}` — **never** `== blank` /
-`!= blank` — for entity results.
+gated and that emptiness tests use `.size` or `{% unless %}`, **never** `== blank` /
+`!= blank`, for entity results.
 
 **How to fix.** Gate the query behind the right web role/table permission; replace
 `!= blank` / `== blank` with `.size > 0` / `{% unless result.size > 0 %}`. Cross-ref the
@@ -202,7 +202,7 @@ pp-liquid guidance.
 ### 7. Secrets served to the browser
 
 API keys, bearer tokens, connection strings, or function keys hardcoded in a **web template**
-or a **JS web file** are downloaded by every visitor — fully public.
+or a **JS web file** are downloaded by every visitor, so fully public.
 
 **How to check.** Grep every web template `source` and JS/web-file body (live copies) for
 `apikey`, `api_key`, `Bearer `, `AccountKey=`, `client_secret`, `?code=`, `sig=`, AWS-style
@@ -210,7 +210,7 @@ keys, GU();-looking function keys in URLs, etc.
 
 **How to fix.** Remove the secret from client-served content; move the call server-side
 (Power Pages **server logic** / a cloud flow) so the secret stays out of the browser, and
-**rotate** the exposed credential — assume it is compromised.
+**rotate** the exposed credential, and assume it is compromised.
 
 ### 8. Platform gaps Microsoft's audit doesn't cover
 
@@ -276,7 +276,7 @@ Fixes are single-component live patches, not a site re-upload:
 - **XSS / Liquid / secret in a web template** → `pp-webtemplate` (GET live `source`,
   apply the escape/gate/removal with a match-once guard, PATCH, flush cache).
 - **Web API fields / anonymous / table permissions / headers** → the corresponding config
-  skill (`pp-webapi`, pp-tablepermission, `pp-headers`) — never batch-upload the
+  skill (`pp-webapi`, pp-tablepermission, `pp-headers`). Never batch-upload the
   whole site to push one setting.
 - Re-run the relevant checklist item after each fix to confirm the finding is closed, then
   flush the portal cache and re-test as an anonymous and as an authenticated user.

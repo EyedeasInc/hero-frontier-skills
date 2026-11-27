@@ -2,7 +2,7 @@
 """Download a non-SPA Power Pages site to disk via `pac pages download`.
 
 A thin, deterministic wrapper around the Power Platform CLI so an agent (or a CI job)
-can snapshot a site the same way every time — for backup, diff, or source control —
+can snapshot a site the same way every time (for backup, diff, or source control)
 instead of hand-assembling the command. Enhanced data model (mspp_*) by default.
 
 Auth: uses the active `pac auth` profile (run `pac auth create` / `pac auth list` first).

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-update_web_file.py — update the bytes of a Power Pages WEB FILE (enhanced data
+update_web_file.py: update the bytes of a Power Pages WEB FILE (enhanced data
 model, powerpagecomponent type 3) live via the Dataverse Web API, and optionally
 bump a `?v=` cache-buster where the file is referenced in a web template.
 
-A web file's payload is the raw bytes in the `filecontent` File column — NOT the
+A web file's payload is the raw bytes in the `filecontent` File column, NOT the
 `content` {"source"} JSON that web templates (type 8) use. This tool:
   1. resolves the web file (by --id, or by --name + --site),
   2. reads the local file bytes,
@@ -45,7 +45,7 @@ API_VERSION = "v9.2"
 
 
 # --------------------------------------------------------------------------- #
-# Auth (shared pattern — see references/non-spa-site-editing-model.md)
+# Auth (shared pattern; see references/non-spa-site-editing-model.md)
 # --------------------------------------------------------------------------- #
 def get_token():
     # 1) a workspace scripts/auth.py exposing get_token() (the dv-connect pattern)
@@ -165,7 +165,7 @@ def bump_cachebuster(api, token, template_name, site_id, file_name, dry_run):
     comp = rows[0]
     comp_id = comp["powerpagecomponentid"]
 
-    # Parse content directly as JSON (do NOT html.unescape first — see backbone rule 3)
+    # Parse content directly as JSON (do NOT html.unescape first; see backbone rule 3)
     raw = comp.get("content") or ""
     try:
         payload = json.loads(raw)

@@ -5,7 +5,7 @@ Shared reference of high-value `mspp_sitesetting` records for a non-SPA site. Us
 
 > **Authority:** Microsoft Learn for every section marked **Learn** (linked inline): headers,
 > SameSite, search, date/time formats, registration, server logic, lists and output caching.
-> The **lookup modal** names are **community-cataloged** (Oleksandr Olashyn) and not on Learn —
+> The **lookup modal** names are **community-cataloged** (Oleksandr Olashyn) and not on Learn, so
 > **verify the exact name on your site version** before relying on them.
 > **Sources:** [Configure site settings](https://learn.microsoft.com/en-us/power-pages/configure/configure-site-settings) ·
 > [CORS / headers](https://learn.microsoft.com/en-us/power-pages/configure/cors-support) ·
@@ -17,7 +17,7 @@ Shared reference of high-value `mspp_sitesetting` records for a non-SPA site. Us
 > `pac`, header settings become `*.sitesetting.yml` files with `/` → `-` in the filename. Confirm
 > names in the Portal Management app; some entries below are **content snippets**, not site settings.
 
-## Security response headers (map to `pp-headers`) — Microsoft-documented
+## Security response headers (map to `pp-headers`): Microsoft-documented
 
 | Setting | Effect |
 |---|---|
@@ -30,17 +30,17 @@ Shared reference of high-value `mspp_sitesetting` records for a non-SPA site. Us
 | `HTTP/SameSite/Default` | Cookie SameSite for all cookies: `None` / `Lax` / `Strict`. Default `Lax`. |
 | `HTTP/SameSite/{CookieName}` | SameSite for a specific cookie. |
 
-> ⚠️ **Platform-managed — do not try to set these:** `Cache-Control` and
+> **Platform-managed: do not try to set these:** `Cache-Control` and
 > `HTTP/Strict-Transport-Security` (HSTS) are managed by the platform; a site setting has no effect.
 
-## Search — Learn
+## Search (Learn)
 
 | Setting | Effect |
 |---|---|
 | `Search/EnableDataverseSearch` | `true` to use Dataverse search (Lucene.NET search is deprecated). |
 | `Search/EnableProgressiveSearchCounts` | `true` to evaluate up to 50 records per search for permissions and keywords, so counts stop disagreeing with results (shows **50+**). Rebuild the index after changing it. ([Progressive search](https://learn.microsoft.com/power-pages/configure/search/progressive)) |
 
-## Date and time formats — Learn
+## Date and time formats (Learn)
 
 Override the language default with .NET [custom date and time format strings](https://learn.microsoft.com/dotnet/standard/base-types/custom-date-and-time-format-strings).
 ([Date and time fields](https://learn.microsoft.com/power-pages/configure/behavior-format-date-time-field))
@@ -54,19 +54,19 @@ Override the language default with .NET [custom date and time format strings](ht
 The column's Dataverse behaviour (User Local, Date Only, Time-Zone Independent) decides time zone
 conversion on forms and lists; Date Only and Time-Zone Independent can't be changed after saving.
 
-## Lists — Learn
+## Lists (Learn)
 
 | Setting | Effect |
 |---|---|
 | `Site/EnableSortingOnLinkedEntities` | `true` lets visitors sort list columns that come from related tables. ([Sort lists](https://learn.microsoft.com/power-pages/configure/sort-lists)) |
 
-## Output caching — Learn
+## Output caching (Learn)
 
 | Setting | Effect |
 |---|---|
 | `Footer/OutputCache/Enabled` | Keep `true`; Site Checker flags it when off. Keep user-specific Liquid out of cached header and footer markup (use the substitution tag). ([Site Checker performance](https://learn.microsoft.com/power-pages/admin/site-checker-performance)) |
 
-## Server logic — Learn
+## Server logic (Learn)
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -77,7 +77,7 @@ conversion on forms and lists; Date Only and Time-Zone Independent can't be chan
 
 ([Server logic overview](https://learn.microsoft.com/power-pages/configure/server-logic-overview))
 
-## Lookup modal (community-cataloged, NOT on Learn — verify per version)
+## Lookup modal (community-cataloged, NOT on Learn; verify per version)
 
 None of these names appear on Microsoft Learn. Confirm each one on a dev site (create it, flush
 the cache, open a lookup) before telling anyone it works.
@@ -94,7 +94,7 @@ Related, and on Learn: a lookup rendered as a **dropdown** on a basic or multist
 page once it lists more than **200** records that change often. Use dropdown mode only for small,
 static lists (countries, states). ([Site Checker performance](https://learn.microsoft.com/power-pages/admin/site-checker-performance#basic-form-lookup-configuration))
 
-## Registration / login paths — Learn
+## Registration / login paths (Learn)
 
 ([Local authentication, registration, and other settings](https://learn.microsoft.com/power-pages/security/authentication/set-authentication-identity))
 

@@ -1,10 +1,10 @@
-# Power Pages non-SPA site security review — runnable checklist
+# Power Pages non-SPA site security review: runnable checklist
 
 Work top to bottom. Each item gives **what to query/inspect**, a **severity**, and the
-**fix**. Everything is scoped to one website — set `<SITEID>` = the `mspp_websiteid` you are
+**fix**. Everything is scoped to one website. Set `<SITEID>` = the `mspp_websiteid` you are
 auditing and `<PPSITEID>` = the matching `powerpagesiteid` for `powerpagecomponent` rows.
 All GETs are read-only. Read the shared backbone (`../../../references/non-spa-site-editing-model.md`)
-first: read live before you conclude anything — a local `src-control` snapshot can be stale.
+first: read live before you conclude anything, because a local `src-control` snapshot can be stale.
 
 Endpoint note: portal/browser calls hit `/_api/<entityset>` (Web API for Pages); admin/audit
 reads use the Dataverse Web API `/api/data/v9.2/…`. Prefer the **Dataverse MCP** for reads
@@ -30,10 +30,10 @@ Web API for portability.
 
 ---
 
-## 1. Stored XSS in web templates / page JS  — Severity: CRITICAL when visitor-reachable
+## 1. Stored XSS in web templates / page JS (Severity: CRITICAL when visitor-reachable)
 
 **Inspect.** For each web template pull the live `source` (it's JSON in `content`); for each
-JS web file pull its body. Parse `content` with `json.loads` directly — do **not**
+JS web file pull its body. Parse `content` with `json.loads` directly. Do **not**
 `html.unescape` first (that corrupts legitimate `& " <` in the source; only fall back to
 unescape if the direct parse throws).
 
@@ -47,7 +47,7 @@ Search each source for **HTML sinks fed by data**:
 - [ ] Template literals / string concatenation building markup from a variable:
       `` `<div>${row.field}</div>` `` or `'<div>' + row.field + '</div>'`
 - [ ] Attribute construction from data: `'class="' + val`, `'href="' + val`, `'style="' + val`,
-      `'onclick="' + val` — the **attribute-breakout** class; an unescaped value can close the
+      `'onclick="' + val`: the **attribute-breakout** class; an unescaped value can close the
       attribute and add `onerror=`/`onmouseover=` or a `javascript:` href.
 - [ ] Liquid `{{ record.field }}` emitted into HTML or into a `<script>` string **without**
       `| escape`.
@@ -55,7 +55,7 @@ Search each source for **HTML sinks fed by data**:
 **Trace each sink to its source.** It's a finding when the interpolated value comes from:
 Web API response data, a Liquid `fetchxml`/`entityview` row, `document.location`/URL params,
 or any Dataverse text/multiline field an attacker could write through *any* intake path. The
-value being "internal data" is not a defense — stored XSS fires from stored data.
+value being "internal data" is not a defense. Stored XSS fires from stored data.
 
 **Grep helper (against live-downloaded sources):**
 ```
@@ -63,7 +63,7 @@ rg -n "innerHTML|insertAdjacentHTML|\.html\(|\$\{[^}]*\}|' *\+|\+ *'" <dir-of-li
 rg -n "\{\{[^}]*\}\}" <dir> | rg -v "\| *escape"   # Liquid outputs missing | escape
 ```
 
-**Fix.** One `escapeHtml` helper, applied to **every** interpolation — bodies *and*
+**Fix.** One `escapeHtml` helper, applied to **every** interpolation, bodies *and*
 attributes. Escape all five: `& < > " '` (a `"`-only replace is insufficient):
 
 ```js
@@ -76,25 +76,25 @@ function escapeHtml(s) {
 
 - Body:      `'<h3 class="card-title">' + escapeHtml(item.aeso_name || '') + '</h3>'`
 - Attribute: `'<i class="' + escapeHtml(item.aeso_icon) + '"></i>'`
-- href:      `'<a href="' + escapeHtml(item.aeso_url) + '">'` — plus validate the scheme
+- href:      `'<a href="' + escapeHtml(item.aeso_url) + '">'`, plus validate the scheme
   (reject `javascript:`), since escaping alone still allows a `javascript:` URL.
 - Liquid:    `{{ record.aeso_name | escape }}` (and pipe `| escape` again when the value is
   written into a JS string literal inside a `<script>`).
 
-**Drift-safe remediation procedure** (mirrors a real landing-page XSS fix — search results,
+**Drift-safe remediation procedure** (mirrors a real landing-page XSS fix where search results,
 quick-links, and card titles all interpolated Dataverse fields raw):
 
 1. GET the **live** template `source` (not the local copy).
-2. If `function escapeHtml` is already present, it's likely already fixed — verify and stop.
+2. If `function escapeHtml` is already present, it's likely already fixed. Verify and stop.
 3. Insert the helper; wrap each sink. Derive each edit as an old→new hunk and require it to
-   match the live source **exactly once** before applying — abort on 0 or >1 matches so a
+   match the live source **exactly once** before applying. Abort on 0 or >1 matches so a
    drifted live copy fails safely instead of mis-patching.
 4. **Post-conditions before PATCH:** assert `escapeHtml` is present *and* each known raw sink
    string is gone. Only then PATCH `content` back and flush the portal cache.
 
 ---
 
-## 2. Web API over-exposure — Severity: HIGH (sensitive table) / MEDIUM
+## 2. Web API over-exposure (Severity: HIGH for a sensitive table, otherwise MEDIUM)
 
 **Inspect.** List the Web API site settings and read each `fields` value:
 
@@ -115,7 +115,7 @@ narrowing, re-test the portal feature that reads the table to confirm nothing br
 
 ---
 
-## 3. Table-permission gaps / over-broad scope — Severity: HIGH (Global-where-Contact) / MEDIUM
+## 3. Table-permission gaps / over-broad scope (Severity: HIGH for Global-where-Contact, otherwise MEDIUM)
 
 **Inspect.** Read every `mspp_entitypermission` for the site (query in §0). For each:
 
@@ -137,16 +137,16 @@ GET /api/data/v9.2/mspp_entitypermission_webroleset?$select=mspp_entitypermissio
 ```
 
 Join each `mspp_entitypermissionid` to its permission (name/scope) and each `mspp_webroleid`
-to its role name — that is the authoritative "who can do what to which table" map. Cross-check
+to its role name. That is the authoritative "who can do what to which table" map. Cross-check
 that no sensitive permission resolves to the Anonymous role (feeds §4).
 
 **Fix.** Narrow `mspp_scope` to the least that works (Contact/Account over Global); strip
 unneeded CRUD flags; repair or add the parent permission; unbind roles that shouldn't have
-the grant. Apply via the pp-tablepermission config path — do not batch-upload the site.
+the grant. Apply via the pp-tablepermission config path. Do not batch-upload the site.
 
 ---
 
-## 4. Anonymous access — Severity: CRITICAL (PII) / HIGH
+## 4. Anonymous access (Severity: CRITICAL for PII, otherwise HIGH)
 
 **Inspect.**
 
@@ -161,12 +161,12 @@ the grant. Apply via the pp-tablepermission config path — do not batch-upload 
 - [ ] **Web files / content snippets** with sensitive content served without a gate.
 
 **Fix.** Remove the Anonymous binding; bind the permission/page to **Authenticated Users** or
-a specific role. Add the missing web-page access-control rule. Re-test **logged out** — the
+a specific role. Add the missing web-page access-control rule. Re-test **logged out**: the
 page must challenge for sign-in and the `/_api` read must 403.
 
 ---
 
-## 5. Security headers / CSP — Severity: MEDIUM (HIGH if XSS also present)
+## 5. Security headers / CSP (Severity: MEDIUM, or HIGH if XSS is also present)
 
 **Inspect.** Header behavior is driven by `HTTP/…` site settings (names vary by portal
 version) and by the site's uploaded headers. Check both the settings and the **live response
@@ -180,10 +180,10 @@ GET /api/data/v9.2/mspp_sitesettings?$filter=_mspp_websiteid_value eq <SITEID>
 - [ ] **Content-Security-Policy** present? A missing CSP means any XSS (see §1) runs
       unrestricted. A CSP with `script-src … 'unsafe-inline'` / `'unsafe-eval'` barely
       constrains an injected script → finding, and it directly amplifies §1.
-- [ ] **X-Content-Type-Options: nosniff** — missing → MIME-sniffing risk.
-- [ ] **X-Frame-Options** `DENY`/`SAMEORIGIN` (or CSP `frame-ancestors`) — missing →
+- [ ] **X-Content-Type-Options: nosniff**: missing → MIME-sniffing risk.
+- [ ] **X-Frame-Options** `DENY`/`SAMEORIGIN` (or CSP `frame-ancestors`): missing →
       clickjacking.
-- [ ] **Strict-Transport-Security** — missing → downgrade exposure.
+- [ ] **Strict-Transport-Security**: missing → downgrade exposure.
 
 **Fix.** Set a restrictive CSP: avoid `unsafe-inline`/`unsafe-eval` for `script-src`; move
 inline scripts to web files or gate them with nonces/hashes; set `frame-ancestors`. Add
@@ -192,15 +192,15 @@ config path. Re-fetch the live headers to confirm they're applied (flush cache f
 
 ---
 
-## 6. Liquid data leaks — Severity: HIGH (ungated data) / MEDIUM
+## 6. Liquid data leaks (Severity: HIGH for ungated data, otherwise MEDIUM)
 
 **Inspect.** In each web template `source`:
 
-- [ ] `{% fetchxml %}`, `{% entityview %}`, `{% assign x = entities['…'] %}`, `{% aggregatequery %}`
-      — is the rendered result gated by web role / table permission for the current user? An
+- [ ] `{% fetchxml %}`, `{% entityview %}`, `{% assign x = entities['…'] %}`, `{% aggregatequery %}`:
+      is the rendered result gated by web role / table permission for the current user? An
       ungated query in Liquid runs server-side and can bypass table permissions entirely.
 - [ ] **`nil != blank` quirk:** `{% if result != blank %}` / `{% if result == blank %}` on a
-      FetchXML/entity result is **wrong** — in Liquid `nil != blank` evaluates **TRUE**, so a
+      FetchXML/entity result is **wrong**. In Liquid `nil != blank` evaluates **TRUE**, so a
       `!= blank` test is always true and can render a data block that should have been hidden.
 
 ```
@@ -210,12 +210,12 @@ rg -n "\{% *(fetchxml|entityview|aggregatequery|assign)" <dir>  # ungated querie
 
 **Fix.** Gate the query/section behind the correct role or table permission. Replace
 emptiness tests on entity results with `.size`: use `{% if result.size > 0 %}` /
-`{% unless result.size > 0 %}` — never `== blank` / `!= blank` for FetchXML results. Follow
+`{% unless result.size > 0 %}`, never `== blank` / `!= blank` for FetchXML results. Follow
 the pp-liquid guidance.
 
 ---
 
-## 7. Secrets served to the browser — Severity: HIGH
+## 7. Secrets served to the browser (Severity: HIGH)
 
 **Inspect.** Grep every **live** web template `source` and every JS/web-file body:
 
@@ -225,11 +225,11 @@ rg -ni "api[_-]?key|secret|bearer |authorization:|AccountKey=|client_secret|\?co
 
 - [ ] Hardcoded API keys, function keys (`?code=…`, `x-functions-key`), SAS tokens
       (`sig=…`), connection strings (`AccountKey=…`), OAuth `client_secret`, bearer tokens.
-- [ ] Endpoints that only "work" because a key is embedded — anything a visitor's browser
+- [ ] Endpoints that only "work" because a key is embedded. Anything a visitor's browser
       downloads is public.
 
 **Fix.** Remove the secret from client-served content. Move the privileged call **server-side**
-— Power Pages **server logic** (see `pp-serverlogic`) or a cloud flow behind the Web API —
+(Power Pages **server logic**, see `pp-serverlogic`, or a cloud flow behind the Web API)
 so the secret never reaches the browser. **Rotate** the exposed credential immediately; treat
 any secret that shipped to the browser as compromised.
 

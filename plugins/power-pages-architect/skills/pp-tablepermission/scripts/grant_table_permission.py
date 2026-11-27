@@ -9,26 +9,26 @@ Create a Power Pages **table permission** (`mspp_entitypermission`) on a non-SPA
 A table permission grants CRUD scope on a Dataverse table for the portal, but it does
 NOTHING until it is bound to a web role. This script does both, and can --verify the
 bindings by querying the intersect directly (the only reliable read under an app-only
-service principal — see the note on INTERSECT_SET below).
+service principal; see the note on INTERSECT_SET below).
 
 Examples
 --------
   # Global read on a public "announcement" table for anonymous + authenticated users
   python grant_table_permission.py --url https://ORG.crm.dynamics.com --site <SITEID> \
-      --name "Announcements - Public" --table cr123_announcement \
+      --name "Announcements (Public)" --table cr123_announcement \
       --scope global --privileges read \
       --web-role "Anonymous Users" --web-role "Authenticated Users"
 
   # Contact-scope: signed-in users create + read only THEIR OWN request records
   python grant_table_permission.py --url https://ORG.crm.dynamics.com --site <SITEID> \
-      --name "Access Request - Self" --table cr123_accessrequest \
+      --name "Access Request (Self)" --table cr123_accessrequest \
       --scope contact --contact-relationship cr123_contact_accessrequest \
       --privileges read,create \
       --web-role "Authenticated Users"
 
   # Verify which web roles a permission is bound to (queries the intersect directly)
   python grant_table_permission.py --url https://ORG.crm.dynamics.com --site <SITEID> \
-      --name "Access Request - Self" --verify
+      --name "Access Request (Self)" --verify
 
   # Preview everything without writing
   python grant_table_permission.py ... --dry-run
@@ -46,7 +46,7 @@ import requests
 
 API_VER = "v9.2"
 
-# mspp_scope (Access Type) option-set values — from the mspp_entitypermission metadata.
+# mspp_scope (Access Type) option-set values, from the mspp_entitypermission metadata.
 SCOPES = {
     "global":  756150000,   # every portal user (respecting web-role binding) sees all rows
     "contact": 756150001,   # rows related to the signed-in contact ("Self")
@@ -65,7 +65,7 @@ PRIV_COLUMNS = {
     "appendto": "mspp_appendto",
 }
 
-# THE load-bearing name. This is the EntitySetName of the M:N intersect entity — note the
+# THE load-bearing name. This is the EntitySetName of the M:N intersect entity. Note the
 # "-set" suffix (it is NOT "mspp_entitypermission_webroles"). Querying THIS collection is the
 # only reliable way to read the bindings under an app-only service principal; a nav-property
 # $expand from mspp_entitypermission returns EMPTY (reads blind) even when bindings exist.
@@ -269,7 +269,7 @@ def do_verify(api, token, site_id, name):
 def main():
     ap = argparse.ArgumentParser(description="Create/bind a Power Pages table permission (mspp_entitypermission).")
     ap.add_argument("--url", default=os.environ.get("DATAVERSE_URL"), help="Dataverse org URL (or env DATAVERSE_URL).")
-    ap.add_argument("--site", required=True, help="mspp_website id (GUID) — scope everything to one site.")
+    ap.add_argument("--site", required=True, help="mspp_website id (GUID). Scope everything to one site.")
     ap.add_argument("--name", required=True, help="Table permission name (unique per site).")
     ap.add_argument("--table", help="Target table LOGICAL name (e.g. cr123_announcement). Required unless --verify.")
     ap.add_argument("--scope", choices=list(SCOPES), help="Access scope. Required unless --verify.")

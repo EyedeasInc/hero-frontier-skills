@@ -1,17 +1,17 @@
 ---
 name: pp-contentsnippet
-description: "Create, edit, and delete content snippets (mspp_contentsnippet) on a non-SPA (enhanced-data-model, mspp_*) Power Pages site — the named, reusable, localizable text/HTML blocks that templates and pages pull in via Liquid ({{ snippets[\"Name\"] }} / {% editable snippets %}) — through the Dataverse Web API. WHEN: add a content snippet, edit portal text, change a reusable text block, update the homepage hero copy, create an HTML snippet, localize a snippet, edit mspp_contentsnippet, change footer/banner text without touching a template, manage editable content blocks."
+description: "Create, edit, and delete content snippets (mspp_contentsnippet) on a non-SPA (enhanced-data-model, mspp_*) Power Pages site through the Dataverse Web API. These are the named, reusable, localizable text/HTML blocks that templates and pages pull in via Liquid ({{ snippets[\"Name\"] }} / {% editable snippets %}). WHEN: add a content snippet, edit portal text, change a reusable text block, update the homepage hero copy, create an HTML snippet, localize a snippet, edit mspp_contentsnippet, change footer/banner text without touching a template, manage editable content blocks."
 license: MIT
 metadata:
   author: Victor Dantas
   version: "0.1.0"
 ---
 
-# Content snippets on a Power Pages site — create, edit, delete
+# Content snippets on a Power Pages site: create, edit, delete
 
 Manage **content snippets** (`mspp_contentsnippet`) on a non-SPA (enhanced-data-model,
 `mspp_*`) Power Pages site through the Dataverse Web API. A snippet is a **named, reusable,
-localizable** block of text or HTML that templates and pages pull in with Liquid — so editors
+localizable** block of text or HTML that templates and pages pull in with Liquid, so editors
 change copy (hero text, banners, footers, CTAs) **without touching a web template**.
 
 > Read `../../references/non-spa-site-editing-model.md` first. A snippet's value is edited on the
@@ -30,14 +30,14 @@ A content snippet is one `mspp_contentsnippet` row per **name + language**:
 | `_mspp_websiteid_value` | The site it belongs to. |
 | `mspp_type` | Text vs HTML (option set). |
 
-**How it's consumed in Liquid** (already in a web template / page — for reference):
+**How it's consumed in Liquid** (already in a web template / page; for reference):
 
 ```liquid
 {{ snippets["Home/Hero/Heading"] }}                     {# render #}
 {% editable snippets "Home/Hero/Heading" type: 'html' %} {# render + inline-editable for editors #}
 ```
 
-## Step 1 — Find the snippet (by name + site)
+## Step 1: Find the snippet (by name + site)
 
 ```
 GET /api/data/v9.2/mspp_contentsnippets
@@ -45,10 +45,10 @@ GET /api/data/v9.2/mspp_contentsnippets
     &$select=mspp_name,mspp_value,_mspp_contentsnippetlanguageid_value,mspp_contentsnippetid
 ```
 
-A localized site has **one row per language** for the same `mspp_name` — match the language you
+A localized site has **one row per language** for the same `mspp_name`. Match the language you
 intend to edit.
 
-## Step 2 — Create a snippet
+## Step 2: Create a snippet
 
 Resolve the site's language first (`mspp_websitelanguages`), then:
 
@@ -62,29 +62,29 @@ POST /api/data/v9.2/mspp_contentsnippets
 }
 ```
 
-## Step 3 — Edit a snippet's value
+## Step 3: Edit a snippet's value
 
 ```
 PATCH /api/data/v9.2/mspp_contentsnippets(<SNIPPETID>)   { "mspp_value": "<h1>New heading</h1>" }
 ```
 
-Editing a snippet is the safe way to change on-page copy that lives in a snippet — no template
+Editing a snippet is the safe way to change on-page copy that lives in a snippet: no template
 edit, no code review. If the text is currently **hard-coded in a web template** instead, moving
 it into a snippet (create snippet + replace the literal with `{{ snippets[...] }}` via
 `pp-webtemplate`) makes it editor-manageable.
 
-## Step 4 — Delete
+## Step 4: Delete
 
 ```
 DELETE /api/data/v9.2/mspp_contentsnippets(<SNIPPETID>)
 ```
 
-Before deleting, grep the site's templates/pages for `snippets["<name>"]` — a snippet still
+Before deleting, grep the site's templates/pages for `snippets["<name>"]`. A snippet still
 referenced in Liquid renders empty once deleted (and `{% editable %}` may error).
 
-## Step 5 — Flush cache & verify
+## Step 5: Flush cache & verify
 
-Snippets are cached — flush (`pp-cache`), then load a page that renders the snippet and confirm
+Snippets are cached. Flush (`pp-cache`), then load a page that renders the snippet and confirm
 the new value shows (and, for HTML snippets, renders correctly).
 
 ## Security note (HTML snippets)

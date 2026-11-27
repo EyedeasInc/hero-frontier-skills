@@ -1,13 +1,13 @@
 """
-deploy_server_logic.py — Deploy one server-logic JavaScript file to a non-SPA
+deploy_server_logic.py: Deploy one server-logic JavaScript file to a non-SPA
 (enhanced-data-model) Power Pages site via the `powerpagecomponent` storage model.
 
 Server logic is server-side JavaScript that runs securely on the Power Pages runtime.
 It is stored as TWO powerpagecomponent rows:
 
-  Type 35 — server logic METADATA (display name, description, web roles).
+  Type 35: server logic METADATA (display name, description, web roles).
             content = JSON.
-  Type 15 — server logic CODE.
+  Type 15: server logic CODE.
             content = JSON {"source": "<raw JS>", "webroles": [...]}.
 
 Deploy strategy (read live first, patch the single component you own):
@@ -23,10 +23,10 @@ The site id (`_powerpagesiteid_value`) is resolved at runtime from an existing
 component unless you pass --site.
 
 Usage:
-    # Update an existing server logic (type-15 already exists) — only --name + --js-file needed:
+    # Update an existing server logic (type-15 already exists): only --name + --js-file needed:
     python deploy_server_logic.py --name my-endpoint --js-file my-endpoint.js
 
-    # First deploy of a new server logic (no type-15 yet) — provide the type-35 record id:
+    # First deploy of a new server logic (no type-15 yet): provide the type-35 record id:
     python deploy_server_logic.py --name my-endpoint --js-file my-endpoint.js \
         --record-id <TYPE35_COMPONENT_ID>
 
@@ -129,7 +129,7 @@ def find_type15(base, token, name):
         return None, []
     rec = items[0]
     try:
-        # content is a JSON string — parse it directly; do NOT html.unescape first.
+        # content is a JSON string. Parse it directly; do NOT html.unescape first.
         parsed = json.loads(rec.get("content") or "{}")
         webroles = parsed.get("webroles", [])
     except Exception:
@@ -188,7 +188,7 @@ def main():
         site_id = args.site or resolve_site_id(base, token)
         if not site_id:
             sys.exit("Could not resolve powerpagesite id. Pass --site.")
-        print(f"Type-15 ID   : none — patching type-35 {args.record_id} with filecontent")
+        print(f"Type-15 ID   : none, patching type-35 {args.record_id} with filecontent")
         print(f"Site ID      : {site_id} (Power Pages will create the type-15)")
         js_b64 = base64.b64encode(js_bytes).decode("ascii")
         content = json.dumps({"filecontent": js_b64})
@@ -208,9 +208,9 @@ def main():
 
     try:
         status = dv_patch(base, token, path, payload)
-        print(f"PATCH HTTP   : {status} — OK")
+        print(f"PATCH HTTP   : {status} OK")
     except urllib.error.HTTPError as e:
-        print(f"PATCH HTTP   : {e.code} — ERROR")
+        print(f"PATCH HTTP   : {e.code} ERROR")
         print(e.read().decode()[:800])
         sys.exit(1)
 

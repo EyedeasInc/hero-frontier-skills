@@ -76,7 +76,7 @@ def headers(token, write=False):
 def parse_content(raw):
     """Parse the component content JSON robustly.
 
-    Parse directly first — html.unescape'ing first corrupts legitimate &/"/< in the source
+    Parse directly first. html.unescape'ing first corrupts legitimate &/"/< in the source
     and throws on valid templates. Only unescape as a fallback if the direct parse fails.
     """
     raw = raw or "{}"
@@ -102,7 +102,7 @@ def resolve_id(base, h, args):
         sys.exit(f"No web template named '{args.name}'"
                  + (f" on site {args.site}." if args.site else " (try passing --site)."))
     if len(rows) > 1:
-        sys.exit(f"'{args.name}' is ambiguous ({len(rows)} matches) — pass --site or --id. "
+        sys.exit(f"'{args.name}' is ambiguous ({len(rows)} matches); pass --site or --id. "
                  + ", ".join(x["powerpagecomponentid"] for x in rows))
     return rows[0]["powerpagecomponentid"]
 
@@ -136,7 +136,7 @@ def main():
     content = parse_content(rec.get("content"))
     source = content.get("source")
     if source is None:
-        sys.exit("ERROR: component has no 'source' in its content JSON — is this a type-8 web template?")
+        sys.exit("ERROR: component has no 'source' in its content JSON. Is this a type-8 web template?")
     print(f"Web template: {rec.get('name')}  ({comp_id})")
     print(f"Live source: {len(source)} chars")
 
@@ -144,7 +144,7 @@ def main():
     if a.pull_to:
         with open(a.pull_to, "w", encoding="utf-8", newline="") as f:
             f.write(source)
-        print(f"Wrote live source to {a.pull_to} — edit it, then push with --source-file.")
+        print(f"Wrote live source to {a.pull_to}. Edit it, then push with --source-file.")
         return
 
     # --- build the new source ---
@@ -173,7 +173,7 @@ def main():
     print(f"New source: {len(new_source)} chars ({delta:+d}).")
 
     if a.dry_run:
-        print("DRY RUN — not patching. Re-run without --dry-run to apply.")
+        print("DRY RUN: not patching. Re-run without --dry-run to apply.")
         return
 
     # --- PATCH the single component back ---
@@ -182,7 +182,7 @@ def main():
     rp = requests.patch(f"{base}/powerpagecomponents({comp_id})",
                         headers=headers(token, write=True), json=body, verify=False)
     if rp.status_code in (200, 204):
-        print(f"PATCH {rp.status_code} — web template updated.")
+        print(f"PATCH {rp.status_code}: web template updated.")
         print("Next: flush the portal cache (see the flush-cache skill), then verify the page.")
     else:
         sys.exit(f"PATCH failed: {rp.status_code} {rp.text[:600]}")

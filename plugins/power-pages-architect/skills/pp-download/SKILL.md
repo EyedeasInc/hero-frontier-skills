@@ -1,6 +1,6 @@
 ---
 name: pp-download
-description: "Download a non-SPA Power Pages site's content to disk with the pac pages download (or clone) CLI — for backup, diff, offline inspection, and source control. Pulls the enhanced-data-model (mspp_*) site content as YAML/files; supports scoping by entity and overwriting. A download is a point-in-time SNAPSHOT — inspect and version it, but never patch a live component from it (the live skills read live for a reason). WHEN: download a Power Pages site, back up a portal, pull site content to disk, export the site for source control, diff a portal, clone a Power Pages site, pac pages download, get a local copy of the site, snapshot the portal before a change."
+description: "Download a non-SPA Power Pages site's content to disk with the pac pages download (or clone) CLI, for backup, diff, offline inspection, and source control. Pulls the enhanced-data-model (mspp_*) site content as YAML/files; supports scoping by entity and overwriting. A download is a point-in-time SNAPSHOT: inspect and version it, but never patch a live component from it (the live skills read live for a reason). WHEN: download a Power Pages site, back up a portal, pull site content to disk, export the site for source control, diff a portal, clone a Power Pages site, pac pages download, get a local copy of the site, snapshot the portal before a change."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -12,18 +12,18 @@ metadata:
 > **Live edits and uploads.** The content `pp-*` skills patch live records. A `pac pages upload`, from this plugin's `/pp-upload` or from Microsoft's `/deploy-site`, pushes the whole local folder and can overwrite any live change made after that folder was downloaded. Download again right before local edits, and download or diff again before uploading if the live site changed in between.
 
 Pull a non-SPA (enhanced-data-model, `mspp_*`) Power Pages site's content to a local folder
-with **`pac pages download`** — for **backup**, **diff**, **offline inspection**, and **source
+with **`pac pages download`** for **backup**, **diff**, **offline inspection**, and **source
 control**. Use `pac pages clone` to copy already-downloaded content into a new working folder.
 
-> ⚠️ **A download is a point-in-time snapshot, not the source of truth.** The live Dataverse
+> **A download is a point-in-time snapshot, not the source of truth.** The live Dataverse
 > records are. Use this copy to read, diff, back up, or feed a bulk transform (e.g.
-> `pp-bootstrap-migrate`) — but to change one component, use the live-patch skills
+> `pp-bootstrap-migrate`). To change one component, use the live-patch skills
 > (`pp-webtemplate`, `pp-webfile`), which GET the live row so they don't clobber a Studio edit
 > made after you downloaded. Round-tripping a whole downloaded folder back up is `pp-upload`.
 
 ## Auth
 
-`pac` CLI — use a `pac auth` profile (see `pp-website`):
+`pac` CLI: use a `pac auth` profile (see `pp-website`):
 
 ```
 pac auth create --environment <ENV_URL_OR_ID>   # or: pac auth select --index <n>
@@ -41,13 +41,13 @@ pac pages download --path "C:\pp\site" --webSiteId <SITEID> --modelVersion Enhan
 |---|---|
 | `--path` / `-p` | Local folder to download into (required). |
 | `--webSiteId` / `-id` | The site to download (required; from `pac pages list`). |
-| `--modelVersion` / `-mv` | `Enhanced` (this plugin's target) or `Standard`. Defaults to `Standard` — **pass `Enhanced`** for an `mspp_` site. |
+| `--modelVersion` / `-mv` | `Enhanced` (this plugin's target) or `Standard`. Defaults to `Standard`, so **pass `Enhanced`** for an `mspp_` site. |
 | `--environment` / `-env` | Target env (Guid or URL); omit for the active profile. |
 | `--overwrite` / `-o` | Overwrite existing content in `--path` (switch). |
 | `--includeEntities` / `-ie` | Comma-separated logical names to download *only* those. |
 | `--excludeEntities` / `-xe` | Comma-separated logical names to skip. |
 
-**Scope the pull** when you only need part of the site — e.g. just templates and web files:
+**Scope the pull** when you only need part of the site, e.g. just templates and web files:
 
 ```
 pac pages download --path "C:\pp\site" --webSiteId <SITEID> --modelVersion Enhanced \
@@ -56,8 +56,8 @@ pac pages download --path "C:\pp\site" --webSiteId <SITEID> --modelVersion Enhan
 
 ## Repeatable download (script)
 
-For a scripted, always-identical pull — a scheduled backup, a CI export, or an agent that
-shouldn't hand-assemble flags — `scripts/download_site.py` wraps `pac pages download` with
+For a scripted, always-identical pull (a scheduled backup, a CI export, or an agent that
+shouldn't hand-assemble flags), `scripts/download_site.py` wraps `pac pages download` with
 argument validation and a clear pass/fail exit. It defaults to `--modelVersion Enhanced` and
 uses the active `pac auth` profile:
 
@@ -66,7 +66,7 @@ python scripts/download_site.py --path "C:\pp\site" --website-id <SITEID> [--ove
 ```
 
 It shells out to `pac` (no Dataverse token needed) and exits non-zero if `pac` is missing or the
-download fails — safe to drop into automation. For interactive, one-off pulls, the `pac pages
+download fails, so it is safe to drop into automation. For interactive, one-off pulls, the `pac pages
 download` command above is fine on its own.
 
 ## Clone downloaded content into a new folder
@@ -89,5 +89,5 @@ pac pages clone --path "C:\pp\site" --outputDirectory "C:\pp\site-v5-work" [--na
 
 - Match `--modelVersion` to the site: `Enhanced` for `mspp_` sites, `Standard` for legacy
   `adx_` sites (see `pp-datamodel-migrate` to move between them).
-- Downloading is read-only against the environment — safe to run anytime for a backup.
+- Downloading is read-only against the environment, so it is safe to run anytime for a backup.
 - Keep the download timestamped; it ages the moment anyone edits the live site.
