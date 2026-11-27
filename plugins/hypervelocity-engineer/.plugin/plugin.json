@@ -1,6 +1,6 @@
 {
   "name": "hypervelocity-engineer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AI-assisted software delivery with GitHub Copilot for teams building on the Microsoft stack: a readiness assessment with a decision log that never guesses, Copilot setup (plans, AI credits from GitHub published prices, policies, content exclusion, MCP allowlists), repository context (custom instructions, path instructions, custom agents, skills), the Research, Plan, Implement, Review workflow with review gates, cloud agent guardrails, quality gates, impact measurement without vanity metrics, and code handoff for Power Platform (code apps, PCF, Dataverse plug-ins). Installs alongside Microsoft's open source HVE Core and defers to its agents and skills. Grounded in GitHub Docs and Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

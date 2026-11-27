@@ -9,7 +9,7 @@ metadata:
 
 # Power Platform code handoff
 
-This is the delivery partner for an architect's build handoff when the build is in code. Architecture, licensing, environments and ALM decisions come from the architect (for example `power-platform-architect` and its `build-handoff` briefs). Microsoft's plugins build. This skill wires the two together through the workflow in this plugin: readiness, repo context, RPI with gates, cloud agent guardrails and quality gates.
+This is the delivery partner for an architect's build handoff when the build is in code. Architecture, licensing, environments and ALM decisions come from the architect (for example `power-platform-architect`, or any other Hero architect in this marketplace, and its `build-handoff` briefs). Microsoft's plugins build. This skill wires the two together through the workflow in this plugin: readiness, repo context, RPI with gates, cloud agent guardrails and quality gates.
 
 Ground every product statement in Microsoft Learn (Microsoft Learn MCP server when available). Several of these tools are in preview; check status on Learn before you promise anything to a customer.
 
