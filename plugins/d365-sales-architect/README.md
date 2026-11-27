@@ -44,12 +44,7 @@ Agents: `architecture-reviewer` (read-only second opinion on a design) and `lice
 
 Listed with tested versions in [upstream.json](upstream.json): Microsoft's `dataverse`, `model-apps` and `power-automate` plugins, `skills-for-copilot-studio`, `copilot-studio-plugin`, the Copilot Studio MCP server, the Dynamics 365 Sales MCP server, the Dataverse MCP server and the Microsoft Learn MCP server, plus the `power-platform-architect` and `fabric-powerbi-architect` plugins in this marketplace for environments, governance and reporting.
 
-```text
-/plugin marketplace add microsoft/power-platform-skills
-/plugin install dataverse@power-platform-skills
-/plugin install model-apps@power-platform-skills
-/plugin install power-automate@power-platform-skills
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -66,6 +61,44 @@ Listed with tested versions in [upstream.json](upstream.json): Microsoft's `data
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install d365-sales-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install model-apps@power-platform-skills
+/plugin install power-automate@power-platform-skills
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+/plugin marketplace add microsoft/copilot-studio-plugin
+/plugin install mcs-assistant@copilot-studio-plugin
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `dynamics-365-sales-mcp`: [learn.microsoft.com/dynamics365/sales/model-context-protocol-sales-overview](https://learn.microsoft.com/dynamics365/sales/model-context-protocol-sales-overview)
+- `dataverse-mcp`: [learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp)
+- `copilot-studio-mcp`: [@microsoft/copilot-studio-mcp](https://www.npmjs.com/package/@microsoft/copilot-studio-mcp) (npm)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

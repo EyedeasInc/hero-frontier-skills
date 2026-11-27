@@ -269,6 +269,33 @@ Clear config or Clear cache?
 /pp-website Connect www.contoso.com to the site. We have WAF turned on.
 ```
 
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install power-pages@power-platform-skills
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install power-platform-architect@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+```
+<!-- /companions -->
+
 ## Requirements
 
 - A Power Pages **enhanced data model** site and Dataverse access: a **Dataverse MCP** (preferred

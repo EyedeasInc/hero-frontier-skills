@@ -1,0 +1,105 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Claude Code marketplace name and plugin names read from each repository's .claude-plugin/marketplace.json on the default branch. Refresh with: node scripts/companions.mjs --refresh",
+  "repos": {
+    "microsoft/AL-Go": {
+      "marketplace": null
+    },
+    "microsoft/Dataverse-skills": {
+      "marketplace": "dataverse-skills",
+      "plugins": [
+        "dataverse"
+      ]
+    },
+    "microsoft/agent365-skills": {
+      "marketplace": "agent365-skills",
+      "plugins": [
+        "agent365"
+      ]
+    },
+    "microsoft/azure-skills": {
+      "marketplace": "azure-skills",
+      "plugins": [
+        "aks-skills",
+        "azure",
+        "azure-advisor",
+        "azure-cost",
+        "azure-kusto-graph-skills",
+        "azure-local-skills",
+        "azure-observability",
+        "foundry-iq-skills"
+      ]
+    },
+    "microsoft/copilot-studio-plugin": {
+      "marketplace": "copilot-studio-plugin",
+      "plugins": [
+        "mcs-assistant"
+      ]
+    },
+    "microsoft/hve-core": {
+      "marketplace": null
+    },
+    "microsoft/power-cat-skills": {
+      "marketplace": "power-cat-skills",
+      "plugins": [
+        "loop-my-prompt",
+        "powercat-admin-digest",
+        "powercat-adoption",
+        "powercat-architecture-advisor",
+        "powercat-canvas-apps",
+        "powercat-code-apps",
+        "powercat-codeappscompact",
+        "powercat-dataverse",
+        "powercat-governance",
+        "powercat-migration-factory",
+        "powercat-overflow",
+        "powercat-overpage",
+        "powercat-pcf",
+        "powercat-procode-eval",
+        "powercat-skills-router",
+        "powercat-template"
+      ]
+    },
+    "microsoft/power-platform-skills": {
+      "marketplace": "power-platform-skills",
+      "plugins": [
+        "canvas-apps",
+        "code-apps-preview",
+        "dataverse",
+        "mcp-apps",
+        "mobile-app",
+        "model-apps",
+        "pcf",
+        "power-apps-mobile-extension",
+        "power-automate",
+        "power-pages",
+        "process-intelligence"
+      ]
+    },
+    "microsoft/skills-for-copilot-studio": {
+      "marketplace": "skills-for-copilot-studio",
+      "plugins": [
+        "copilot-studio"
+      ]
+    },
+    "microsoft/skills-for-fabric": {
+      "marketplace": "fabric-collection",
+      "plugins": [
+        "fabric-authoring",
+        "fabric-consumption",
+        "fabric-operations",
+        "fabric-skills",
+        "powerbi-authoring",
+        "skills-for-fabric"
+      ]
+    },
+    "microsoft/work-iq": {
+      "marketplace": "work-iq",
+      "plugins": [
+        "microsoft-365-agents-toolkit",
+        "workiq",
+        "workiq-productivity"
+      ]
+    }
+  }
+}

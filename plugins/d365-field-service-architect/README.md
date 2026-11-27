@@ -41,11 +41,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 
 Microsoft's official plugins, MCP servers and services, with tested versions, are listed in [upstream.json](upstream.json): the `dataverse` plugin, `model-apps`, `mobile-app`, `canvas-apps` and `power-automate` from `power-platform-skills`, `skills-for-copilot-studio`, the Microsoft Learn, Dataverse and Dynamics 365 ERP MCP servers, the Field Service tools in Service Agent, Copilot in Field Service and the Scheduling Operations Agent. It pairs with `power-platform-architect`, `fabric-powerbi-architect` and `d365-project-operations-architect` in this marketplace.
 
-```text
-/plugin marketplace add microsoft/power-platform-skills
-/plugin install dataverse@power-platform-skills
-/plugin install model-apps@power-platform-skills
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -62,6 +58,44 @@ Microsoft's official plugins, MCP servers and services, with tested versions, ar
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install d365-field-service-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install model-apps@power-platform-skills
+/plugin install mobile-app@power-platform-skills
+/plugin install canvas-apps@power-platform-skills
+/plugin install power-automate@power-platform-skills
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `dataverse-mcp`: [learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp)
+- `field-service-service-agent-mcp-tools`: [learn.microsoft.com/dynamics365/field-service/service-agent-mcp-tools-overview](https://learn.microsoft.com/dynamics365/field-service/service-agent-mcp-tools-overview)
+- `dynamics-365-erp-mcp`: [learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp](https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

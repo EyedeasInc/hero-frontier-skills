@@ -45,6 +45,8 @@ Agents: `independent-reviewer` (read-only second opinion before the board) and `
 
 Listed with tested versions in [upstream.json](upstream.json): Microsoft's `azure-skills`, `work-iq`, `agent365-skills`, `skills-for-fabric`, `power-cat-skills` and `Dataverse-skills` plugins; the Microsoft Learn, Work IQ, Dynamics 365 (Sales, CX Service, ERP, Business Central, AL), Fabric, Power BI Authoring, Fabric IQ, Foundry and Azure MCP servers; and the Hero `power-platform-architect` and `fabric-powerbi-architect` plugins.
 
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
+
 ## Install
 
 ### Claude Code
@@ -60,6 +62,66 @@ Listed with tested versions in [upstream.json](upstream.json): Microsoft's `azur
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install frontier-engineer@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/azure-skills
+/plugin install azure@azure-skills
+/plugin install azure-cost@azure-skills
+/plugin install foundry-iq-skills@azure-skills
+/plugin marketplace add microsoft/work-iq
+/plugin install workiq@work-iq
+/plugin install microsoft-365-agents-toolkit@work-iq
+/plugin marketplace add microsoft/agent365-skills
+/plugin install agent365@agent365-skills
+/plugin marketplace add microsoft/skills-for-fabric
+/plugin install fabric-skills@fabric-collection
+/plugin marketplace add microsoft/power-cat-skills
+/plugin install powercat-architecture-advisor@power-cat-skills
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `work-iq-mcp`: [learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview)
+- `dynamics-365-sales-mcp`: [learn.microsoft.com/dynamics365/sales/connect-agents-to-model-context-protocol](https://learn.microsoft.com/dynamics365/sales/connect-agents-to-model-context-protocol)
+- `dynamics-365-cx-service-mcp`: [learn.microsoft.com/dynamics365/customer-service/develop/connect-agent-model-context-protocol](https://learn.microsoft.com/dynamics365/customer-service/develop/connect-agent-model-context-protocol)
+- `dynamics-365-erp-mcp`: [learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp](https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp)
+- `business-central-mcp`: [learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/configure-mcp-server](https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/configure-mcp-server)
+- `al-mcp`: [learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/al-agent-tools/al-mcp-server](https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/al-agent-tools/al-mcp-server)
+- `fabric-core-mcp`: [learn.microsoft.com/rest/api/fabric/articles/mcp-servers/fabric-mcp-servers-list](https://learn.microsoft.com/rest/api/fabric/articles/mcp-servers/fabric-mcp-servers-list)
+- `powerbi-authoring-mcp`: [@microsoft/powerbi-modeling-mcp](https://www.npmjs.com/package/@microsoft/powerbi-modeling-mcp) (npm)
+- `fabric-iq-mcp`: [learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp](https://learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp)
+- `foundry-mcp`: [learn.microsoft.com/azure/foundry/mcp/get-started](https://learn.microsoft.com/azure/foundry/mcp/get-started)
+- `azure-mcp`: [@azure/mcp](https://www.npmjs.com/package/@azure/mcp) (npm)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+/plugin install power-pages-architect@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install d365-sales-architect@hero-skills
+/plugin install d365-customer-service-architect@hero-skills
+/plugin install d365-field-service-architect@hero-skills
+/plugin install d365-project-operations-architect@hero-skills
+/plugin install d365-finance-operations-architect@hero-skills
+/plugin install d365-human-resources-architect@hero-skills
+/plugin install d365-business-central-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

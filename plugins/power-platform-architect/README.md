@@ -46,14 +46,7 @@ Agents: `architecture-reviewer` (read-only second opinion on a design) and `lice
 
 Microsoft's official plugins and MCP servers, with the versions this plugin was tested against, are listed in [upstream.json](upstream.json): the `power-platform-skills` family (canvas-apps, code-apps-preview, mobile-app, power-apps-mobile-extension, model-apps, pcf, mcp-apps, power-automate, power-pages, process-intelligence), the `dataverse` plugin, `skills-for-copilot-studio`, `copilot-studio-plugin`, Power CAT's architecture advisor and governance plugins, the Copilot Studio MCP server and the Microsoft Learn MCP server.
 
-Install the Microsoft plugins you need alongside this one:
-
-```text
-/plugin marketplace add microsoft/power-platform-skills
-/plugin install dataverse@power-platform-skills
-/plugin install model-apps@power-platform-skills
-/plugin install power-automate@power-platform-skills
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -70,6 +63,53 @@ Install the Microsoft plugins you need alongside this one:
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install power-platform-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install canvas-apps@power-platform-skills
+/plugin install code-apps-preview@power-platform-skills
+/plugin install mobile-app@power-platform-skills
+/plugin install power-apps-mobile-extension@power-platform-skills
+/plugin install model-apps@power-platform-skills
+/plugin install pcf@power-platform-skills
+/plugin install mcp-apps@power-platform-skills
+/plugin install power-automate@power-platform-skills
+/plugin install power-pages@power-platform-skills
+/plugin install process-intelligence@power-platform-skills
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+/plugin marketplace add microsoft/copilot-studio-plugin
+/plugin install mcs-assistant@copilot-studio-plugin
+/plugin marketplace add microsoft/power-cat-skills
+/plugin install powercat-architecture-advisor@power-cat-skills
+/plugin install powercat-governance@power-cat-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `copilot-studio-mcp`: [@microsoft/copilot-studio-mcp](https://www.npmjs.com/package/@microsoft/copilot-studio-mcp) (npm)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-pages-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

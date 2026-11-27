@@ -33,6 +33,8 @@ Agent: `model-reviewer` (read-only review of Power BI Project files against the 
 
 Listed in [upstream.json](upstream.json): Microsoft's `skills-for-fabric` plugins (fabric-skills, powerbi-authoring), the `dataverse` plugin, and the Microsoft Learn, Fabric Core, Power BI Authoring, Fabric IQ, Fabric data agent and ontology MCP servers.
 
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
+
 ## Install
 
 ### Claude Code
@@ -48,6 +50,31 @@ Listed in [upstream.json](upstream.json): Microsoft's `skills-for-fabric` plugin
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install fabric-powerbi-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/skills-for-fabric
+/plugin install fabric-skills@fabric-collection
+/plugin install powerbi-authoring@fabric-collection
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `fabric-core-mcp`: [learn.microsoft.com/rest/api/fabric/articles/mcp-servers/fabric-mcp-servers-list](https://learn.microsoft.com/rest/api/fabric/articles/mcp-servers/fabric-mcp-servers-list)
+- `powerbi-authoring-mcp`: [@microsoft/powerbi-modeling-mcp](https://www.npmjs.com/package/@microsoft/powerbi-modeling-mcp) (npm)
+- `fabric-iq-mcp`: [learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp](https://learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp)
+- `fabric-data-agent-mcp`: [learn.microsoft.com/fabric/data-science/data-agent-mcp-server](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server)
+- `fabric-iq-ontology-mcp`: [learn.microsoft.com/fabric/iq/ontology/how-to-use-ontology-mcp-server](https://learn.microsoft.com/fabric/iq/ontology/how-to-use-ontology-mcp-server)
+<!-- /companions -->
 
 ## Try it
 

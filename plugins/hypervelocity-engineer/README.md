@@ -56,6 +56,8 @@ Agents: `readiness-analyst` (read-only evidence and gap analysis) and `delivery-
 
 Listed with tested versions in [upstream.json](upstream.json): HVE Core 3.2.2 (commit `b4c08a5`), Microsoft's `code-apps-preview`, `pcf`, `model-apps` and `canvas-apps` plugins, the `dataverse` plugin, the Microsoft Learn, GitHub and Dataverse MCP servers, and the `power-platform-architect` plugin in this marketplace for upstream architecture decisions. Coverage was checked against the public GH-300 GitHub Copilot study guide ([references/gh-300-coverage.md](references/gh-300-coverage.md)).
 
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
+
 ## Install
 
 ### Claude Code
@@ -71,6 +73,40 @@ Listed with tested versions in [upstream.json](upstream.json): HVE Core 3.2.2 (c
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install hypervelocity-engineer@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install code-apps-preview@power-platform-skills
+/plugin install pcf@power-platform-skills
+/plugin install model-apps@power-platform-skills
+/plugin install canvas-apps@power-platform-skills
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+```
+
+No Claude Code marketplace entry is confirmed for these, so follow each project's own setup:
+
+- `hve-core`: [microsoft/hve-core](https://github.com/microsoft/hve-core)
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `github-mcp-server`: [github/github-mcp-server](https://github.com/github/github-mcp-server)
+- `dataverse-mcp`: `<envUrl>/api/mcp`
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

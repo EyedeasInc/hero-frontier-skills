@@ -14,3 +14,4 @@ jobs:
       - run: node scripts/validate.mjs
       - run: node scripts/evals/build.mjs --check
       - run: node scripts/community.mjs --check
+      - run: node scripts/companions.mjs --check

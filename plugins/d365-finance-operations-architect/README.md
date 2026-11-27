@@ -46,10 +46,7 @@ Agents: `architecture-reviewer` (read-only second opinion on a design) and `lice
 
 Listed with tested versions in [upstream.json](upstream.json): Microsoft's `dataverse` plugin (including `erp-xpp` and `erp-sql`), `skills-for-copilot-studio`, the Dynamics 365 ERP MCP server, the Dataverse MCP server and the Microsoft Learn MCP server. Companions in this marketplace: `power-platform-architect` and `fabric-powerbi-architect`.
 
-```text
-/plugin marketplace add microsoft/power-platform-skills
-/plugin install dataverse@power-platform-skills
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -66,6 +63,38 @@ Listed with tested versions in [upstream.json](upstream.json): Microsoft's `data
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install d365-finance-operations-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+```
+
+**MCP servers:**
+
+- `dynamics-365-erp-mcp`: [learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp](https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp)
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `dataverse-mcp`: [learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

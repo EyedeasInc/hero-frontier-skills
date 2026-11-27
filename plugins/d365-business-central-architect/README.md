@@ -48,6 +48,8 @@ Agents: `architecture-reviewer` (read-only second opinion on a design) and `lice
 
 Microsoft tooling and MCP servers, with the versions this plugin was tested against, are listed in [upstream.json](upstream.json): the AL Language extension with the AL MCP server and AL agent tools, AL-Go for GitHub, Microsoft's `dataverse`, `power-automate` and `copilot-studio` plugins, the Business Central MCP server and the Microsoft Learn MCP server. Companion plugins in this marketplace: `power-platform-architect`, `fabric-powerbi-architect` and `frontier-engineer`.
 
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
+
 ## Install
 
 ### Claude Code
@@ -63,6 +65,47 @@ Microsoft tooling and MCP servers, with the versions this plugin was tested agai
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install d365-business-central-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/Dataverse-skills
+/plugin install dataverse@dataverse-skills
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install power-automate@power-platform-skills
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+```
+
+No Claude Code marketplace entry is confirmed for these, so follow each project's own setup:
+
+- `al-language-extension`: [ms-dynamics-smb.al](https://marketplace.visualstudio.com/items?itemName=ms-dynamics-smb.al) (Visual Studio Code Marketplace)
+- `al-go`: [microsoft/AL-Go](https://github.com/microsoft/AL-Go)
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `business-central-mcp`: [mcp.businesscentral.dynamics.com](https://mcp.businesscentral.dynamics.com)
+- `al-mcp-server`: `altool launchmcpserver (AL Language extension 17.0 and later)`
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+/plugin install frontier-engineer@hero-skills
+/plugin install d365-finance-operations-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

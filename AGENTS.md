@@ -36,4 +36,5 @@ Follow [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md):
 - Keep the three catalogs in sync when adding or renaming a plugin.
 - Run `node scripts/validate.mjs` before committing.
 - After changing any `references/community-credits.md`, run `node scripts/community.mjs` to regenerate `COMMUNITY.md`, the community roll in the root README (`<!-- community:roll -->`) and the "Community knowledge in this plugin" section of each plugin README (`<!-- community:plugin -->`); CI fails if they are stale. To word a short "what we drew on" phrase by hand, add it to `scripts/community-summaries.json`.
+- After changing any `upstream.json`, run `node scripts/companions.mjs` to regenerate the "Install alongside" section of the plugin README (`<!-- companions -->`). It reads Claude Code marketplace names from `scripts/upstream-marketplaces.json`; when you add a new upstream repository, run `node scripts/companions.mjs --refresh` once to record it. CI fails if the sections are stale.
 - Never edit text between generated markers (`<!-- name -->` ... `<!-- /name -->`) by hand; change the source and rerun the script.

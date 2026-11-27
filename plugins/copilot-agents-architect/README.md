@@ -49,11 +49,7 @@ Agents: `agent-design-reviewer` (read-only second opinion) and `licensing-analys
 
 Microsoft's official plugins and MCP servers, with tested versions, are listed in [upstream.json](upstream.json): `skills-for-copilot-studio` (copilot-studio), `copilot-studio-plugin` (mcs-assistant), the `work-iq` plugins (workiq, workiq-productivity, microsoft-365-agents-toolkit), `agent365-skills`, the Copilot Studio MCP server, the Work IQ MCP server and the Microsoft Learn MCP server.
 
-```text
-/plugin marketplace add microsoft/skills-for-copilot-studio
-/plugin marketplace add microsoft/copilot-studio-plugin
-/plugin marketplace add microsoft/work-iq
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -70,6 +66,50 @@ Microsoft's official plugins and MCP servers, with tested versions, are listed i
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install copilot-agents-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+/plugin marketplace add microsoft/copilot-studio-plugin
+/plugin install mcs-assistant@copilot-studio-plugin
+/plugin marketplace add microsoft/work-iq
+/plugin install workiq@work-iq
+/plugin install workiq-productivity@work-iq
+/plugin install microsoft-365-agents-toolkit@work-iq
+/plugin marketplace add microsoft/agent365-skills
+/plugin install agent365@agent365-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `copilot-studio-mcp`: [@microsoft/copilot-studio-mcp](https://www.npmjs.com/package/@microsoft/copilot-studio-mcp) (npm)
+- `work-iq-mcp`: [learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview)
+- `workiq-local-mcp`: [@microsoft/workiq](https://www.npmjs.com/package/@microsoft/workiq) (npm)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+/plugin install d365-sales-architect@hero-skills
+/plugin install d365-customer-service-architect@hero-skills
+/plugin install d365-field-service-architect@hero-skills
+/plugin install d365-project-operations-architect@hero-skills
+/plugin install d365-finance-operations-architect@hero-skills
+/plugin install d365-human-resources-architect@hero-skills
+/plugin install d365-business-central-architect@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

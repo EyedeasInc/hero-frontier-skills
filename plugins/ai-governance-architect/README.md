@@ -54,10 +54,7 @@ Both run with `--help` and `--example`, use only the Python standard library, an
 
 Listed with tested versions in [upstream.json](upstream.json): Microsoft's `agent365` plugin (agent365-skills), `copilot-studio` (skills-for-copilot-studio), `powercat-governance` (power-cat-skills), the Microsoft Learn MCP server and the Microsoft MCP Server for IT Admins, with companions `power-platform-architect` and `frontier-engineer` from this marketplace.
 
-```text
-/plugin marketplace add microsoft/agent365-skills
-/plugin install agent365@agent365-skills
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -74,6 +71,38 @@ Listed with tested versions in [upstream.json](upstream.json): Microsoft's `agen
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install ai-governance-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/agent365-skills
+/plugin install agent365@agent365-skills
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin install copilot-studio@skills-for-copilot-studio
+/plugin marketplace add microsoft/power-cat-skills
+/plugin install powercat-governance@power-cat-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `mcp-admin`: [mcp.svc.cloud.microsoft/admin](https://mcp.svc.cloud.microsoft/admin)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install frontier-engineer@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install foundry-agents-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 

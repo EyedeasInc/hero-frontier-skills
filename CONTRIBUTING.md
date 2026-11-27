@@ -27,6 +27,12 @@ Thanks for helping. Hero Skills improves when practitioners share what they have
 
    The plugin README phrase for each credit is cut from "What we drew on" automatically. If it reads badly, add a hand-worded phrase to `scripts/community-summaries.json` under `"<plugin>/<Name>"`.
 
+6. If you change a plugin's `upstream.json`, regenerate its README "Install alongside" section. Add `--refresh` when you add a repository that is not yet in `scripts/upstream-marketplaces.json`; it reads that repository's `.claude-plugin/marketplace.json` so the install command uses the confirmed marketplace name:
+
+   ```bash
+   node scripts/companions.mjs
+   ```
+
 ## Running the evals
 
 Every skill has graded test prompts in `evals/<plugin>/<skill>/evals.json`. The runner turns them into cases for Claude Code's built-in `claude plugin eval` (one LLM grader per expected point, one for the `must_not` list) and runs them against the plugin:
@@ -56,7 +62,7 @@ hero-skills/
 │   └── agents/  hooks/  references/  # references/community-credits.md is required
 ├── evals/<plugin>/<skill>/evals.json # graded test prompts for every skill
 ├── knowledge/                        # shared community knowledge used by several plugins
-└── scripts/validate.mjs
+└── scripts/                          # validate.mjs, community.mjs, companions.mjs, upstream-drift.mjs, evals/
 ```
 
 ## Adding a new plugin

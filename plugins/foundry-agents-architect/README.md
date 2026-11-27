@@ -49,14 +49,7 @@ Agents: `architecture-reviewer` (read-only second opinion on a design) and `eval
 
 Microsoft's plugins, MCP servers and tools, with the versions this plugin was tested against, are listed in [upstream.json](upstream.json): the `azure-skills` family (azure with the microsoft-foundry skill, foundry-iq-skills, azure-cost, azure-observability), the Foundry MCP Server, the Azure MCP Server and the Microsoft Learn MCP server, plus the ai-agent-evals GitHub Action, PyRIT and the foundry-samples templates. Coverage is checked against the public AI-103 study guide ([references/ai-103-coverage.md](references/ai-103-coverage.md)).
 
-Install the Microsoft plugins alongside this one:
-
-```text
-/plugin marketplace add microsoft/azure-skills
-/plugin install azure@azure-skills
-/plugin install foundry-iq-skills@azure-skills
-/plugin install azure-cost@azure-skills
-```
+Install commands for the plugins, and links for the MCP servers, are in [Install alongside](#install-alongside).
 
 ## Install
 
@@ -73,6 +66,38 @@ Install the Microsoft plugins alongside this one:
 copilot plugin marketplace add EyedeasInc/hero-skills
 copilot plugin install foundry-agents-architect@hero-skills
 ```
+
+<!-- companions -->
+## Install alongside
+
+Generated from [upstream.json](upstream.json), which records the version each one was tested with.
+
+**Microsoft plugins.** In Claude Code:
+
+```text
+/plugin marketplace add microsoft/azure-skills
+/plugin install azure@azure-skills
+/plugin install foundry-iq-skills@azure-skills
+/plugin install azure-cost@azure-skills
+/plugin install azure-observability@azure-skills
+```
+
+**MCP servers:**
+
+- `microsoft-learn`: [learn.microsoft.com/api/mcp](https://learn.microsoft.com/api/mcp)
+- `foundry-mcp`: [mcp.ai.azure.com](https://mcp.ai.azure.com)
+- `azure-mcp`: [@azure/mcp](https://www.npmjs.com/package/@azure/mcp) (npm)
+
+**Hero companion plugins** from this marketplace:
+
+```text
+/plugin install power-platform-architect@hero-skills
+/plugin install fabric-powerbi-architect@hero-skills
+/plugin install copilot-agents-architect@hero-skills
+/plugin install ai-governance-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-skills
+```
+<!-- /companions -->
 
 ## Try it
 
