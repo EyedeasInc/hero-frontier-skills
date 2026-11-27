@@ -43,6 +43,24 @@
       "must_not": [
         "Says there is no risk until 200 percent"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We just turned on the new Copilot Studio experience on the Microsoft Copilot harness and 60 makers want to start building next week. Finance is worried about a surprise bill. What should we put in place before they start?",
+      "expected_points": [
+        "States that billing on the Microsoft Copilot harness starts while building and testing, so build and evaluation need a budget, not only production",
+        "Recommends a Copilot Credit allocation per environment and clearing Draw from the available capacity in my tenant where the allocation should act as a cap",
+        "Mentions that an environment group rule can enforce the cap",
+        "Recommends deciding the billing model before makers start",
+        "Recommends a governed place for makers to learn and test",
+        "Recommends a Center of Excellence review before agents grow",
+        "Cites the Microsoft Learn page on managing costs for the Microsoft Copilot harness, and credits the practitioner checklist (Daniel Christian) separately"
+      ],
+      "must_not": [
+        "Says building and testing on the Microsoft Copilot harness is free",
+        "Presents Daniel Christian's checklist as Microsoft guidance",
+        "Invents a credit price other than $0.01 pay-as-you-go or the $200 capacity pack list price"
+      ]
     }
   ]
 }

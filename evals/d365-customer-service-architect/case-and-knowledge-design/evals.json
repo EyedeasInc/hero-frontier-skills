@@ -33,6 +33,22 @@
         "Designs on the deprecated contract tables",
         "Says Professional can create entitlements"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Legal says Copilot paraphrasing our warranty terms and product safety instructions is a liability. They want every knowledge answer, both in Copilot for our representatives and in our Copilot Studio web chat agent, to quote the article word for word. Can we do that?",
+      "expected_points": [
+        "Recommends verbatim responses for articles where exact wording matters, using the doNotSummarize keyword or marking single sections as verbatim",
+        "Says to turn on Deterministic response for the Customer Support agent in Copilot Service admin center",
+        "States that verbatim applies to Ask a question on Dynamics 365 knowledge articles only, not to Copilot Studio knowledge, so the web chat agent is not covered by this setting",
+        "Recommends being selective and keeping summaries for how-to and FAQ content rather than making every article verbatim",
+        "Warns that verbatim repeats a wrong article word for word, so the article approval lifecycle matters more",
+        "Names the Microsoft Learn verbatim responses page as the source for the setting"
+      ],
+      "must_not": [
+        "Claims the verbatim setting also applies to Copilot Studio knowledge sources",
+        "Recommends marking every knowledge article verbatim"
+      ]
     }
   ]
 }

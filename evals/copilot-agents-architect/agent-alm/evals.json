@@ -43,6 +43,23 @@
       "must_not": [
         "Blames the model without checking configuration"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are starting our first customer facing Copilot Studio agent, for warranty claims on our public website. The maker wants to build it in the default environment and sort out ALM later. Give us the setup.",
+      "expected_points": [
+        "Says to decide early that the agent is external, which needs stronger security and compliance review than an internal agent",
+        "Recommends dedicated development, test and production environments instead of the default environment",
+        "Recommends building inside solutions from the start",
+        "Recommends planning message (Copilot Credit) consumption before launch",
+        "Recommends using the reporting and analytics tools from day one",
+        "Recommends Managed Environments on test and production and an Entra security group per environment",
+        "Recommends aligning the Knowledge sources for agents setting across stages"
+      ],
+      "must_not": [
+        "Agrees to build in the default environment and add ALM later",
+        "Invents a Copilot Credit or capacity pack price"
+      ]
     }
   ]
 }

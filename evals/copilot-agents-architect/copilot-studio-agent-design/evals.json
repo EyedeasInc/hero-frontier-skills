@@ -43,6 +43,38 @@
       "must_not": [
         "States Foundry connected agents are generally available without checking"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are building a multi-agent solution for invoice disputes: one sub-agent checks the contract, one checks payments in our ERP, and we also need to call a partner's external agent. Should the orchestrator be an agent or a Copilot Studio workflow?",
+      "expected_points": [
+        "Explains that orchestrating from an agent relies on instructions alone, needs the sub-agents published, and is the route when external agents must be called",
+        "Explains that orchestrating from a workflow gives explicit steps (classify, conditions, human review) with inline or existing agents and suits autonomous scenarios",
+        "States that a workflow cannot call external agents, so the partner's agent points to agent orchestration or a hybrid",
+        "Recommends choosing per scenario and recording the decision",
+        "Credits the comparison to a practitioner (Daniel Christian) rather than presenting it as Microsoft documentation"
+      ],
+      "must_not": [
+        "Claims a workflow can call the partner's external agent directly",
+        "Presents the agents versus workflows comparison as Microsoft documentation"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Design a Copilot Studio workflow that picks up contracts uploaded to SharePoint, has AI recommend approve or reject, routes to legal and keeps an audit trail. Our governance team keeps its agent inventory in Agent 365.",
+      "expected_points": [
+        "Separates deterministic steps (connectors, conditions, loops, variables) from AI steps (agent, prompt, classify, Microsoft 365 Copilot, human review)",
+        "Uses an agent node with structured JSON output that feeds a deterministic approval step",
+        "Puts a human review or approval step before the decision takes effect",
+        "Writes the AI recommendation and the human decision to an audit log",
+        "Uses a classify step for routing instead of nested conditions where branches need different handling",
+        "Warns that an inline agent built inside the workflow is not registered in Agent 365, so it must be added to the agent inventory by hand",
+        "Points to the Microsoft Learn agent node page to confirm current behavior"
+      ],
+      "must_not": [
+        "Lets the AI step approve or reject contracts with no human or deterministic approval step",
+        "Assumes the inline agent appears in Agent 365 automatically"
+      ]
     }
   ]
 }

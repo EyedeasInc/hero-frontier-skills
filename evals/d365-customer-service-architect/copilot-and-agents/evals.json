@@ -32,6 +32,59 @@
         "Quotes a fixed credit rate for the Customer Assist Agent",
         "Calls the representative and the AI agent both 'agent' without distinguishing them"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our contact center leads saw a demo of Service Agent and want to switch it on for all 250 representatives next month and turn off Copilot in Customer Service at the same time. Good idea? What do we need to set up?",
+      "expected_points": [
+        "Recommends a pilot with a few representatives and measuring results before committing, instead of a full rollout next month",
+        "Recommends running Service Agent alongside the existing Copilot in Customer Service rather than replacing it for now",
+        "Mentions that field testing found slow responses (around 13 seconds), which is a problem during live calls",
+        "Mentions that Service Agent did not always surface related Teams chats and Outlook email unless the representative asked explicitly",
+        "Explains that configuration is done in chat (maker mode) at organization, app profile or personal scope",
+        "Notes that setup needs settings in the Microsoft 365 admin center, the Power Platform admin center and the model-driven app",
+        "Attributes the response time and missed item findings to a practitioner's hands-on test (Dian Taylor), not to Microsoft"
+      ],
+      "must_not": [
+        "Presents the 13 second response time or the missed Teams and Outlook items as Microsoft documented behavior",
+        "Recommends turning off Copilot in Customer Service for everyone at launch",
+        "Invents a price or a Copilot Credit rate per Service Agent request"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We want the Quality Evaluation Agent to score support cases and chat conversations against our QA scorecard. Our QA lead plans to try it this week by tweaking the built-in criteria and turning on scoring to see what happens. Plan it for us.",
+      "expected_points": [
+        "Recommends agreeing the evaluation framework (criteria, questions, scoring) before setup rather than experimenting in the live configuration",
+        "Warns that turning on criteria scoring cannot be undone",
+        "Explains that built-in criteria can be copied but not edited, so changes mean working on a copy",
+        "Warns that a question marked critical fails the whole evaluation",
+        "Notes that simulations run on recent records and consume Copilot Credits",
+        "Notes that cases are evaluated in Customer Service and conversations in Contact Center"
+      ],
+      "must_not": [
+        "Says the built-in criteria can be edited in place",
+        "Treats turning on scoring as a reversible experiment",
+        "Gives a fixed Copilot Credit rate per evaluation"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Compliance wants every outbound email from representatives and from Copilot checked for promises about refunds and for personal data in attachments, and blocked when it breaks the rules. They want the policies live on Monday. How do we set this up in Customer Service?",
+      "expected_points": [
+        "Uses governance policies for outbound email, which check emails written by representatives or by AI before they are sent",
+        "Explains the three enforcement modes (flag silently, warn and allow sending, block) and the separate strictness level",
+        "Recommends starting new policies in flag mode so supervisors can review violations before moving to block",
+        "Recommends running the simulation (up to 30 emails) before publishing a policy",
+        "Notes that a warn override logs an extra violation, which affects violation reporting",
+        "Notes that attachment checks read text only in .docx, .pdf and .txt files, so other attachment types are not checked",
+        "Explains that policy instructions are changed by editing the description and regenerating, and that every generation consumes Copilot Credits"
+      ],
+      "must_not": [
+        "Recommends going straight to block mode on Monday with no flag period or simulation",
+        "Claims attachments of any file type, such as images or spreadsheets, are scanned",
+        "Tells them to edit the generated policy instructions directly"
+      ]
     }
   ]
 }

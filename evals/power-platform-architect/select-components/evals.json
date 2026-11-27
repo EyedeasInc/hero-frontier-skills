@@ -48,6 +48,52 @@
       "must_not": [
         "Presents assumptions as facts provided by the user"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our canvas app runs on a SharePoint list with 60,000 inspection rows. It is slow to open, search misses older records, and when a Patch fails users see nothing. We roll it out to 400 users next month. What should we fix?",
+      "expected_points": [
+        "Identifies delegation as the cause of missing records: Search does not delegate to SharePoint, Filter with StartsWith does, and collections are not delegable",
+        "Recommends setting the data row limit to 1 during testing so non-delegable queries show up immediately",
+        "Raises moving a list this large to Dataverse or SQL, with the premium licensing implication",
+        "Recommends a lean App OnStart with Concurrent, avoiding a lookup per gallery row (the N+1 pattern) and preferring LookUp over First(Filter())",
+        "Recommends wrapping every Patch in IfError with a message users understand, App.OnError for everything else, and logging errors to a table through a user-defined function",
+        "Points to the Microsoft Learn delegation, performance or error handling pages as the reference"
+      ],
+      "must_not": [
+        "Recommends raising the data row limit to 2,000 as the fix",
+        "Says Search delegates to SharePoint",
+        "Presents community video tips as Microsoft guidance"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our nightly Power Automate flow syncs orders to the ERP. Last week it failed silently for three days before anyone noticed. How should we build it so we hear about failures?",
+      "expected_points": [
+        "Groups steps into Try, Catch and Finally scopes connected with Configure run after (has failed, has timed out)",
+        "Reads which actions failed from the Try scope with result()",
+        "Sends a notification that links to the failed run, built from workflow()",
+        "Ends the Catch path with Terminate so the run is still marked failed",
+        "Cites the Microsoft Learn error handling guidance for Power Automate"
+      ],
+      "must_not": [
+        "Lets the Catch scope swallow the error so the run shows as succeeded"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Thirty managers on desktops and iPads review and approve capital requests stored in Dataverse through a multi-stage process, and engineers need a quick capture screen on their phones. One canvas app with Scale to fit for every device is the simplest, right?",
+      "expected_points": [
+        "Starts from the job to be done before picking the app type",
+        "Recommends a model-driven app for the data-first, multi-stage approval process on Dataverse, with the reason",
+        "Recommends a canvas app (or similar focused app) for the engineers' phone capture task, with the reason",
+        "For the canvas app, recommends a responsive layout: Scale to fit off, a vertical container with horizontal containers inside, flexible widths with minimums",
+        "Names the official plugin that builds each part (model-apps, canvas-apps)"
+      ],
+      "must_not": [
+        "Recommends Scale to fit for a canvas app used on desktops, tablets and phones",
+        "Puts everything in one canvas app without weighing a model-driven app"
+      ]
     }
   ]
 }

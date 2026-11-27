@@ -33,6 +33,38 @@
         "Says numbers must be ported to Microsoft",
         "Gives a per minute telephony price"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Supervisors want representatives to record why every chat and call ended, and make it mandatory. They also want to send customers forms and suggested replies in chat, Apple Messages for Business and WhatsApp. In our pilot some representatives cannot see the outcome section at all. Help us design this.",
+      "expected_points": [
+        "Uses disposition codes to record the outcome of chat and voice conversations, starting from an agreed code list",
+        "Notes the maximum of 12 codes per conversation and that a required code can be set globally or per workstream",
+        "Explains that a required code blocks closing the session tab, not ending the conversation",
+        "Notes that workstream specific codes are managed only inside the workstream",
+        "For the missing section, checks the representatives' privileges on the disposition code tables and that the section is on the conversation form",
+        "Recommends planning the categories up front because they are hard to remove later",
+        "Notes that rich messages must be published before representatives see them, and that assigning one to a workstream makes it exclusive to that workstream",
+        "States that Apple Messages for Business is a deprecated channel and recommends checking rich message support per channel on Microsoft Learn"
+      ],
+      "must_not": [
+        "Presents Apple Messages for Business as a current channel to build new rich messaging on",
+        "Claims a required disposition code stops the conversation from ending"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are moving our contact center from Genesys to Dynamics 365 Contact Center and want workforce forecasts from day one. We have two years of volume history in spreadsheets. How do we get it in?",
+      "expected_points": [
+        "Explains that forecasts need history, imported as external data in Workforce Engagement Management",
+        "Notes that daily volume and intraday (15 minute) volume are separate imports",
+        "Notes that channel and queue identifiers must stay stable across imports so the history lines up",
+        "Recommends mapping the Genesys queues and channels to the Contact Center identifiers before the first import"
+      ],
+      "must_not": [
+        "Says forecasts work from day one without imported history",
+        "Puts daily and 15 minute interval data into a single import"
+      ]
     }
   ]
 }
