@@ -19,6 +19,18 @@ Thanks for helping. Hero Skills improves when practitioners share what they have
    node scripts/validate.mjs
    ```
 
+## Running the evals
+
+Every skill has graded test prompts in `evals/<plugin>/<skill>/evals.json`. The runner turns them into cases for Claude Code's built-in `claude plugin eval` (one LLM grader per expected point, one for the `must_not` list) and runs them against the plugin:
+
+```bash
+node scripts/evals/run.mjs --plugin frontier-engineer --skill roi-and-tco
+```
+
+Each run is a real Claude session billed to your own credential, so start with one plugin or skill. Useful options: `--runs <n>`, `--case "<skill>--<id>"`, `--bash` (lets skills that ship scripts run them), `--ablation` (adds a no-plugin baseline and reports the score delta), `--max-cost-usd <n>` and `--all`. Reports land in `evals/reports/<timestamp>/` (summary.md plus a JSON and HTML report per plugin). The `claude` CLI must be signed in (`claude auth login`) or have `ANTHROPIC_API_KEY` set. Maintainers can also start the **Evals** workflow by hand in GitHub Actions.
+
+`node scripts/evals/build.mjs --check` confirms every evals.json converts cleanly without calling Claude; CI runs it on every push.
+
 ## Repository layout
 
 ```text

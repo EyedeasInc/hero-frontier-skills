@@ -7,3 +7,4 @@ __pycache__/
 .env
 evals/artifacts/
 evals/reports/
+plugins/*/evals-build/
