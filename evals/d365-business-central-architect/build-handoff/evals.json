@@ -1,0 +1,33 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The design is approved. Write the build plan and briefs for our partner.",
+      "expected_points": [
+        "Runs the readiness checks (fit, licensing with CSP quote, extension owners, integration limits, migration scope, agent billing, ADRs) and stops on any gap",
+        "Gives the build order: tenant and environments, configuration, AppSource apps, PTEs, integrations, migration, agents, reporting, operate",
+        "Each brief has goal, builder and Microsoft tool, target placeholders, scope, constraints, acceptance checks and out of scope",
+        "Names AL-Go for GitHub, the admin center for PTE deployment, and Microsoft's power-automate, dataverse and copilot-studio plugins where relevant"
+      ],
+      "must_not": [
+        "Includes real tenant IDs or environment names",
+        "Proposes direct database access or other unsupported methods"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want coding agents to write most of the AL. How should the brief for the extension work package look?",
+      "expected_points": [
+        "Recommends a spec first approach with brief, technical design reusing standard modules, roadmap and AGENTS.md (credited to Dmitry Katson)",
+        "Names the AI agent tools for AL (Language Model tools, AL MCP server) from Microsoft Learn",
+        "Keeps analyzers, tests, review and the admin center deployment as gates for agent output"
+      ],
+      "must_not": [
+        "Lets agent output deploy to production without review"
+      ]
+    }
+  ]
+}

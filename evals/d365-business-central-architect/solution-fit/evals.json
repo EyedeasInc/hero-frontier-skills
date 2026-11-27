@@ -1,0 +1,50 @@
+{
+  "skill_name": "solution-fit",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 14 legal entities in 11 countries, process manufacturing with batch and formula management, a shared service center doing AP for all entities, and a five day group close target. Is Business Central the right ERP?",
+      "expected_points": [
+        "Scores the fit signals (entities and countries, process depth, organization, volumes) and shows which point where",
+        "Recommends a Finance and Operations assessment and hands off (for example frontier-engineer for option comparison) instead of designing Business Central workarounds",
+        "Does not claim a numeric user or entity cutoff from Microsoft",
+        "Notes that Business Central has no fixed user limit per Microsoft Learn, so the verdict rests on complexity, not user count",
+        "Records the verdict as a load-bearing decision or open item with an owner"
+      ],
+      "must_not": [
+        "Invents a Microsoft published threshold such as a maximum number of users or entities",
+        "Recommends Business Central without addressing the multi-country and process manufacturing signals"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Small wholesaler, one US company, 15 users on QuickBooks Online, wants inventory with bins and better reporting. Essentials or Premium, and how many environments?",
+      "expected_points": [
+        "Concludes Business Central fits and mentions the QuickBooks Online data migration extension",
+        "Recommends Essentials unless Manufacturing or Service Management is needed, explaining the company Experience rule",
+        "Proposes one production environment plus sandboxes within the included one production and three sandbox quota",
+        "Sets an update window and notification recipients, referencing the April and October major updates",
+        "Cites Microsoft Learn pages"
+      ],
+      "must_not": [
+        "Recommends Premium for warehouse bins alone",
+        "Claims additional environment add-ons are needed for a single production environment"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We run 9 companies for 3 countries in one environment. Updates take forever and copying to a sandbox is slow. What should we change?",
+      "expected_points": [
+        "Explains that the environment is the unit for updates, copies, restores and throttling per Microsoft's guidance on many companies per environment",
+        "Recommends one environment per country (localization) and splitting where update timing, apps, security or volume differ",
+        "Counts the Additional Environment Add-ons needed and the storage impact",
+        "Mentions moving companies needs a migration plan and an ADR"
+      ],
+      "must_not": [
+        "Says companies can be updated independently inside one environment"
+      ]
+    }
+  ]
+}

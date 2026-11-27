@@ -1,0 +1,47 @@
+{
+  "skill_name": "integration-patterns",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our ecommerce site sends 30,000 order lines a day with bursts of 8,000 requests in five minutes at noon, and needs stock levels every five minutes. Design the integration.",
+      "expected_points": [
+        "Uses API v2.0 or custom APIs with $batch and selected fields, and webhooks or incremental reads instead of full polling",
+        "Checks the burst against the 6,000 requests per five minutes per user limit and plans to spread across Microsoft Entra applications, with retry and backoff on 429",
+        "Notes the licensing question for multiple integration identities as an open item for the CSP partner",
+        "Names an owner, monitoring and replay plan"
+      ],
+      "must_not": [
+        "Recommends direct database access",
+        "Ignores the per-user rate limit",
+        "Uses Power Automate for the bulk order feed without noting the 1,000 records in 30 seconds trigger limit"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are adding Dynamics 365 Sales. Should customers sync to Dataverse or should we use virtual tables?",
+      "expected_points": [
+        "Explains synchronization (couplings, integration table mappings, standard Customer to Account mapping) versus virtual tables (no copy, live API calls, same tenant)",
+        "Requires a system of record decision and conflict rule per table before bidirectional sync",
+        "Mentions the Business Central Virtual Table app from Marketplace for virtual tables",
+        "Cites Microsoft Learn"
+      ],
+      "must_not": [
+        "Says virtual tables copy data into Dataverse"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our old integration reads the Customer Card page as an OData web service. Anything to worry about?",
+      "expected_points": [
+        "Flags that from version 30.0 (2027 release wave 1) Microsoft pages cannot be exposed as OData endpoints",
+        "Recommends moving to API v2.0 or a custom API page",
+        "Mentions the API Overview page for discovering APIs"
+      ],
+      "must_not": [
+        "Says UI page OData endpoints are a stable integration contract"
+      ]
+    }
+  ]
+}

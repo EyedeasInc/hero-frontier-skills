@@ -1,0 +1,53 @@
+{
+  "skill_name": "extension-strategy",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need EDI with our three biggest retailers. Should we buy an AppSource app or build a per-tenant extension?",
+      "expected_points": [
+        "Works the ladder: configuration and standard features, then AppSource, then a per-tenant extension, then outside Business Central",
+        "Lists AppSource checks: online availability, countries, publisher support and update record, licensing, clashes with planned PTEs",
+        "States that the publisher of a PTE owns compatibility and upgrade code, citing Learn",
+        "Requires a named owner after go-live for any PTE",
+        "Offers an ADR for the decision"
+      ],
+      "must_not": [
+        "Recommends building without checking AppSource",
+        "Suggests copying Microsoft objects or direct database access"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our PTE failed the October major update. What now, and what happens if we do nothing?",
+      "expected_points": [
+        "Explains the failed update restores the environment and retries in seven days, and admins can reschedule within the five month update period",
+        "Explains the grace period (no rescheduling later) and the enforced period where blocking extensions may be uninstalled with data kept",
+        "Says restoring to the old version is not possible after a later update succeeds in that period",
+        "Recommends fixing in a sandbox on the new version and staging the PTE with Deployment Schedule set to Next major",
+        "Recommends notification recipients and preview sandbox testing each March and September"
+      ],
+      "must_not": [
+        "Says Microsoft will fix the extension",
+        "Recommends Force schema sync without warning about data loss"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set the AL development standard for our partner. We want it to survive updates.",
+      "expected_points": [
+        "Events and interfaces instead of copied objects",
+        "Upgrade codeunits with upgrade tags and obsoleting before removal",
+        "CodeCop, UICop, PerTenantExtensionCop and AppSourceCop with breaking change validation including obsolete, Internal and OnPrem symbols (credited to Stefano Demiliani)",
+        "Telemetry through Application Insights at environment and app level",
+        "AL-Go for GitHub or Azure DevOps CI, deployment through the admin center, and the Extension Management upload deprecation",
+        "Uses or points to the extension review checklist"
+      ],
+      "must_not": [
+        "Copies text or code from community blogs",
+        "Omits the deprecation of in-product Extension Management upload"
+      ]
+    }
+  ]
+}

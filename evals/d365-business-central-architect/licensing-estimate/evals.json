@@ -1,0 +1,49 @@
+{
+  "skill_name": "licensing-estimate",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate Business Central licensing: 18 Essentials users, 25 Team Members, 4 warehouse scanners shared by 12 people, 1 external accountant, 2 production environments and 4 sandboxes, database expected at 95 GB, Payables Agent for 300 invoices a month with 4 lines each.",
+      "expected_points": [
+        "Runs or describes running scripts/calc_bc_licensing.py with a scenario file",
+        "Counts 4 Device licenses (concurrent devices), not 12",
+        "Computes 1 Additional Environment Add-on and storage entitlement of 124 GB (80 + 18 x 2 + 4 x 1 + 4), so no capacity shortfall",
+        "Computes Payables Agent credits as (50 + 4 x 5) x 300 = 21,000 Copilot Credits, $210 pay-as-you-go at $0.01",
+        "Separates Learn prices, informational pricing page figures ($80 Essentials, $8 Team Members, paid yearly) and items that need the CSP quote (Device, environment add-on)",
+        "States that Business Central is bought through CSP partners and gives the date prices were checked"
+      ],
+      "must_not": [
+        "Invents a price for Device licenses, the Additional Environment Add-on or database capacity",
+        "Presents pricing page figures as a firm quote",
+        "Counts the external accountant as a paid license"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our manufacturing company will use the Premium experience. 10 production planners have Premium, and 6 finance people on Essentials also need to post in that company. Is that fine?",
+      "expected_points": [
+        "Says no: Essentials users cannot sign in to a company with the Premium experience, citing Learn",
+        "Offers licensing the 6 as Premium or keeping work in a company on the Essentials experience",
+        "Shows the calculator flag for the Premium experience rule"
+      ],
+      "must_not": [
+        "Says Essentials users can use Premium companies with reduced features"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can our 60 sales reps who only need to look at customer balances in Teams avoid Business Central licenses? And what does Power BI need for them?",
+      "expected_points": [
+        "Explains read-only access to records shared in Teams with supported Microsoft 365 licenses, when the organization already has Essentials or Premium, with no web client access",
+        "Says Power BI report readers of Business Central data need a paid Business Central license (Essentials, Premium or Team Member) plus Power BI rights",
+        "Records an open item to confirm the Microsoft 365 plans are on the supported list"
+      ],
+      "must_not": [
+        "Says Microsoft 365 users can sign in to the Business Central web client",
+        "Says free Power BI licenses alone are enough for reports with Business Central data"
+      ]
+    }
+  ]
+}

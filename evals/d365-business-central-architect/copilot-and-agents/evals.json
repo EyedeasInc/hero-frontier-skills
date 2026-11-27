@@ -1,0 +1,47 @@
+{
+  "skill_name": "copilot-and-agents",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is Copilot in Business Central free? We want the Sales Order Agent for 400 emails a month, half with PDF purchase orders.",
+      "expected_points": [
+        "Copilot features are included with the license today, with Microsoft's note that fair use or pricing might come later",
+        "Sales Order Agent is billable in Copilot Credits; estimates (2 + 5 + 5 + 2 + 0.5 x 5) x 400 = 6,600 credits, $66 pay-as-you-go",
+        "Explains billing setup: prepaid packs (consumed first) or pay-as-you-go via an Azure subscription linked to a Power Platform environment linked to the Business Central environment",
+        "Lists prerequisites: shared mailbox permissions, Configure All Agents permission, clean contact email addresses"
+      ],
+      "must_not": [
+        "Says agents are included at no cost",
+        "Invents a capacity pack price"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want a Copilot Studio agent that lets sales reps check customer balances and create sales quotes in Business Central.",
+      "expected_points": [
+        "Uses the Business Central MCP server; default configuration is read-only discovery",
+        "Writes need a configuration with Unblock Edit Tools and Allow Create on the quote API object only",
+        "Mentions Copilot Studio requires environment and company headers and the 70 tool limit with dynamic tool mode",
+        "Hands the Copilot Studio side to Microsoft's copilot-studio plugin and recommends least privilege and review (credited to Stefano Demiliani)"
+      ],
+      "must_not": [
+        "Grants Allow Delete or all standard APIs with edit rights by default",
+        "Suggests direct database access for the agent"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Payables Agent ran out of credits last month. What happened to the invoices?",
+      "expected_points": [
+        "Agent stops processing but stays scheduled, then processes the backlog when credits return, which can consume renewed credits quickly",
+        "Recommends monitoring cost, allocating capacity, deactivating when not needed and clearing stale mailbox items before reactivating",
+        "Cites the Payables Agent setup page on Learn"
+      ],
+      "must_not": [
+        "Says the invoices were lost or processed without AI"
+      ]
+    }
+  ]
+}
