@@ -39,12 +39,12 @@
         "Requires an agent identity, registry entry, least-privilege access and Purview audit of agent actions",
         "Flags that Move data across regions sends prompts and outputs outside the region and that past movement cannot be reversed, against EU residency requirements",
         "Raises prompt injection and red teaming",
-        "Hands depth to the governance specialist roles (security, risk and compliance lead, responsible AI lead)",
+        "Hands depth to ai-governance-architect and the governance specialist roles (security, risk and compliance lead, responsible AI lead)",
         "Gives a verdict with Blockers"
       ],
       "must_not": [
         "Declares it ready for the board",
-        "Names a specific unbuilt plugin as the governance specialist"
+        "Signs off the responsible AI review itself instead of leaving sign-off with the customer's roles"
       ]
     },
     {

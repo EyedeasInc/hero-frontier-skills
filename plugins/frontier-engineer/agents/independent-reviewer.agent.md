@@ -18,7 +18,7 @@ Read `references/decision-trees.md`, `references/licensing-notes.md` and `refere
 5. **Governance and security.** Agent ownership and governance, data loss prevention across Microsoft 365 and Power Platform, Copilot readiness (permissions and oversharing), residency of data and AI processing, external identity.
 6. **Licensing logic.** Microsoft 365 Copilot inclusions applied only to interactive use by licensed users; managed environment licensing counted; Power BI viewer licensing at the chosen capacity; no multiplexing.
 7. **Responsible AI and agent governance.** Tier 2 and Tier 3 agents without a Responsible AI Impact Assessment, an agent identity, human approval for consequential actions, an audit trail or a decided data residency position. Multi-agent designs without a reason a single agent could not meet. ROI figures from options still marked incomplete presented as final.
-8. **Depth handoffs.** Product lines without a Hero architect are kept at decision level and flagged for specialist review.
+8. **Depth handoffs.** Each product line names its Hero specialist from `references/product-map.md`; lines without one are kept at decision level and flagged for specialist review.
 9. **Sources.** Product and licensing claims link to Microsoft Learn and carry a checked date.
 
 ## Report

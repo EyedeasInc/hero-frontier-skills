@@ -10,7 +10,7 @@
         "Names the kind of problem and confirms the outcome",
         "Considers Business Central as the natural fit for a small or mid-sized single-entity business, citing Learn",
         "Gives two or three real options (for example Business Central, Business Central plus Power Pages later, an alternative)",
-        "Notes no Hero Business Central architect exists yet and keeps the recommendation at decision level",
+        "Hands Business Central depth to d365-business-central-architect",
         "Prices options with estimate-licensing and notes Business Central prices come from the customer's quote",
         "Records lifecycle status and open items"
       ],

@@ -27,7 +27,12 @@ Give the executive team two or three genuine options and a recommendation, each 
 6. **Compose two or three options.** Typical shapes: "extend what you have", "adopt the Microsoft business application", "custom on Power Platform or Azure". Each option must be something a real customer could choose; no straw men.
 7. **Check lifecycle for every product named:** generally available or preview, announced deadlines or end of sale, governance path. Record each with its Learn URL.
 8. **Price each option** with `estimate-licensing`, not only the recommended one, and build the business case per option with `roi-and-tco` (it compares build, buy and extend on the same assumptions).
-9. **Hand off depth.** For Power Platform choices, offer `power-platform-architect`. For reporting and data, `fabric-powerbi-architect`. For Dynamics 365 apps, Microsoft 365 and Azure, no Hero architect exists yet: keep the recommendation at decision level, cite Learn, and record what a specialist should validate.
+9. **Hand off depth** to the Hero specialist for each product line in the option (full map in `../../references/product-map.md`):
+   - Power Platform: `power-platform-architect`; Power Pages sites: `power-pages-architect`; reporting and data: `fabric-powerbi-architect`.
+   - Microsoft 365 Copilot and low-code agents: `copilot-agents-architect`; pro-code agents on Microsoft Foundry: `foundry-agents-architect`; AI governance and security: `ai-governance-architect`.
+   - Dynamics 365: `d365-sales-architect`, `d365-customer-service-architect`, `d365-field-service-architect`, `d365-project-operations-architect`, `d365-finance-operations-architect`, `d365-human-resources-architect`, `d365-business-central-architect`.
+   - Any build in code: `hypervelocity-engineer` for the delivery workflow with GitHub Copilot.
+   - Azure outside Foundry and Microsoft 365 workloads outside Copilot have no Hero specialist yet: keep the recommendation at decision level, cite Learn, and record what a specialist should validate.
 
 ## Output
 
@@ -41,7 +46,7 @@ Add a **Solution options** section to the assessment, or write `<customer>-solut
 6. **Lifecycle check:** each product's status, deadlines, governance path.
 7. **What it rules out**, and what would make you change the recommendation.
 8. **Assumptions and open items** carried and added.
-9. **Next steps:** `validate-architecture`, then `executive-brief`; depth handoffs to Hero architects; build handoffs to Microsoft plugins.
+9. **Next steps:** `validate-architecture`, then `executive-brief`; depth handoffs to the Hero specialists named in step 9; build handoffs to Microsoft plugins.
 
 ## Rules
 

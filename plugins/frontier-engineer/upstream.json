@@ -78,7 +78,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.1.1",
       "license": "MIT",
       "usedFor": "Power Platform depth: components, licensing, environments, ALM, governance"
     },
@@ -86,9 +86,105 @@
       "name": "fabric-powerbi-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/fabric-powerbi-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.2.0",
       "license": "MIT",
       "usedFor": "Fabric and Power BI depth: capacity and licensing, Link to Fabric, model and report standards"
+    },
+    {
+      "name": "power-pages-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-pages-architect",
+      "testedVersion": "1.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Power Pages sites: classic or SPA decision, security, licensing (community companion in this marketplace)"
+    },
+    {
+      "name": "copilot-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/copilot-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Microsoft 365 Copilot, Agent Builder, declarative and Copilot Studio agents (community companion in this marketplace)"
+    },
+    {
+      "name": "foundry-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/foundry-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on pro-code AI apps and agents on Microsoft Foundry (community companion in this marketplace)"
+    },
+    {
+      "name": "ai-governance-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/ai-governance-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on AI governance and security: Agent 365, Entra Agent ID, Purview, Defender, responsible AI review (community companion in this marketplace)"
+    },
+    {
+      "name": "hypervelocity-engineer",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/hypervelocity-engineer",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Delivery workflow with GitHub Copilot for any build in code (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-sales-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-sales-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Sales (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-customer-service-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-customer-service-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Customer Service and Contact Center (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-field-service-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-field-service-architect",
+      "testedVersion": "0.1.2",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Field Service (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-project-operations-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-project-operations-architect",
+      "testedVersion": "0.1.2",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Project Operations (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-finance-operations-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-finance-operations-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Finance, Supply Chain Management and Commerce (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-human-resources-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-human-resources-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Human Resources (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-business-central-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-business-central-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Depth on Dynamics 365 Business Central (community companion in this marketplace)"
     }
   ],
   "mcpServers": [

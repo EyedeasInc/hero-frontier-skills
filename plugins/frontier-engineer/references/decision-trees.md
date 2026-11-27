@@ -33,6 +33,8 @@ Then: **does a prebuilt agent already do it?** Microsoft 365 Copilot agents, Dyn
 | Pro-code orchestration, custom models, fine control of hosting and evaluation | Microsoft Foundry |
 | Direct control of infrastructure beyond managed platforms | Azure infrastructure (containers, GPUs) |
 
+Depth for each answer: Agent Builder, declarative agents and Copilot Studio go to `copilot-agents-architect`; Microsoft Foundry goes to `foundry-agents-architect`; governance for any of them goes to `ai-governance-architect`.
+
 Also weigh who owns and supports it after launch, and whether it will outgrow simple questions and answers (Elliot Margot, PnP blog, May 21, 2026, credited in `community-credits.md`). An organization can run more than one platform; avoid adding platforms without a reason.
 
 Billing differs: Copilot Studio meters Copilot Credits (with inclusions for Microsoft 365 Copilot licensed users acting interactively), Work IQ API use is usage-based and shares Copilot Credits, Foundry bills Azure consumption. Price every option with `estimate-licensing`; build the business case with `roi-and-tco`. For which context layer each agent needs (Work IQ, Fabric IQ, Foundry IQ, Web IQ), use `microsoft-iq-strategy`.
@@ -70,18 +72,19 @@ Before either: Microsoft says you don't need a new agent when an existing Micros
 
 **Open protocols.** Use **A2A** (Agent2Agent) when one agent delegates a task to another agent, including agents on other frameworks or hosted outside Copilot Studio; use **MCP** (Model Context Protocol) when an agent needs tools or resources; use custom connectors or HTTP for plain APIs; use the Activity Protocol for Microsoft 365 Agents SDK agents ([Connect an agent over A2A](https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent)). Work IQ itself exposes A2A, MCP and REST endpoints. Every cross-platform call needs authentication designed per endpoint, least-privilege tool access and an owner for each agent in the chain.
 
-**Governance for multi-agent systems.** Each agent gets its own identity and registry entry; the orchestrator never widens a user's access; audit spans the whole chain; responsible AI review covers the composed behavior, not each agent alone (`validate-architecture`, section 9).
+**Governance for multi-agent systems.** Each agent gets its own identity and registry entry; the orchestrator never widens a user's access; audit spans the whole chain; responsible AI review covers the composed behavior, not each agent alone (`validate-architecture`, section 9; depth with `ai-governance-architect`).
 
 ## 3. Business applications: which Dynamics 365 or Power Platform?
 
 | Deciding question | Points to | Depth |
 |---|---|---|
-| Small or mid-sized company that needs finance, sales, purchasing, inventory, projects, light manufacturing and service in one system | **Dynamics 365 Business Central** ([overview](https://learn.microsoft.com/dynamics365/business-central/welcome)) | No Hero architect yet: Microsoft Learn, Business Central MCP, AL MCP |
-| Enterprise finance, multi-entity, complex supply chain, manufacturing, warehousing at scale | **Dynamics 365 Finance and Supply Chain Management** | No Hero architect yet: Learn, ERP MCP, `dataverse` plugin `erp-sql` and `erp-xpp` |
-| Project-based business: estimating, resourcing, time and expense, project billing | **Dynamics 365 Project Operations** (choose the deployment type with the customer's ERP) | No Hero architect yet: Learn |
-| Selling: leads, opportunities, forecasting, sales agents | **Dynamics 365 Sales** | No Hero architect yet: Learn, Sales MCP server |
-| Service: cases, knowledge, routing, contact center | **Dynamics 365 Customer Service / Contact Center** | No Hero architect yet: Learn, CX MCP Server for Service |
-| Work orders, scheduling, technicians in the field | **Dynamics 365 Field Service** | No Hero architect yet: Learn |
+| Small or mid-sized company that needs finance, sales, purchasing, inventory, projects, light manufacturing and service in one system | **Dynamics 365 Business Central** ([overview](https://learn.microsoft.com/dynamics365/business-central/welcome)) | `d365-business-central-architect`; Microsoft Learn, Business Central MCP, AL MCP |
+| Enterprise finance, multi-entity, complex supply chain, manufacturing, warehousing at scale | **Dynamics 365 Finance and Supply Chain Management** | `d365-finance-operations-architect`; Learn, ERP MCP, `dataverse` plugin `erp-sql` and `erp-xpp` |
+| Project-based business: estimating, resourcing, time and expense, project billing | **Dynamics 365 Project Operations** (choose the deployment type with the customer's ERP) | `d365-project-operations-architect`; Learn |
+| Selling: leads, opportunities, forecasting, sales agents | **Dynamics 365 Sales** | `d365-sales-architect`; Learn, Sales MCP server |
+| Service: cases, knowledge, routing, contact center | **Dynamics 365 Customer Service / Contact Center** | `d365-customer-service-architect`; Learn, CX MCP Server for Service |
+| Work orders, scheduling, technicians in the field | **Dynamics 365 Field Service** | `d365-field-service-architect`; Learn |
+| Hire to retire: workers, leave, benefits, compensation | **Dynamics 365 Human Resources** | `d365-human-resources-architect`; Learn, ERP MCP |
 | A process that no Dynamics 365 app models well, or a light layer on top of one | **Power Platform** (custom apps, automation, Power Pages, Copilot Studio) | `power-platform-architect` |
 
 Rules that change the answer:
@@ -96,7 +99,7 @@ Rules that change the answer:
 | Business-user automation across SaaS connectors | Power Automate |
 | IT-owned, high-volume or enterprise integration (B2B, VNet, long-running) | Azure Logic Apps, Azure Functions, Azure Service Bus ([Logic Apps overview](https://learn.microsoft.com/azure/logic-apps/logic-apps-overview)) |
 | A web or mobile front end beyond low code, with pro developers | Power Apps code apps (if staying on Power Platform) or Azure App Service and GitHub |
-| Engineering productivity | GitHub Copilot |
+| Engineering productivity | GitHub Copilot, with `hypervelocity-engineer` for the delivery workflow |
 
 When you choose Azure, validate against an [Azure landing zone](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/) and the [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/).
 

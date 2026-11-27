@@ -16,14 +16,14 @@ Supporting AI skills, used when the work needs them:
 - `ai-coe-operating-model` writes `<customer>-ai-coe-charter.md` from `assets/coe-charter-template.md`.
 - `roi-and-tco` compares build, buy and extend with `scripts/roi_tco.py`, which reads (never edits) `skills/estimate-licensing/scripts/pricing.json`.
 - `select-solution` covers extend Microsoft 365 Copilot vs custom agents and multi-agent patterns (`references/decision-trees.md` sections 2a and 2b).
-- `validate-architecture` section 9 is the responsible AI and agent governance pass; it hands depth to the customer's governance roles.
+- `validate-architecture` section 9 is the responsible AI and agent governance pass; it hands depth to `ai-governance-architect` and the customer's governance roles.
 - The industry lens lives in the repository root at `knowledge/industries/` (shared, not packaged with the plugin); skills link to its published copy.
 
 ## Rules for this plugin
 
 - **Never invent answers, numbers or prices.** Unknowns become open items with owners. Prices Learn does not publish come from the customer's quote, and estimates stay marked incomplete until they arrive.
 - **Microsoft Learn wins.** Ground product, limit, lifecycle and licensing statements in Learn (Microsoft Learn MCP server when available) and cite URLs with the date checked. When community advice differs, follow Learn and say so.
-- **Stay at decision level where no Hero architect exists** (Dynamics 365 apps, Microsoft 365, Azure today), and flag what a specialist should validate.
+- **Hand depth to the Hero specialists.** All 15 other plugins in this marketplace are listed in `references/product-map.md`. Stay at decision level only where none covers the line (Azure outside Foundry, Microsoft 365 workloads outside Copilot today), and flag what a specialist should validate.
 - **Paraphrase and credit** community material in `references/community-credits.md`. Never paste text from blogs, books or courses.
 - **Placeholders only** (Contoso, `<envUrl>`). Mask personal data from exports.
 - **Style:** plain direct sentences, no emoji, no em or en dashes as punctuation, Microsoft UI labels verbatim, say "AI skills".
