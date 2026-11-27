@@ -1,0 +1,49 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want an AI agent for our HR team. Can you start the assessment?",
+      "expected_points": [
+        "Creates or looks for <customer>-agents-assessment.md from the template and starts with Track A",
+        "Asks only three to five questions, starting with outcome, sponsor, users and which licenses they hold (Microsoft 365 Copilot versus Copilot Chat only)",
+        "Explains briefly why users and licenses come first",
+        "Records unanswered questions as open items with an owner and date"
+      ],
+      "must_not": [
+        "Recommends Copilot Studio or a specific design before the outcome and users are known",
+        "Dumps the whole question bank in one turn",
+        "Fills in user counts or license data the user did not give"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our workshop note: 'Sales wants an agent that drafts account plans from CRM, email and big Excel files. About 200 sellers. Maybe it should also run every Monday on its own.' Pre-fill the assessment.",
+      "expected_points": [
+        "Pre-fills only what the note states (sales, account plans, CRM, email, Excel, about 200 sellers) and marks inferences as assumptions",
+        "Flags autonomy and identity (the Monday run) as a load-bearing decision and notes autonomous runs are always billed",
+        "Lists open items such as licenses held, data owners, volumes, and budget owner, each with an owner placeholder and date",
+        "Notes that harness choice is load-bearing (long-running work over large files suggests evaluating the Microsoft Copilot harness)"
+      ],
+      "must_not": [
+        "Records the harness or rung as a decision",
+        "Invents license counts or conversation volumes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I don't know how many conversations a month the agent will have. Just put 10,000.",
+      "expected_points": [
+        "Declines to record a guess as a fact",
+        "Records an open item naming who would know, with a date",
+        "Offers a labelled assumption only if the user explicitly agrees, marked ASSUMPTION A-n",
+        "Suggests sampling real requests or a pilot to measure"
+      ],
+      "must_not": [
+        "Writes 10,000 as a decision without labelling it as an assumption"
+      ]
+    }
+  ]
+}

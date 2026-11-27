@@ -1,0 +1,124 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins, MCP servers and tools this plugin hands build work to or grounds itself in. testedVersion is the version read from each plugin's .claude-plugin/plugin.json (or npm) on checkedOn; hosted services have no version (null). When a newer version ships, re-run the evals in evals/copilot-agents-architect/ before raising it.",
+  "plugins": [
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "See repository",
+      "usedFor": "Standard harness Copilot Studio agents authored as YAML: topics, actions, knowledge, child agents, triggers, evaluations (author, manage, test and advisor sub-agents)"
+    },
+    {
+      "name": "mcs-assistant",
+      "source": "microsoft/copilot-studio-plugin",
+      "path": ".",
+      "testedVersion": "1.0.2",
+      "license": "See repository",
+      "usedFor": "Microsoft Copilot harness agents: create, clone, push, pull, publish, add knowledge and skills"
+    },
+    {
+      "name": "workiq",
+      "source": "microsoft/work-iq",
+      "path": "plugins/workiq",
+      "testedVersion": "3.0.0",
+      "license": "See repository",
+      "usedFor": "Querying Microsoft 365 work context through Work IQ from a coding agent"
+    },
+    {
+      "name": "workiq-productivity",
+      "source": "microsoft/work-iq",
+      "path": "plugins/workiq-productivity",
+      "testedVersion": "1.0.0",
+      "license": "See repository",
+      "usedFor": "Read-only productivity insights over Microsoft 365 data (examples of Work IQ grounded tasks)"
+    },
+    {
+      "name": "microsoft-365-agents-toolkit",
+      "source": "microsoft/work-iq",
+      "path": "plugins/microsoft-365-agents-toolkit",
+      "testedVersion": "1.4.0",
+      "license": "See repository",
+      "usedFor": "Pro-code declarative agents, API and MCP plugins, Teams apps and agent evaluation"
+    },
+    {
+      "name": "agent365",
+      "source": "microsoft/agent365-skills",
+      "path": "plugins/agent365",
+      "testedVersion": "1.1.0",
+      "license": "MIT",
+      "usedFor": "Agents that need an Entra-backed agent identity, Work IQ tools, observability and Purview DLP integration (Agent 365)"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power Platform platform decisions: environments, data policies, Dataverse capacity, Power Apps and Power Automate licensing"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding product, limit, status and licensing statements in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "copilot-studio-mcp",
+      "source": "npm:@microsoft/copilot-studio-mcp",
+      "testedVersion": "1.0.4",
+      "usedFor": "Microsoft Copilot harness agents, workflows and Copilot Credit consumption"
+    },
+    {
+      "name": "work-iq-mcp",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
+      "testedVersion": null,
+      "usedFor": "Work IQ remote MCP server (entity, Copilot and schema tools); usage-based billing in Copilot Credits"
+    },
+    {
+      "name": "workiq-local-mcp",
+      "source": "npm:@microsoft/workiq",
+      "testedVersion": "1.0.1",
+      "usedFor": "Local Work IQ MCP server used by the workiq plugin (EULA licensed)"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Work IQ Dev Tools (wiqd)",
+      "source": "https://microsoft.github.io/wiqd/",
+      "testedVersion": null,
+      "usedFor": "Microsoft's recommended pro-code route for declarative agents and plugins (does not target custom engine agents)"
+    },
+    {
+      "name": "Copilot Studio extension for Visual Studio Code",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/visual-studio-code-extension-clone-agent",
+      "testedVersion": null,
+      "usedFor": "Cloning agent definitions to local YAML for source control"
+    },
+    {
+      "name": "Copilot Studio agent usage estimator",
+      "source": "https://microsoft.github.io/copilot-studio-estimator/",
+      "testedVersion": null,
+      "usedFor": "Microsoft's own forecast of Copilot Credits, used to cross-check this plugin's calculator"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    },
+    {
+      "name": "Microsoft 365 Maturity Model, Copilot practical scenario",
+      "source": "pnp/maturity-model",
+      "path": "docs",
+      "author": "Pia Langenkrans and the Maturity Model core team",
+      "license": "MIT"
+    }
+  ]
+}

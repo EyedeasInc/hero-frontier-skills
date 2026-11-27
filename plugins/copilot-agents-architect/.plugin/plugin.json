@@ -1,0 +1,28 @@
+{
+  "name": "copilot-agents-architect",
+  "version": "0.1.0",
+  "description": "Microsoft 365 Copilot and agents architect, low code first: an assessment interview with a decision log that never invents answers, the extend or build decision (Microsoft 365 Copilot as is, prebuilt agents, Agent Builder, declarative agents, Copilot connectors, API and MCP plugins, Copilot Studio harnesses, custom engine agents), Copilot Studio agent design, knowledge and grounding with Work IQ, Copilot Credits estimates from Microsoft published rates, adoption plans, agent ALM, ADRs, and build handoff to Microsoft's official Copilot Studio, Work IQ and Agents Toolkit plugins. Grounded in Microsoft Learn with community credits.",
+  "author": {
+    "name": "Victor Dantas",
+    "url": "https://github.com/EyedeasInc"
+  },
+  "homepage": "https://github.com/EyedeasInc/hero-skills/tree/main/plugins/copilot-agents-architect",
+  "repository": "https://github.com/EyedeasInc/hero-skills",
+  "license": "MIT",
+  "keywords": [
+    "microsoft 365 copilot",
+    "copilot studio",
+    "agents",
+    "declarative agents",
+    "agent builder",
+    "copilot connectors",
+    "mcp",
+    "work iq",
+    "copilot credits",
+    "licensing",
+    "adoption",
+    "alm",
+    "architecture decision record",
+    "assessment"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR for choosing the Microsoft Copilot harness for our account planning agent.",
+      "expected_points": [
+        "Uses the ADR template with status Proposed unless a named person accepted it",
+        "Compares at least the standard and Microsoft Copilot harnesses with trade-offs in business terms",
+        "Consequences cover usage-based billing from first build, no Microsoft 365 Copilot inclusion, ALM (managed agents read-only, migration creates a new agent), support and exit cost",
+        "Lists preview dependencies with Learn links and dates",
+        "Cites Microsoft Learn sources with dates"
+      ],
+      "must_not": [
+        "Writes 'the team decided' instead of a named person",
+        "Omits the rejected option"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Record the decision to use pay-as-you-go instead of capacity packs. Our CFO Jane Doe approved it yesterday.",
+      "expected_points": [
+        "Status Accepted, decided by Jane Doe with the date",
+        "Options include packs (price from quote), pay-as-you-go at $0.01 per credit, and the prepurchase plan (quote)",
+        "Consequences include no 125 percent prepaid enforcement risk but variable monthly cost, and a monthly limit or alerts",
+        "Links back to the decision log and updates the ADR index"
+      ],
+      "must_not": [
+        "Invents a capacity pack price"
+      ]
+    }
+  ]
+}

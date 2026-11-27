@@ -1,0 +1,48 @@
+{
+  "skill_name": "agent-alm",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How should we move our Copilot Studio agent from development to production?",
+      "expected_points": [
+        "At least development, test and production environments, with Managed Environments downstream",
+        "Custom solution as preferred solution, custom publisher, environment variables and connection references, deploy managed",
+        "Pipelines in Power Platform for makers, or GitHub Actions or Azure DevOps for pro teams",
+        "Post-deployment checklist for settings that are not solution aware (authentication, channels, sharing, Application Insights, connections)",
+        "Evaluation set as a quality gate, with results exported because they are kept 89 days"
+      ],
+      "must_not": [
+        "Recommends editing the agent directly in production",
+        "Claims channels and sharing move with the solution"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Microsoft is changing the default model for our agents next month. Do we need to do anything?",
+      "expected_points": [
+        "Treats a model change as a release",
+        "Agents can stay on the current model for up to 30 days",
+        "Run the evaluation set against the new model in development and test within that window",
+        "Promote only after the evaluation passes"
+      ],
+      "must_not": [
+        "Says model changes need no testing"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We imported our agent solution to test and the SharePoint file knowledge returns nothing.",
+      "expected_points": [
+        "Uploaded SharePoint and OneDrive knowledge is not ALM aware and does not re-index automatically after import",
+        "Check connection references are bound and Dataverse search is on in the target environment",
+        "Check the Knowledge sources for agents setting is aligned across environments",
+        "Add the step to the post-deployment checklist"
+      ],
+      "must_not": [
+        "Blames the model without checking configuration"
+      ]
+    }
+  ]
+}
