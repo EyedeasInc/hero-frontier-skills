@@ -1,0 +1,115 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices, paid yearly, from Microsoft's Dynamics 365 pricing pages and Microsoft Learn on checkedOn. They exclude enterprise agreements, discounts and negotiated prices; Microsoft says prices on its pricing pages are for information only. Prices shared with other plugins in this marketplace must stay identical (the validator checks). A null price means this file does not hold a figure: pass the customer's quote, or the current figure from the source page, with --price key=value. Lines without a price are excluded from totals and flagged.",
+  "items": {
+    "d365_customer_service_professional": {
+      "label": "Dynamics 365 Customer Service Professional",
+      "price": 50,
+      "unit": "user/month",
+      "condition": "Paid yearly. Excludes Teams integration and Copilot in Customer Service.",
+      "source": "https://www.microsoft.com/dynamics-365/products/customer-service/pricing"
+    },
+    "d365_customer_service_enterprise": {
+      "label": "Dynamics 365 Customer Service Enterprise",
+      "price": null,
+      "unit": "user/month",
+      "condition": "Held as quote needed so it matches the other plugins in this marketplace. Pass the customer's quote or the current figure from the pricing page with --price.",
+      "source": "https://www.microsoft.com/dynamics-365/products/customer-service/pricing"
+    },
+    "d365_customer_service_premium": {
+      "label": "Dynamics 365 Customer Service Premium",
+      "price": 195,
+      "unit": "user/month",
+      "condition": "Paid yearly. Includes base Copilot Credit capacity; the amount is not stated on the pricing page.",
+      "source": "https://www.microsoft.com/dynamics-365/products/customer-service/pricing"
+    },
+    "d365_contact_center": {
+      "label": "Dynamics 365 Contact Center",
+      "price": 110,
+      "unit": "user/month",
+      "condition": "Paid yearly. Voice is powered by Azure Communication Services and priced separately.",
+      "source": "https://www.microsoft.com/dynamics-365/products/contact-center/pricing"
+    },
+    "d365_contact_center_digital": {
+      "label": "Dynamics 365 Contact Center Digital",
+      "price": 95,
+      "unit": "user/month",
+      "condition": "Paid yearly.",
+      "source": "https://www.microsoft.com/dynamics-365/products/contact-center/pricing"
+    },
+    "d365_contact_center_voice": {
+      "label": "Dynamics 365 Contact Center Voice",
+      "price": 95,
+      "unit": "user/month",
+      "condition": "Paid yearly. Telephony priced separately.",
+      "source": "https://www.microsoft.com/dynamics-365/products/contact-center/pricing"
+    },
+    "d365_contact_center_with_cs_enterprise": {
+      "label": "Dynamics 365 Contact Center bought with Customer Service Enterprise (discount price)",
+      "price": null,
+      "unit": "user/month",
+      "condition": "The pricing page says discount pricing exists but does not publish it. Customer quote needed.",
+      "source": "https://www.microsoft.com/dynamics-365/products/contact-center/pricing"
+    },
+    "d365_team_members": {
+      "label": "Dynamics 365 Team Members",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "power_apps_premium": {
+      "label": "Power Apps Premium",
+      "price": 20,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "acs_telephony": {
+      "label": "Azure Communication Services telephony (numbers, minutes, SMS)",
+      "price": null,
+      "unit": "month",
+      "condition": "Usage based Azure charges, priced separately from Dynamics 365. Use the customer's Azure estimate.",
+      "source": "https://www.microsoft.com/dynamics-365/products/contact-center/pricing"
+    },
+    "power_pages_payg_authenticated": {
+      "label": "Power Pages pay-as-you-go, authenticated",
+      "price": 4,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_pages_payg_anonymous": {
+      "label": "Power Pages pay-as-you-go, anonymous",
+      "price": 0.3,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    }
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13,
+    "premium_reasoning_per_1000_tokens": 10,
+    "content_processing_per_page": 8
+  },
+  "restricted_tables": {
+    "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-restricted-entities",
+    "professional_or_enterprise": ["incident", "sla"],
+    "enterprise_only": ["entitlement", "knowledgearticle", "routingrule"]
+  }
+}
