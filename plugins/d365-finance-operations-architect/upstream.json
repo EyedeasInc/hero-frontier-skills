@@ -1,0 +1,68 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins and MCP servers this plugin hands build and runtime work to. testedVersion is the version read from each plugin's .claude-plugin/plugin.json on checkedOn; hosted MCP services have no version (null). When a newer version ships, re-run the evals in evals/d365-finance-operations-architect/ before raising it.",
+  "plugins": [
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "erp-xpp (X++ models, classes, custom services, ICustomAPI AI tools, data entities, compile, unified package deploy, DB sync), erp-sql (temporary Reader SQL access on unified developer environments), dv-connect (linked ERP endpoint checks), dv-query and dv-data (ERP data through supported APIs and DMF), dv-admin (ERP batch jobs), dv-solution (Dataverse solution ALM)"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Copilot Studio agents that call the Dynamics 365 ERP MCP server or finance and operations AI tools"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power Apps, Power Automate, Dataverse and Copilot Studio design, licensing and governance around the ERP (community companion in this marketplace)"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/fabric-powerbi-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Link to Fabric for finance and operations tables, Fabric capacity and Power BI reporting (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "dynamics-365-erp-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "endpoint": "https://contoso.operations.dynamics.com/mcp",
+      "testedVersion": null,
+      "usedFor": "Reading environment facts (entities, menu items, actions) under a named user's security role during assessment and review; agent runtime for finance and operations data, forms and actions"
+    },
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding every product, date, limit and licensing statement in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "dataverse-mcp",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp",
+      "testedVersion": null,
+      "usedFor": "Dataverse side of dual-write, virtual tables and Project Operations"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}
