@@ -1,0 +1,64 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "GitHub published list prices for GitHub Copilot on checkedOn. They exclude enterprise agreements, discounts and Azure billed arrangements: pass those with --price from the customer's quote. A null price means GitHub does not publish one.",
+  "items": {
+    "github_copilot_business": {
+      "label": "GitHub Copilot Business",
+      "price": 19,
+      "unit": "granted seat/month",
+      "source": "https://docs.github.com/en/copilot/get-started/plans"
+    },
+    "github_copilot_enterprise": {
+      "label": "GitHub Copilot Enterprise",
+      "price": 39,
+      "unit": "granted seat/month",
+      "condition": "GitHub Enterprise Cloud",
+      "source": "https://docs.github.com/en/copilot/get-started/plans"
+    },
+    "github_copilot_standalone": {
+      "label": "Copilot access (Copilot Standalone)",
+      "price": 10,
+      "unit": "user/month",
+      "condition": "$0 for licensed GitHub Enterprise Cloud users; no included AI credits, usage is metered",
+      "source": "https://docs.github.com/en/copilot/get-started/plans"
+    },
+    "github_ai_credit": {
+      "label": "GitHub AI credit (usage beyond included credits)",
+      "price": 0.01,
+      "unit": "credit",
+      "source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises"
+    }
+  },
+  "allowances": {
+    "github_copilot_business": {
+      "included_credits_per_seat_month": 1900,
+      "pooled": true,
+      "source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises"
+    },
+    "github_copilot_enterprise": {
+      "included_credits_per_seat_month": 3900,
+      "pooled": true,
+      "source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises"
+    },
+    "github_copilot_standalone": {
+      "included_credits_per_seat_month": 0,
+      "pooled": false,
+      "source": "https://docs.github.com/en/copilot/get-started/plans"
+    }
+  },
+  "estimates": {
+    "code_review_average_usd_per_review": {
+      "lite": 0.25,
+      "balanced": 1.5,
+      "max": 10,
+      "note": "GitHub's published estimated average cost per Copilot code review by effort level. An estimate, not a price. GitHub Actions minutes used by agentic review are billed separately and are not included.",
+      "source": "https://docs.github.com/en/copilot/concepts/agents/code-review"
+    }
+  },
+  "notPublished": [
+    "Per token model rates change often: read https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing and derive credits per user from the customer's own usage data or a pilot",
+    "GitHub Actions minutes used by Copilot cloud agent and agentic code review: use the account's Actions allowance and GitHub's Actions billing, or the customer's invoice",
+    "Enterprise agreement or partner discounts: customer quote"
+  ]
+}
