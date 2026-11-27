@@ -4,6 +4,19 @@ AI skills that help you decide whether and how to use Dynamics 365 Human Resourc
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Parag Chapre](https://www.paragchapre.com/dynamics-365-human-resources-in-2026/) (Microsoft MVP, Dynamics 365 Finance and Operations, Human Resources and Power Platform, as stated in his author bio): Treating Human Resources as the hub for recruiting, onboarding and employee experience, and checking each new capability.
+- [Nour Othman](https://www.nourothman.com/post/positions-in-dynamics-365-hr): Jobs as templates for positions.
+- [André Arnaud de Calavon](https://dynamicspedia.com/2020/07/about-the-private-location-security-in-finance-operations-and-human-resources/): Private location security.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It works on today's product.** Human Resources runs on the finance and operations apps infrastructure; the standalone infrastructure is retired. Deprecations, retirement dates and preview features are tracked with Learn sources in [references/product-facts.md](references/product-facts.md).

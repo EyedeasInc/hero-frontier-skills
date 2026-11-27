@@ -4,6 +4,19 @@ AI skills that help you decide how to use Dynamics 365 Field Service, what it wi
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Scott LeFante](https://dynamicscommunities.com/ug/dynamics-ce-crm-ug/the-incident-type-trap-how-to-build-a-true-work-order-playbook-in-d365-field-service/): Treating incident types as standardized playbooks rather than labels.
+- [Sabih Ahmed Khan](https://sabihahmedkhanblog.wordpress.com/2026/04/24/understanding-scheduling-in-dynamics-365-field-service/): Explaining scheduling to customers as requirements rather than work orders.
+- [Shelley Sunjka](https://www.gestisoft.com/en/blog/dynamics-365-field-service-offline) (Gestisoft): An IT runbook view of offline mode.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date.

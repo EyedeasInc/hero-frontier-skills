@@ -4,6 +4,24 @@ AI skills for delivering software with GitHub Copilot on the Microsoft stack, sa
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft or GitHub product. Grounded in GitHub Docs and Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [HVE Core](https://github.com/microsoft/hve-core) (Microsoft ISE): The Research, Plan, Implement, Review and Follow-up lifecycle.
+- [Power Platform skills](https://github.com/microsoft/power-platform-skills) (Microsoft): The build tooling that Power Platform code handoffs go to.
+- [Dataverse skills](https://github.com/microsoft/Dataverse-skills) (Microsoft): The build tooling that Dataverse code handoffs go to.
+- [Arindam Choudhury](https://pnp.github.io/blog/post/microsoft-hve-core-governed-agentic-engineering/): An independent practitioner review of HVE Core.
+- [Jonathan Peppers](https://devblogs.microsoft.com/dotnet/maui-team-copilot-tips/): Running the coding agent on a large repository.
+- [Eldrick Wega](https://devblogs.microsoft.com/all-things-azure/measuring-actual-ai-impact-for-engineering-with-apache-devlake/): Usage metrics show adoption, not impact.
+- [Tomas Prokop](https://sessionize.com/prokopus) (Microsoft MVP, Business Applications; co-founder of NETWORG): Behavior-level UI testing with AI.
+- [TALXIS DevKit CLI](https://github.com/TALXIS/tools-cli) (NETWORG; main contributor Tomas Prokop): Local-first Dataverse scaffolding for coding agents, as optional tooling to evaluate.
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## Built on HVE Core
 
 [HVE Core](https://github.com/microsoft/hve-core) is Microsoft's open source agentic SDLC framework for GitHub Copilot (MIT). This plugin installs alongside it and treats it as the engine: the `RPI Agent` and `/rpi-research`, `/rpi-plan`, `/rpi-implement`, `/rpi-review` and related skills run the work; the `Code Review`, `Security Reviewer` and `Dependency Reviewer` agents review it; `/hve-builder` authors Copilot customizations. This plugin adds what sits around them: readiness and decision logs, plan and policy choices, cost from GitHub published prices, gate ownership, cloud agent guardrails, measurement and Power Platform specifics. See [references/hve-core-map.md](references/hve-core-map.md) for the full map.

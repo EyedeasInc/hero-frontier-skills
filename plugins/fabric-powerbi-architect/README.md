@@ -4,6 +4,18 @@ AI skills for the data and reporting layer under every business application. Mic
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Analysis Services Best Practice Rules (Michael Kovalsky and contributors)](https://github.com/microsoft/Analysis-Services/tree/master/BestPracticeRules) (Microsoft): The categories and intent of the Best Practice Analyzer rules.
+- [Tabular Editor](https://github.com/TabularEditor/BestPracticeRules): The Best Practice Analyzer tool and its official rule collection, linked as further reading only.
+- [Dynamics 365 FastTrack Implementation Assets](https://github.com/microsoft/Dynamics-365-FastTrack-Implementation-Assets/tree/master/Administration/Analytics/DataverseLink/DataIntegration/EntityUtil) (Microsoft Dynamics 365 FastTrack team): The EntityUtil solution for shaping finance and operations entities.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## Skills
 
 | Skill | What it does |

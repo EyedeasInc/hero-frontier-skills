@@ -4,6 +4,21 @@ AI skills that help you decide how to build pro-code AI apps and agents on Micro
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Ronald Bosma](https://ronaldbosma.github.io/blog/2026/03/02/github-actions-workflow-for-azure-developer-cli-azd-templates/) (Microsoft MVP): Running `azd` in GitHub Actions.
+- [Bart Wullems](https://bartwullems.blogspot.com/2026/04/microsoft-agent-frameworkbuilding-multi.html) (Microsoft MVP): Choosing an agent versus a deterministic workflow, and preferring plain functions where no reasoning is needed.
+- [Elliot Margot](https://pnp.github.io/blog/post/copilot-studio-vs-agent-builder-vs-foundry/) (Witivio): When Microsoft Foundry is the right platform versus Copilot Studio or Agent Builder.
+- [Pamela Fox](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/doing-rag-vector-search-is-not-enough/4161073) (Microsoft; Tech Community author Pamela_Fox): Why vector search alone is not enough for RAG.
+- [rgarofalo](https://techcommunity.microsoft.com/blog/azurearchitectureblog/your-private-endpoint-does-not-cover-agent-egress-locking-down-azure-ai-foundry-/4547864) (Microsoft; Tech Community author): Field lessons on locking down Foundry.
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.

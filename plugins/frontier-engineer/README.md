@@ -4,6 +4,18 @@ AI skills for the AI or Frontier Transformation Engineer: the person who sits wi
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log discipline used by `assess-requirements`.
+- [Microsoft AI Decision Framework](https://github.com/microsoft/Microsoft-AI-Decision-Framework) (Microsoft): Naming the kind of AI problem first.
+- [Elliot Margot](https://pnp.github.io/blog/post/copilot-studio-vs-agent-builder-vs-foundry/): Choosing between Agent Builder, Copilot Studio and Microsoft Foundry by builder, channel, logic, support model and growth path.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The requirements interview keeps a decision log; gaps stay open, with owners, until someone who knows closes them.

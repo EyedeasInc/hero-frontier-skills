@@ -35,4 +35,5 @@ Follow [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md):
 - Bump the plugin version in `.claude-plugin/plugin.json` when skill behavior changes.
 - Keep the three catalogs in sync when adding or renaming a plugin.
 - Run `node scripts/validate.mjs` before committing.
-- After changing any `references/community-credits.md`, run `node scripts/community.mjs` to regenerate `COMMUNITY.md` and the README's most credited line; CI fails if they are stale.
+- After changing any `references/community-credits.md`, run `node scripts/community.mjs` to regenerate `COMMUNITY.md`, the community roll in the root README (`<!-- community:roll -->`) and the "Community knowledge in this plugin" section of each plugin README (`<!-- community:plugin -->`); CI fails if they are stale. To word a short "what we drew on" phrase by hand, add it to `scripts/community-summaries.json`.
+- Never edit text between generated markers (`<!-- name -->` ... `<!-- /name -->`) by hand; change the source and rerun the script.

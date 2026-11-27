@@ -4,6 +4,20 @@ AI skills that help project-based businesses decide how to deploy Dynamics 365 P
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Jorge Rodriguez-Torres](https://www.encorebusiness.com/blog/resource-requirements-d365-crm/) (Encore Business Solutions): Walking project managers through generic resources as placeholders.
+- [CloudFronts](https://www.cloudfronts.com/blog/resource-management-in-dynamics-365-project-operations/): A practitioner summary of resource types.
+- [dynamicscrmgirl](https://dynamicscrmgirl.wordpress.com/2021/08/24/dynamics-365-project-operations-part-5-invoicing/): The invoicing checklist a project manager runs before a proforma.
+- [Sandeep Chaudhury](https://community.dynamics.com/blogs/post/?postid=f1850389-e999-4efa-b0da-7bcfc83d2218): An end to end walkthrough of the integrated deployment from lead to invoice.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date.

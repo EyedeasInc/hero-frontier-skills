@@ -4,6 +4,21 @@ AI skills that help you decide how to deliver customer service on Dynamics 365, 
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn and Microsoft's pricing pages; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Kelly Simpson](https://thepowerofmarketing.co.uk/d365blog/mastering-dynamics-ccaas-workstreams-vs-unified-routing) (TTEC Digital): Choosing basic or unified routing and growing routing in steps.
+- [Mo Faheem](https://d365update.com/slas-your-agents-can-actually-see/): Writing each SLA promise down clearly before configuring it.
+- [Tim Leung](https://powerappsguide.com/blog/post/licensing-what-are-dataverse-restricted-tables): Restricted tables as the deciding factor against a custom Power Apps build.
+- [Carl de Souza](https://carldesouza.com/exploring-features-in-copilot-for-customer-service-dynamics-365/): A hands-on walk through Copilot in Customer Service.
+- [Dian Taylor](https://sessionize.com/dian--taylor) (6X Microsoft Business Applications MVP; Director at RSM US LLP): Service Agent field testing.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** Seat counts, call volumes and SLA targets go into a decision log as decisions, assumptions, constraints or open items with an owner and a date.

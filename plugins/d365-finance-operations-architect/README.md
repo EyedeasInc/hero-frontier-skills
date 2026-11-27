@@ -4,6 +4,20 @@ AI skills that help you decide what to implement on Dynamics 365 Finance, Supply
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Adrià Ariste Santacreu](https://ariste.info/2026/11/lcs-ppac-migration/): Practical sequencing for moving environments from Lifecycle Services to the Power Platform admin center.
+- [Alex Meyer](https://alexdmeyer.com/2021/01/25/current-state-of-d365fo-user-licensing/) (MVP): How the license requirement is derived from security objects.
+- [Tayfun Sertan Yaman](https://devblog.sertanyaman.com/2020/08/21/how-to-integrate-with-d365-for-finance-and-operations/): A practitioner comparison of integration options.
+- [Denis Trunin](https://denistrunin.com/integration-services/): Service-based integration design.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.

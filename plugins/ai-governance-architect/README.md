@@ -4,6 +4,18 @@ AI skills that help an organization observe, govern and secure every AI app, Cop
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Tony Redmond](https://office365itpros.com/2025/03/20/dlp-policy-for-microsoft-365-copilot/): Practical testing of the DLP policy for Microsoft 365 Copilot; Restricted Content Discovery as a key pre-Copilot control next to DLP.
+- [Amy Babinchak](https://petri.com/copilot-didnt-overshare-your-data-your-permissions-did/) (MVP): Oversharing framed as a permissions problem that Copilot reveals.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It never guesses.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date. "We don't know how many agents we have" is recorded as a finding, not filled in.

@@ -30,6 +30,23 @@ for which plugin to use for each task.
 > the component storage model, the read-live-first rule, the robust-parse / PATCH technique, the
 > shared auth pattern, and the cache-flush rule. Read it first.
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Nick Doelman](https://readyxrm.blog/) (MVP): Web templates as components, Rewrite-mode page templates for templated pages, rendering Liquid in page copy, site markers over hard-coded links.
+- [Nicholas Hayduk](https://www.engineeredcode.com/blog): Pro-code forms, Web API and FetchXML patterns.
+- [Oleksandr Olashyn](https://www.dancingwithcrm.com/portal-settings-list/) (MVP): Catalog of lesser-known site settings and content snippets, including the lookup modal settings that Learn does not list.
+- [Tino Rabe](https://powerportals.de/en/blog/): Liquid and web template patterns, FetchXML versus Web API, Open Graph meta tags from templates.
+- [Michel Mendes](https://michelcarlo.com/): Table and column permissions, row-level security, CSP hardening, derived data that can leak restricted values.
+- [Franco Musso](https://francomusso.com/): Client-side JavaScript, CSS and data-attribute styling, integrating external JavaScript libraries.
+- [Ulrikke Akerbak](https://ulrikke.akerbak.com/category/power-platform/power-pages/) (MVP): Further reading on Power Pages ALM, pro developer setup, theming, accessibility and Application Insights.
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## Using it with Microsoft's Power Pages plugin
 
 The two plugins work in different ways, and they can run side by side.

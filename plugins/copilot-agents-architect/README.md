@@ -4,6 +4,23 @@ AI skills that help you decide how to use Microsoft 365 Copilot and the agents b
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Elliot Margot](https://pnp.github.io/blog/post/copilot-studio-vs-agent-builder-vs-foundry/): Four questions to answer before picking a tool.
+- [Andrew Connell](https://www.andrewconnell.com/articles/microsoft-365-copilot-extensibility-options-declarative-agents-copilot-studio/): Declarative agents as a middle path between Copilot Studio and full pro-code.
+- [Daniel Christian](https://www.youtube.com/watch?v=dSXRWb1aTFI): Copilot Studio governance before makers start on the Microsoft Copilot harness.
+- [Holger Imbery](https://dev.to/holgerimbery/copilot-studio-licensing-20je) (MVP, Copilot Studio): A practical licensing checklist.
+- [Reza Dorrani](https://sessionize.com/reza) (Microsoft; Principal Program Manager, Power CAT): Copilot Studio workflows that separate deterministic blocks from AI blocks.
+- [Pia Langenkrans](https://pnp.github.io/maturity-model/practical-scenarios/maturity-model-microsoft365-practical-scenarios-copilot-implementation.html) (MVP): Copilot adoption maturity levels, the warning that a successful pilot can plateau.
+- [Microsoft 365 Maturity Model core team (Marc D Anderson, Simon Hudson, Simon Doy, Sharon Weaver, Mats Warnolf)](https://pnp.github.io/maturity-model/practical-scenarios/maturity-model-microsoft365-practical-scenarios-copilot-implementation.html): Copilot adoption maturity levels, the warning that a successful pilot can plateau.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **Low code first, with reasons.** Every recommendation names the requirement that rules out the cheaper rung below it, and states why each other option was rejected.

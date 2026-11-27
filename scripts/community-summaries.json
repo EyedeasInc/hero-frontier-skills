@@ -1,0 +1,16 @@
+{
+  "d365-business-central-architect/Stefano Demiliani": "AppSourceCop breaking change checks, maintenance windows and security for AI agents",
+  "d365-business-central-architect/Freddy Kristiansen": "A per-tenant extension environment chain that ends in approved production deployments",
+  "d365-business-central-architect/Arend-Jan Kauffmann": "Custom API schema version 2.0 pitfalls and designing agents as AL extensions",
+  "d365-business-central-architect/Yun Zhu": "The API Overview page, configuration package cautions and license checks",
+  "d365-business-central-architect/Eric Wauters (waldo)": "Telemetry as the evidence for online troubleshooting, and Fabric mirroring for reporting",
+  "d365-customer-service-architect/Kelly Simpson": "Choosing basic or unified routing and growing routing in steps",
+  "d365-customer-service-architect/Mo Faheem": "Writing each SLA promise down clearly before configuring it",
+  "d365-customer-service-architect/Tim Leung": "Restricted tables as the deciding factor against a custom Power Apps build",
+  "d365-sales-architect/Riccardo Gregori": "Record ownership across business units and the settings that change it",
+  "d365-sales-architect/Amey Holden": "Keeping text message consent in sync in Customer Insights Journeys",
+  "fabric-powerbi-architect/Dynamics 365 FastTrack Implementation Assets": "The EntityUtil solution for shaping finance and operations entities",
+  "hypervelocity-engineer/TALXIS DevKit CLI": "Local-first Dataverse scaffolding for coding agents, as optional tooling to evaluate",
+  "hypervelocity-engineer/Power Platform skills": "The build tooling that Power Platform code handoffs go to",
+  "hypervelocity-engineer/Dataverse skills": "The build tooling that Dataverse code handoffs go to"
+}

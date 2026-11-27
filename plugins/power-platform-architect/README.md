@@ -4,6 +4,23 @@ AI skills that help you decide what to build on Power Platform, what it will cos
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Tim Hanewich](https://github.com/github/awesome-copilot/tree/main/skills/power-platform-architect): The idea of a component cheat sheet keyed to user needs.
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Benedikt Bergmann](https://benediktbergmann.eu/) (MVP): Moving downstream environments to managed solutions.
+- [Matthew Devaney](https://www.matthewdevaney.com/power-apps-coding-standards-for-canvas-apps/): Agreeing canvas app coding standards up front.
+- [Shane Young](https://sessionize.com/shane-young/) (Microsoft MVP; PowerApps911): Choosing the Power Platform tool by the job.
+- [Reza Dorrani](https://sessionize.com/reza) (Microsoft; Principal Program Manager, Power CAT): Choosing the app type from the job.
+- [Tomas Prokop](https://sessionize.com/prokopus) (Microsoft MVP, Business Applications; co-founder of NETWORG): How Dataverse import options decide deployment speed.
+- [Elliot Margot](https://pnp.github.io/blog/post/copilot-studio-vs-agent-builder-vs-foundry/): Choosing between Agent Builder, Copilot Studio and Microsoft Foundry by owner, channel, logic, support model and growth path.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date. Gaps stay open until someone who knows closes them.

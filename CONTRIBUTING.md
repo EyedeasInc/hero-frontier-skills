@@ -19,11 +19,13 @@ Thanks for helping. Hero Skills improves when practitioners share what they have
    node scripts/validate.mjs
    ```
 
-5. If you add or change a credit, keep the credits table columns as `Name | Type | Status | What we drew on | Source | License | Checked` (Type is Person, Team, Organization, Project or Maintainer; Status holds only MVP or employer details the source states), then regenerate the community page:
+5. If you add or change a credit, keep the credits table columns as `Name | Type | Status | What we drew on | Source | License | Checked` (Type is Person, Team, Organization, Project or Maintainer; Status holds only MVP or employer details the source states), then regenerate the community page, the root README roll and the plugin README community sections:
 
    ```bash
    node scripts/community.mjs
    ```
+
+   The plugin README phrase for each credit is cut from "What we drew on" automatically. If it reads badly, add a hand-worded phrase to `scripts/community-summaries.json` under `"<plugin>/<Name>"`.
 
 ## Running the evals
 

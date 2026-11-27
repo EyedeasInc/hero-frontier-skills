@@ -4,6 +4,20 @@ AI skills that help you decide how to serve a sales organization with Dynamics 3
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Tim Leung](https://powerappsguide.com/blog/post/licensing-what-are-dataverse-restricted-tables): Why restricted tables exist.
+- [Jukka Niiranen](https://licensing.guide/copilot-credits-are-changing-the-licensing-conversation/): Microsoft's shift from per-seat licensing to consumption through Copilot Credits, why credit spend is hard to forecast for knowledge work.
+- [Riccardo Gregori](https://dev.to/_neronotte/record-ownership-across-business-units-under-the-hood-2l15): Record ownership across business units and the settings that change it.
+- [Amey Holden](https://www.ameyholden.com/articles/sync-text-message-sms-stop-start-consent-customer-insights-journeys): Keeping text message consent in sync in Customer Insights Journeys.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.

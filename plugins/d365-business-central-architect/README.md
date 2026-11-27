@@ -4,6 +4,23 @@ AI skills that help you decide whether Business Central online fits, what it wil
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
 
+<!-- community:plugin -->
+## Community knowledge in this plugin
+
+This plugin builds on public work that these people and projects chose to share. Thank you.
+
+- [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
+- [Stefano Demiliani](https://demiliani.com/2025/07/22/dynamics-365-business-central-checking-for-breaking-changes-on-obsoleted-internal-and-onprem-objects/) (MVP): AppSourceCop breaking change checks, maintenance windows and security for AI agents.
+- [Freddy Kristiansen](https://freddysblog.com/2022/05/06/deployment-strategies-and-al-go-for-github/): A per-tenant extension environment chain that ends in approved production deployments.
+- [Arend-Jan Kauffmann](https://www.kauffmann.nl/2024/08/22/custom-apis-and-schemaversion-2-0/): Custom API schema version 2.0 pitfalls and designing agents as AL extensions.
+- [Yun Zhu](https://yzhums.com/77607/) (MVP): The API Overview page, configuration package cautions and license checks.
+- [Eric Wauters (waldo)](https://waldo.be/2026/02/24/troubleshooting-series-ep5-telemetry/): Telemetry as the evidence for online troubleshooting, and Fabric mirroring for reporting.
+- [Dmitry Katson](https://katson.com/spec-driven-development-the-way-to-build-apps-with-agents/) (MVP): Spec first development with coding agents.
+- [AL-Go for GitHub](https://github.com/microsoft/AL-Go) (Microsoft): AL-Go-PTE and AL-Go-AppSource templates, continuous deployment to sandboxes and manual deployment to production.
+
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+<!-- /community:plugin -->
+
 ## What makes it different
 
 - **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and a date.
