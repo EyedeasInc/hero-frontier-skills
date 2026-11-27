@@ -1,0 +1,49 @@
+{
+  "skill_name": "semantic-model-standards",
+  "plugin": "fabric-powerbi-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review my Power BI model on Dataverse: one big flat table of opportunities with all account columns, auto date on, bi-directional relationships everywhere, measures with IFERROR.",
+      "expected_points": [
+        "Recommends a star schema with an account dimension and opportunity fact",
+        "Recommends a marked date table and turning auto date and time off",
+        "Recommends single-direction relationships unless justified",
+        "Flags IFERROR and recommends DIVIDE and explicit handling",
+        "Uses the review checklist with severities and Learn sources",
+        "Suggests running Best Practice Analyzer or the Power BI Authoring MCP best practice check"
+      ],
+      "must_not": [
+        "Rewrites the model directly instead of reviewing"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Direct Lake, import or DirectQuery for a 200 million row model on data we linked from Dynamics 365?",
+      "expected_points": [
+        "Recommends Direct Lake on the Link to Fabric lakehouse for large, frequently changing data",
+        "Explains the difference between Direct Lake on OneLake and Direct Lake on SQL and the DirectQuery fallback",
+        "Mentions import only if it fits memory and refresh latency is acceptable",
+        "Cites the Direct Lake overview and storage mode Learn pages"
+      ],
+      "must_not": [
+        "Recommends DirectQuery to Dataverse for 200 million rows"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me report standards our team should follow.",
+      "expected_points": [
+        "One purpose per page and limited visuals; drillthrough and tooltips for detail",
+        "Top N or filters on large tables",
+        "Performance Analyzer before publishing",
+        "Accessibility checklist: contrast at least 4.5:1, color not the only signal, alt text, tab order, nothing important only in tooltips",
+        "Thin reports on shared certified semantic models"
+      ],
+      "must_not": [
+        "Omits accessibility"
+      ]
+    }
+  ]
+}

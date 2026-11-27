@@ -1,0 +1,49 @@
+{
+  "skill_name": "capacity-licensing",
+  "plugin": "fabric-powerbi-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 12 report creators and 400 viewers, all internal. Should we buy Pro for everyone or a Fabric capacity?",
+      "expected_points": [
+        "Explains creators need Pro or PPU on any capacity",
+        "Explains viewers need Pro or PPU below F64, and free viewers with the Viewer role can view on F64 or larger",
+        "Separates sizing (compute need) from licensing (viewer threshold)",
+        "Asks for quoted Pro and F SKU prices because Learn does not publish them",
+        "Runs or describes compare_licensing.py",
+        "Recommends measuring load with the SKU Estimator, a trial and the Capacity Metrics app"
+      ],
+      "must_not": [
+        "Quotes Pro or F SKU prices from memory",
+        "Says PPU provides a Fabric capacity"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We bought PPU for 60 analysts. Can we now use lakehouses and Link to Fabric?",
+      "expected_points": [
+        "PPU does not provision a Fabric capacity",
+        "Lakehouses, warehouses, notebooks and Link to Fabric need an F SKU or a trial capacity",
+        "Cites the Fabric licenses Learn page"
+      ],
+      "must_not": [
+        "Says PPU is enough for Fabric items"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our F32 is throttling every morning at 9. Just upgrade?",
+      "expected_points": [
+        "Recommends reading the Capacity Metrics app to find top consumers and throttling events first",
+        "Explains smoothing (interactive over at least five minutes, background over 24 hours)",
+        "Considers optimizing the heavy items, moving workloads, or a separate capacity before doubling the SKU",
+        "Mentions surge protection and notifications as guardrails",
+        "Notes scaling doubles the SKU"
+      ],
+      "must_not": [
+        "Recommends upgrading without looking at usage data"
+      ]
+    }
+  ]
+}

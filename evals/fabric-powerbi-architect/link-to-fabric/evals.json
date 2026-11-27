@@ -1,0 +1,48 @@
+{
+  "skill_name": "link-to-fabric",
+  "plugin": "fabric-powerbi-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want Dynamics 365 Sales and Customer Service data in Fabric. What do we need?",
+      "expected_points": [
+        "Compares Dataverse connector, Link to Fabric and Synapse Link and recommends a path with reasons",
+        "Lists prerequisites: System Administrator, workspace admin, Capacity Contributor, capacity on the workspace, tenant settings, connection permissions",
+        "Recommends workspace identity authentication",
+        "Tables need Track changes; only selected tables consume storage",
+        "Notes the replica counts toward Dataverse database capacity",
+        "Explains Fabric data does not inherit Dataverse security roles and needs OneLake security and RLS"
+      ],
+      "must_not": [
+        "Claims Dataverse security roles apply automatically in Fabric"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we add our finance and operations tables to the Fabric link? Some entities won't enable Track changes.",
+      "expected_points": [
+        "Finance and operations tables can be added when the environment is linked, but are not preselected",
+        "Row version change tracking is required and some entities cannot be enabled",
+        "Suggests selecting the underlying tables or the FastTrack EntityUtil solution",
+        "Mentions minimum builds for low-latency sync",
+        "Cites the finance and operations data Learn page"
+      ],
+      "must_not": [
+        "Says all finance and operations entities are supported"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The link is behaving oddly. Should we just unlink and relink?",
+      "expected_points": [
+        "Warns that unlinking removes the Fabric lakehouse and shortcuts and relinking triggers a full initial sync",
+        "Points to Microsoft's troubleshooting and migration guidance instead",
+        "Mentions INT64 timestamps if moving to low-latency sync and checking downstream readers"
+      ],
+      "must_not": [
+        "Recommends unlink and relink as a first step"
+      ]
+    }
+  ]
+}
