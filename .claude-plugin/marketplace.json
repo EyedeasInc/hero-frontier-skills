@@ -16,6 +16,12 @@
       "category": "architecture"
     },
     {
+      "name": "hypervelocity-engineer",
+      "source": "./plugins/hypervelocity-engineer",
+      "description": "AI-assisted software delivery with GitHub Copilot on the Microsoft stack: readiness assessment with a decision log, Copilot setup and cost from GitHub published prices, repository context, the Research, Plan, Implement, Review workflow with gates, cloud agent guardrails, quality gates, impact measurement and Power Platform code handoff. Installs alongside Microsoft's HVE Core.",
+      "category": "architecture"
+    },
+    {
       "name": "power-platform-architect",
       "source": "./plugins/power-platform-architect",
       "description": "Power Platform solution architect: assessment interview with a decision log, component selection, licensing and capacity estimates from Microsoft list prices, environment strategy, ALM, DLP and governance, ADRs, and build handoff to Microsoft's official plugins.",

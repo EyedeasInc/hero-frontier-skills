@@ -15,6 +15,7 @@ Cross-stack transformation work for executive and delivery leaders.
 | Plugin | What it does | Builds on |
 |---|---|---|
 | [frontier-engineer](plugins/frontier-engineer) | For executive teams: a requirements interview that never invents answers, a map of what you already license, solution options across Microsoft 365 and Copilot, Dynamics 365 including Business Central, Power Platform, Azure, Microsoft Foundry and Fabric, licensing per option, architecture validation and a board-ready brief. | Microsoft's `azure-skills`, `work-iq`, `agent365-skills` and `skills-for-fabric` plugins, Dynamics 365, Fabric, Foundry and Microsoft Learn MCP servers, and the Hero product architects |
+| [hypervelocity-engineer](plugins/hypervelocity-engineer) | For delivery teams: AI-assisted software delivery with GitHub Copilot. A readiness assessment with a decision log that never guesses, Copilot plans and AI credit estimates from GitHub published prices, policies, content exclusion and MCP allowlists, repository context, the Research, Plan, Implement, Review workflow with human gates, cloud agent guardrails, quality gates, impact measurement without vanity metrics, and code handoff for Power Apps code apps, PCF and Dataverse plug-ins. | Microsoft's open source HVE Core, the `code-apps-preview`, `pcf`, `model-apps`, `canvas-apps` and `dataverse` plugins, GitHub Docs, the Microsoft Learn, GitHub and Dataverse MCP servers |
 
 ### Platform architects
 
