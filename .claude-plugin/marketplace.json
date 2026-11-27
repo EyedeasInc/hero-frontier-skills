@@ -32,6 +32,18 @@
       "source": "./plugins/fabric-powerbi-architect",
       "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and Power BI licensing, Link to Fabric for Dataverse and Dynamics 365, and semantic model and report standards. A thin layer over Microsoft's skills-for-fabric plugins and Fabric and Power BI MCP servers.",
       "category": "architecture"
+    },
+    {
+      "name": "d365-field-service-architect",
+      "source": "./plugins/d365-field-service-architect",
+      "description": "Dynamics 365 Field Service architect: assessment interview with a decision log, solution fit across work orders, scheduling, Resource Scheduling Optimization, the mobile app, inventory, assets and IoT, Copilot and agents, licensing estimates from Microsoft published prices with quotes asked for everywhere else, mobile offline strategy, integration with Project Operations, Finance and Supply Chain Management and Business Central, ADRs and build handoff.",
+      "category": "architecture"
+    },
+    {
+      "name": "d365-project-operations-architect",
+      "source": "./plugins/d365-project-operations-architect",
+      "description": "Dynamics 365 Project Operations architect: assessment interview with a decision log, deployment fit (Core, integrated with ERP, manufacturing and the modern architecture, Business Central, Planner premium), licensing estimates from Microsoft published prices with quotes asked for everywhere else, quote to cash design, resource management, ADRs and build handoff.",
+      "category": "architecture"
     }
   ]
 }

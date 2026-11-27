@@ -48,6 +48,30 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "d365-field-service-architect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/d365-field-service-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "d365-project-operations-architect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/d365-project-operations-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }
