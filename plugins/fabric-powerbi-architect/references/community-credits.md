@@ -4,11 +4,11 @@ This plugin follows the repository [knowledge policy](../../../KNOWLEDGE_POLICY.
 
 ## Community and open source
 
-| Author | What we drew on | Source | License | Checked |
-|---|---|---|---|---|
-| Michael Kovalsky and contributors (Microsoft Analysis Services repository) | The categories and intent of the Best Practice Analyzer rules (performance, DAX expressions, error prevention, maintenance, naming, formatting), paraphrased into `semantic-model-standards` and its review checklist. Rule text is not copied. | [microsoft/Analysis-Services BestPracticeRules](https://github.com/microsoft/Analysis-Services/tree/master/BestPracticeRules), last updated January 21, 2026 | MIT | 2026-11-27 |
-| Tabular Editor | The Best Practice Analyzer tool and its official rule collection, linked as further reading only; no license is declared on the repository, so nothing from it is reproduced. | [TabularEditor/BestPracticeRules](https://github.com/TabularEditor/BestPracticeRules) | Not stated (linked only) | 2026-11-27 |
-| Microsoft Dynamics 365 FastTrack team | The EntityUtil solution for shaping finance and operations entities from tables when change tracking cannot be enabled, referenced in `link-to-fabric`. | [Dynamics-365-FastTrack-Implementation-Assets](https://github.com/microsoft/Dynamics-365-FastTrack-Implementation-Assets/tree/master/Administration/Analytics/DataverseLink/DataIntegration/EntityUtil) | MIT | 2026-11-27 |
+| Name | Type | Status | What we drew on | Source | License | Checked |
+|---|---|---|---|---|---|---|
+| Analysis Services Best Practice Rules (Michael Kovalsky and contributors) | Project | Microsoft | The categories and intent of the Best Practice Analyzer rules (performance, DAX expressions, error prevention, maintenance, naming, formatting), paraphrased into `semantic-model-standards` and its review checklist. Rule text is not copied. | [microsoft/Analysis-Services BestPracticeRules](https://github.com/microsoft/Analysis-Services/tree/master/BestPracticeRules), last updated January 21, 2026 | MIT | 2026-11-27 |
+| Tabular Editor | Project |  | The Best Practice Analyzer tool and its official rule collection, linked as further reading only; no license is declared on the repository, so nothing from it is reproduced. | [TabularEditor/BestPracticeRules](https://github.com/TabularEditor/BestPracticeRules) | Not stated (linked only) | 2026-11-27 |
+| Dynamics 365 FastTrack Implementation Assets | Project | Microsoft Dynamics 365 FastTrack team | The EntityUtil solution for shaping finance and operations entities from tables when change tracking cannot be enabled, referenced in `link-to-fabric`. | [Dynamics-365-FastTrack-Implementation-Assets](https://github.com/microsoft/Dynamics-365-FastTrack-Implementation-Assets/tree/master/Administration/Analytics/DataverseLink/DataIntegration/EntityUtil) | MIT | 2026-11-27 |
 
 ## Microsoft official plugins and MCP servers (the base layer)
 

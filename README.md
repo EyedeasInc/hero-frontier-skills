@@ -80,6 +80,14 @@ Add the marketplace in `settings.json`, then install from the Extensions view (`
 2. **Community specialists add depth.** Techniques from MVPs and practitioners are paraphrased, never copied, and every plugin keeps a credits file that names each author and links to their work.
 3. **Sources that forbid commercial reuse are left out.** See [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md).
 
+## Community
+
+Thank you to the MVPs, practitioners, teams and open source maintainers whose public work these plugins build on. [COMMUNITY.md](COMMUNITY.md) lists every one of them, with links to their work and the plugins that draw on it.
+
+<!-- community:top -->
+Credited across the most plugins: Mamdouh Ibrahim (14 plugins), Elliot Margot (4 plugins), Tim Leung (2 plugins) and Tomas Prokop (2 plugins).
+<!-- /community:top -->
+
 ## Contributing
 
 Specialists, corrections and new patterns are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).

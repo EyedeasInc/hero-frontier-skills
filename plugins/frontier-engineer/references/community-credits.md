@@ -4,12 +4,12 @@ This plugin follows the repository [knowledge policy](../../../KNOWLEDGE_POLICY.
 
 ## Community authors and open source
 
-| Author | What we drew on | Source | License | Checked |
-|---|---|---|---|---|
-| Mamdouh Ibrahim | The interview and decision log discipline used by `assess-requirements`: a few questions per section, probe the constraint, propose options, record every statement as a decision, assumption, constraint or open item with a named owner, never invent answers, and flag load-bearing decisions. | [`d365-solution-blueprint` skill](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint), github/awesome-copilot, August 14, 2026 | MIT | 2026-11-27 |
-| Microsoft (open source framework) | Naming the kind of AI problem first (AI for people's own work, AI in what the organization delivers, AI for building software); deciding in the order outcomes, behaviors, platforms; and asking about lifecycle stage, migration deadlines and governance path for each product. Used in `select-solution` and `references/decision-trees.md`. | [Microsoft AI Decision Framework](https://github.com/microsoft/Microsoft-AI-Decision-Framework) | MIT | 2026-11-27 |
-| Elliot Margot | Choosing between Agent Builder, Copilot Studio and Microsoft Foundry by builder, channel, logic, support model and growth path. | ["Agent Builder, Copilot Studio, or Azure AI Foundry: How We Decide for Every Client"](https://pnp.github.io/blog/post/copilot-studio-vs-agent-builder-vs-foundry/), Microsoft 365 and Power Platform Community blog, May 21, 2026 | No license stated (paraphrased, linked) | 2026-11-27 |
-| Zero to Hero Academy | Executive brief structure and the habit of pricing every option, not only the recommended one. | [fromzerotoheroes.com](https://fromzerotoheroes.com) | MIT (this repository) | 2026-11-27 |
+| Name | Type | Status | What we drew on | Source | License | Checked |
+|---|---|---|---|---|---|---|
+| Mamdouh Ibrahim | Person |  | The interview and decision log discipline used by `assess-requirements`: a few questions per section, probe the constraint, propose options, record every statement as a decision, assumption, constraint or open item with a named owner, never invent answers, and flag load-bearing decisions. | [`d365-solution-blueprint` skill](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint), github/awesome-copilot, August 14, 2026 | MIT | 2026-11-27 |
+| Microsoft AI Decision Framework | Project | Microsoft | Naming the kind of AI problem first (AI for people's own work, AI in what the organization delivers, AI for building software); deciding in the order outcomes, behaviors, platforms; and asking about lifecycle stage, migration deadlines and governance path for each product. Used in `select-solution` and `references/decision-trees.md`. | [Microsoft AI Decision Framework](https://github.com/microsoft/Microsoft-AI-Decision-Framework) | MIT | 2026-11-27 |
+| Elliot Margot | Person |  | Choosing between Agent Builder, Copilot Studio and Microsoft Foundry by builder, channel, logic, support model and growth path. | ["Agent Builder, Copilot Studio, or Azure AI Foundry: How We Decide for Every Client"](https://pnp.github.io/blog/post/copilot-studio-vs-agent-builder-vs-foundry/), Microsoft 365 and Power Platform Community blog, May 21, 2026 | No license stated (paraphrased, linked) | 2026-11-27 |
+| Zero to Hero Academy | Maintainer |  | Executive brief structure and the habit of pricing every option, not only the recommended one. | [fromzerotoheroes.com](https://fromzerotoheroes.com) | MIT (this repository) | 2026-11-27 |
 
 ## Microsoft official plugins and MCP servers (the base layer)
 

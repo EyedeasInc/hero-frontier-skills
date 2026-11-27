@@ -19,6 +19,12 @@ Thanks for helping. Hero Skills improves when practitioners share what they have
    node scripts/validate.mjs
    ```
 
+5. If you add or change a credit, keep the credits table columns as `Name | Type | Status | What we drew on | Source | License | Checked` (Type is Person, Team, Organization, Project or Maintainer; Status holds only MVP or employer details the source states), then regenerate the community page:
+
+   ```bash
+   node scripts/community.mjs
+   ```
+
 ## Running the evals
 
 Every skill has graded test prompts in `evals/<plugin>/<skill>/evals.json`. The runner turns them into cases for Claude Code's built-in `claude plugin eval` (one LLM grader per expected point, one for the `must_not` list) and runs them against the plugin:
