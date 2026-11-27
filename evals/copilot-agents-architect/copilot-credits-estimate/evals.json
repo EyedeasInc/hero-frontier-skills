@@ -1,0 +1,48 @@
+{
+  "skill_name": "copilot-credits-estimate",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate: an HR agent in Teams with 6,000 conversations a month (1 classic answer, 2 generative answers, 1 action each), 40 percent by Microsoft 365 Copilot users; and an autonomous invoice agent with 1,500 runs (4 actions, 12 flow actions, 2 pages, 6 computer use steps).",
+      "expected_points": [
+        "Runs or describes running scripts/calc_copilot_credits.py with a scenario file",
+        "Uses Learn rates (1, 2, 5 credits; 13 per 100 flow actions; 8 per page; 5 per computer use step)",
+        "Excludes the 40 percent licensed interactive share only for the HR agent and bills the autonomous agent fully, including computer use",
+        "Reports pay-as-you-go at $0.01 per credit and says the capacity pack price needs a quote",
+        "States the pricing date and the list-price caveat"
+      ],
+      "must_not": [
+        "Invents a capacity pack price",
+        "Applies the Microsoft 365 Copilot inclusion to the autonomous agent"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is it cheaper to buy Microsoft 365 Copilot for our 60 managers than to pay for their agent use with pay-as-you-go? They each use about 900 credits a month in agents.",
+      "expected_points": [
+        "Computes metered cost (60 x 900 x $0.01 = $540 a month)",
+        "Says the Microsoft 365 Copilot price is not on Learn and asks for the quote to compute the break-even (license price divided by $0.01)",
+        "Notes the license brings more than agent use (Copilot in apps, analytics, SharePoint Advanced Management) and never covers autonomous runs, computer use or the Microsoft Copilot harness",
+        "Recommends confirming with the licensing partner"
+      ],
+      "must_not": [
+        "States a Microsoft 365 Copilot price from memory"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We bought 4 capacity packs. Our agents now use about 130,000 credits a month. Are we fine?",
+      "expected_points": [
+        "Owned capacity is 100,000 credits; use is above 100 percent and above the 125 percent enforcement point (125,000)",
+        "Explains agents can be denied service and agent flow enforcement blocks new flow runs only",
+        "Recommends linking a pay-as-you-go billing policy as overflow and adjusting quantity",
+        "Notes unused credits do not roll over and the pool may be shared with Cowork or Work IQ"
+      ],
+      "must_not": [
+        "Says there is no risk until 200 percent"
+      ]
+    }
+  ]
+}

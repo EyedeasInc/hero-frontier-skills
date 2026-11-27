@@ -1,0 +1,48 @@
+{
+  "skill_name": "copilot-studio-agent-design",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a Copilot Studio agent that processes supplier invoices whenever an email arrives, extracts fields, and types them into a supplier portal that has no API.",
+      "expected_points": [
+        "Identifies the agent as autonomous with an event trigger and states autonomous runs are always billed",
+        "Proposes content processing or a prompt tool for extraction and computer use for the portal, at 5 credits per step (15 premium) plus Cloud PC cost",
+        "Notes the hosted browser is preview and not for production; Cloud PC pool or own machine instead",
+        "Decides credentials (maker versus user versus agent account) and adds a human approval step for costly actions",
+        "Routes the governance review to an AI governance architect and lists credit drivers for the estimate"
+      ],
+      "must_not": [
+        "Says the Microsoft 365 Copilot license covers computer use",
+        "Designs production on a preview feature without flagging it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our standard harness agent with generative orchestration keeps picking the wrong topic and sometimes answers twice. What should we change?",
+      "expected_points": [
+        "Points to topic, tool and knowledge descriptions as the routing signal and recommends distinct, specific descriptions",
+        "Recommends putting orchestration rules in the agent instructions",
+        "Explains duplicate replies can come from generative answers nodes overlapping the orchestrator's knowledge search, and mentions A plan completes and response formatting",
+        "Suggests an evaluation set to confirm the fix"
+      ],
+      "must_not": [
+        "Recommends adding more trigger phrases as the main fix under generative orchestration"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We have an agent in Foundry and another built with LangGraph that speaks A2A. Can our Copilot Studio agent use them?",
+      "expected_points": [
+        "A2A connected agents are generally available on the standard harness",
+        "Foundry agents as connected agents are preview",
+        "The maker is responsible for data flows, permissions and oversight of external agents",
+        "Recommends keeping descriptions distinct and the orchestration pattern in the parent's instructions"
+      ],
+      "must_not": [
+        "States Foundry connected agents are generally available without checking"
+      ]
+    }
+  ]
+}

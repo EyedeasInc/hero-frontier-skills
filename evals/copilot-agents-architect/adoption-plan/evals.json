@@ -1,0 +1,35 @@
+{
+  "skill_name": "adoption-plan",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We just bought Microsoft 365 Copilot for 1,000 people. Write our adoption plan.",
+      "expected_points": [
+        "Starts from business outcomes with baselines, not license counts",
+        "Covers readiness including data and oversharing, citing Microsoft's adoption guidance and SharePoint Advanced Management and Purview",
+        "Names sponsor and AI council roles, scenarios from the Scenario Library, a pilot and a champions program with protected time",
+        "Measurement with Copilot Analytics (Copilot Dashboard, admin center reports) and a feedback loop",
+        "Gives a 30, 60, 90 day plan with owners"
+      ],
+      "must_not": [
+        "Defines success as the number of licenses assigned or prompts sent",
+        "Invents adoption statistics"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our new Copilot Studio agent launched a month ago and almost nobody uses it. What do we do?",
+      "expected_points": [
+        "Asks for or checks Copilot Studio Analytics and the feedback backlog before concluding",
+        "Checks discoverability (Agent Store, deployment, announcement) and whether users can use it given their licenses",
+        "Recommends champions, scenario-based enablement and fixing low-rated answers with content owners",
+        "Ties the next steps to a business outcome measure"
+      ],
+      "must_not": [
+        "Recommends rebuilding the agent on another platform without evidence"
+      ]
+    }
+  ]
+}

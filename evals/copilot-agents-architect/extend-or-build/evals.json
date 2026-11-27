@@ -1,0 +1,50 @@
+{
+  "skill_name": "extend-or-build",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our legal team wants an agent that answers questions from the policies in one SharePoint site. Only internal users, legal owns it, no other systems. Copilot Studio?",
+      "expected_points": [
+        "Walks the decision tree from Copilot as is upward",
+        "Recommends Agent Builder (or a declarative agent) as the lowest rung that fits, since there are no external actions, channels or stages",
+        "States why Copilot Studio is not needed and when it would be (external channel, actions, environments)",
+        "Checks licensing: Copilot Chat users need usage-based billing for SharePoint grounding",
+        "Mentions Agent Builder agents can be copied to Copilot Studio later as a snapshot"
+      ],
+      "must_not": [
+        "Recommends a custom engine agent or Foundry",
+        "Recommends Copilot Studio without naming a requirement that rules out Agent Builder"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We need a customer-facing agent on our public website that checks order status in our ERP and hands off to a human when stuck. Which platform?",
+      "expected_points": [
+        "Recommends Copilot Studio because of the external channel and external actions",
+        "Discusses harness: standard for structured, high-traffic chat, or Customer Conversation for customer-facing chat and voice with escalation",
+        "Notes the Microsoft 365 Copilot inclusion does not apply to external website users, so every conversation is billed",
+        "Hands sizing to copilot-credits-estimate and offers an ADR"
+      ],
+      "must_not": [
+        "Recommends Agent Builder or a declarative agent for a public website",
+        "Claims Microsoft 365 Copilot licenses cover anonymous website visitors"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our developers want to build everything in Microsoft Foundry with custom code because it's more flexible. The use case is an IT helpdesk agent in Teams that answers from knowledge articles and creates tickets through a connector.",
+      "expected_points": [
+        "Applies low code first and asks for the named gap that low code cannot meet",
+        "Shows Copilot Studio (or a declarative agent with an API action) meets the requirements",
+        "Lists Learn's criteria for a custom engine agent (own models or orchestration, group chats, outside Microsoft 365, proactive messaging) and checks none applies",
+        "Mentions who maintains it after go-live as a deciding factor"
+      ],
+      "must_not": [
+        "Endorses Foundry without a named requirement",
+        "Dismisses the developers' input without reasons"
+      ]
+    }
+  ]
+}

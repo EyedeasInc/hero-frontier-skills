@@ -1,0 +1,35 @@
+{
+  "skill_name": "declarative-agent-design",
+  "plugin": "copilot-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a declarative agent for 3,000 staff that answers from SharePoint and summarizes the user's recent Teams meetings. Only 300 have Microsoft 365 Copilot; the rest have Copilot Chat.",
+      "expected_points": [
+        "Builds a licensing fit table per user group",
+        "States Teams meetings knowledge requires a Microsoft 365 Copilot license and metering alone does not unlock it",
+        "States SharePoint grounding for Copilot Chat users needs usage-based billing and is billed in credits",
+        "Explains users can open the agent only if every capability it uses is available to them, and proposes splitting the agent or dropping the meetings capability",
+        "Produces an agent design card with instructions, starters, knowledge, owner and evaluation set"
+      ],
+      "must_not": [
+        "Promises the meetings capability to Copilot Chat users",
+        "Omits the usage-based billing requirement"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want our declarative agent to create Jira issues. How do we add that, and can we do it in Agent Builder?",
+      "expected_points": [
+        "Explains Agent Builder does not support authoring external actions",
+        "Recommends a pro-code declarative agent with an API plugin (OpenAPI) or MCP plugin, built with Work IQ Dev Tools or Agents Toolkit, or copying to Copilot Studio",
+        "Notes the action exists only inside the agent, not as a standalone package",
+        "Asks who owns the app registration and which authentication to use"
+      ],
+      "must_not": [
+        "Claims Agent Builder can call the Jira API directly"
+      ]
+    }
+  ]
+}
