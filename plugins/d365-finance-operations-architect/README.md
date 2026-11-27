@@ -24,7 +24,7 @@ AI skills that help you decide what to implement on Dynamics 365 Finance, Supply
 | `/data-migration` | Configuration versus migrated data, history, DMF tooling and performance, rehearsals, cutover and AX 2012 upgrade. |
 | `/copilot-and-agents` | Copilot features, prebuilt agents, custom agents on the Dynamics 365 ERP MCP server, identities and roles, and Copilot Credit cost by client. |
 | `/architecture-decision-record` | Numbered ADRs for the load-bearing ERP decisions with Microsoft Learn sources. |
-| `/build-handoff` | Build order and briefs for Microsoft's tooling, and which tasks stay with admins or the partner. |
+| `/build-handoff` | Build order and briefs for Microsoft's tooling, and which tasks stay with admins or the partner, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `architecture-reviewer` (read-only second opinion on a design) and `licensing-analyst` (calculator plus licensing rule checks).
 

@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Customer Service or Contact Center design into build and configuration briefs: what Microsoft's official plugins build (dataverse for the solution, columns and security roles; model-apps for custom apps and pages; power-automate for SLA actions and integration flows; power-pages for the support site; copilot-studio for self service agents), what is configured in Copilot Service admin center or the Azure portal (channels, workstreams, queues, SLAs, entitlements, knowledge settings, Copilot and agents, telephony), the order to do it in, and what each brief must contain. Does not build anything itself. WHEN: hand off to build, which Microsoft plugin builds this, start configuring Customer Service, build plan, implementation order, create build briefs, support portal handoff, what do I run next."
+description: "Turn an agreed Customer Service or Contact Center design into build and configuration briefs: what Microsoft's official plugins build (dataverse for the solution, columns and security roles; model-apps for custom apps and pages; power-automate for SLA actions and integration flows; power-pages for the support site; copilot-studio for self service agents), what is configured in Copilot Service admin center or the Azure portal (channels, workstreams, queues, SLAs, entitlements, knowledge settings, Copilot and agents, telephony), the order to do it in, and what each brief must contain. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off to build, which Microsoft plugin builds this, start configuring Customer Service, build plan, implementation order, create build briefs, support portal handoff, what do I run next."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -32,10 +32,20 @@ Check that the design is ready. If any answer is no, stop and say what is missin
 6. **Routing.** Enable unified routing if needed, users as bookable resources, skills, capacity profiles, queues, workstreams, classification and route-to-queue rules, operating hours, overflow, fallback queues (Copilot Service admin center).
 7. **Representative experience.** Copilot Service workspace, experience profiles, productivity pane, session templates, Copilot features (Power Platform admin center and Copilot Service admin center). Custom pages or apps beside it (`model-apps`).
 8. **Self service and agents.** Copilot Studio agents with handoff (`copilot-studio`), Customer Service agents (Copilot Service admin center), billing linked to the environment.
-9. **Support site.** Power Pages from the customer self-service template or a code site: case submission and status, knowledge base, sign-in, chat widget or site agent (`power-pages`: `/create-site`, `/setup-auth`, `/setup-datamodel`, `/security-review`, `/deploy-site`; licensing with `pp-licensing` in `powerpages-non-spa-site`).
+9. **Support site.** Power Pages from the customer self-service template or a code site: case submission and status, knowledge base, sign-in, chat widget or site agent (`power-pages`: `/create-site`, `/setup-auth`, `/setup-datamodel`, `/security-review`, `/deploy-site`; licensing with `pp-licensing` in `power-pages-architect`).
 10. **Integration.** ERP, order and identity integrations (`power-automate` or the integration platform the customer uses).
 11. **Reporting.** Hand Power BI and Fabric work to the `fabric-powerbi-architect` plugin.
 12. **ALM.** Move solutions and routing configuration between environments with the migration steps Learn documents (`alm-strategy` in `power-platform-architect`).
+
+## Builds in code
+
+When a component is built in code (Dataverse plug-ins, PCF controls in the representative workspace, Power Apps code apps, an SPA code support site, Azure Functions for integrations), Microsoft's plugins still build it (`dataverse`, `pcf`, `code-apps-preview`), and `hypervelocity-engineer` runs the delivery workflow around it: `power-platform-code-handoff` turns each brief into agent ready issues and a Research, Plan, Implement, Review task with human gates and quality gates. Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond the prebuilt Customer Service agents (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each brief contains
 

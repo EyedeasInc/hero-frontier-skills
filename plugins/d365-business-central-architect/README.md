@@ -23,7 +23,7 @@ AI skills that help you decide whether Business Central online fits, what it wil
 | `/data-migration` | Supported paths from Business Central on-premises, GP, SL, NAV, QuickBooks and other systems; scope and history; rehearsals, reconciliation and cut-over. |
 | `/copilot-and-agents` | Included Copilot features versus billable agents (Sales Order, Payables, Expense), credit estimates, billing setup, permissions and review, MCP server and custom agents. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
-| `/build-handoff` | Build order, work packages and briefs for the partner and Microsoft's tools. |
+| `/build-handoff` | Build order, work packages and briefs for the partner and Microsoft's tools, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `architecture-reviewer` (read-only second opinion on a design) and `licensing-analyst` (calculator plus licensing rule checks, and CSP quote comparison).
 

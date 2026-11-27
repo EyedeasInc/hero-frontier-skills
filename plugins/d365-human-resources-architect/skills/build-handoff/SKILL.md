@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Dynamics 365 Human Resources design into build briefs: configuration briefs for the implementation team (Feature management, parameters, organization, leave, compensation, benefits, workflows, security roles), extension briefs for Microsoft's official plugins (dataverse for virtual tables, security and X++ through erp-xpp, model-apps, canvas-apps, power-automate, power-pages, copilot-studio) and the Dynamics 365 ERP MCP server, and a shared decision brief for the Finance and Operations architect covering environment topology, LCS project, legal entities, financial dimensions, payroll journals, One Version cadence and X++ ALM. Sets the build order and acceptance checks. Does not build anything itself. WHEN: hand off the HR design, HR build plan, which plugin builds the HR extension, implementation order for Human Resources, configuration brief, hand off to the Finance and Operations architect, shared infrastructure decisions with Finance, what do I run next."
+description: "Turn an agreed Dynamics 365 Human Resources design into build briefs: configuration briefs for the implementation team (Feature management, parameters, organization, leave, compensation, benefits, workflows, security roles), extension briefs for Microsoft's official plugins (dataverse for virtual tables, security and X++ through erp-xpp, model-apps, canvas-apps, power-automate, power-pages, copilot-studio) and the Dynamics 365 ERP MCP server, and a shared decision brief for the Finance and Operations architect covering environment topology, LCS project, legal entities, financial dimensions, payroll journals, One Version cadence and X++ ALM. Sets the build order and acceptance checks. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off the HR design, HR build plan, which plugin builds the HR extension, implementation order for Human Resources, configuration brief, hand off to the Finance and Operations architect, shared infrastructure decisions with Finance, what do I run next."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -47,6 +47,16 @@ If the `d365-finance-operations-architect` plugin from this marketplace is insta
 6. **Extensions:** virtual tables and Dataverse security (`dataverse`), apps (`model-apps`, `canvas-apps`), flows (`power-automate`), careers site and other sites (`power-pages`, then its `/security-review`), agents (`copilot-studio`; ERP MCP server with the **System agent** role plus least privilege roles), X++ only where Power Platform cannot meet the need (`erp-xpp`).
 7. **Data migration** with synthetic or masked data in sandboxes first.
 8. **Reporting:** hand to `fabric-powerbi-architect`.
+
+## Builds in code
+
+When a component is built in code (X++ extension models with `erp-xpp`, Dataverse plug-ins, PCF controls, payroll integration code on Azure), Microsoft's plugins still build it, and `hypervelocity-engineer` runs the delivery workflow around it: repository context, a Research, Plan, Implement, Review task with human gates and quality gates (`power-platform-code-handoff` for the Dataverse pieces). Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond Copilot in Human Resources (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each brief contains
 

@@ -14,6 +14,10 @@ Which Microsoft tool, plugin or service does the hands-on work for each decision
 | Dataverse, virtual tables, Dynamics 365 Sales side | Microsoft's `dataverse` plugin (`microsoft/Dataverse-skills`) | Business Central Virtual Table app from Marketplace. |
 | Data migration | [Cloud migration](https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/migrate-data) in Business Central, configuration packages, QuickBooks migration extensions | See `skills/data-migration`. |
 | Analytics | Business Central Power BI apps, [Fabric data mirroring](https://learn.microsoft.com/dynamics365/business-central/admin-fabric) | Fabric capacity and Power BI licensing: `fabric-powerbi-architect` plugin in this marketplace. |
+| Delivery workflow when a component is built in code (AL extensions, API pages, Azure integration code) | `hypervelocity-engineer` (this marketplace), alongside the Microsoft tool that builds it | Start with `research-plan-implement`, `quality-gates`. |
+| Copilot Studio or Microsoft 365 Copilot agent design beyond the prebuilt agents, Copilot Credits, agent ALM | `copilot-agents-architect` (this marketplace) | Start with `extend-or-build`, `copilot-studio-agent-design`. |
+| Pro-code agents on Microsoft Foundry over this product's data | `foundry-agents-architect` (this marketplace) | Start with `assessment-interview`, `agent-design`. |
+| Agent governance, agent identity, Purview data security, responsible AI review | `ai-governance-architect` (this marketplace) | Start with `governance-assessment`, `responsible-ai-review`. |
 | Grounding | [Microsoft Learn MCP server](https://learn.microsoft.com/api/mcp) | `microsoft_docs_search`, `microsoft_docs_fetch`. |
 
 Install the Microsoft plugins you need alongside this one:

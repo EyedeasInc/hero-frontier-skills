@@ -22,13 +22,13 @@ AI skills that help you decide how to deliver customer service on Dynamics 365, 
 | `/case-and-knowledge-design` | Case types and lifecycle, enhanced SLAs, entitlements, knowledge lifecycle and publishing. |
 | `/copilot-and-agents` | Copilot for representatives, Customer Service agents, self service with Copilot Studio or the Customer Assist Agent, handoff, MCP access, governance and billing. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and sources. |
-| `/build-handoff` | Build order and briefs for Microsoft's plugins and for admin center configuration. |
+| `/build-handoff` | Build order and briefs for Microsoft's plugins and for admin center configuration, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `architecture-reviewer` (read-only second opinion on a design) and `licensing-analyst` (calculator plus licensing rule checks).
 
 ## Builds on
 
-Microsoft's official plugins and MCP servers, with the versions this plugin was tested against, are listed in [upstream.json](upstream.json): `dataverse`, `model-apps`, `power-automate`, `power-pages`, `copilot-studio`, `mcs-assistant`, the Microsoft Learn MCP server and the Dynamics 365 CX MCP Server - Service. It also works with `power-platform-architect` and `powerpages-non-spa-site` from this marketplace.
+Microsoft's official plugins and MCP servers, with the versions this plugin was tested against, are listed in [upstream.json](upstream.json): `dataverse`, `model-apps`, `power-automate`, `power-pages`, `copilot-studio`, `mcs-assistant`, the Microsoft Learn MCP server and the Dynamics 365 CX MCP Server - Service. It also works with `power-platform-architect` and `power-pages-architect` from this marketplace.
 
 ```text
 /plugin marketplace add microsoft/power-platform-skills

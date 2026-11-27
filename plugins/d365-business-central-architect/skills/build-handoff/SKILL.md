@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Dynamics 365 Business Central design into work packages and briefs for the people and Microsoft tools that build it: tenant and environment setup in the Business Central admin center, configuration, AppSource app installs, AL per-tenant extensions with AL-Go for GitHub and the AL agent tools, integrations through APIs, Power Automate, Dataverse and Copilot Studio, data migration rehearsals, agents and their billing, reporting, and the update calendar. Gives the build order, what each brief must contain, and the readiness checks. Does not build anything itself. WHEN: hand off to build, implementation plan for Business Central, build order, write the briefs for the partner, what do we do next, start the Business Central project, work packages, go-live checklist."
+description: "Turn an agreed Dynamics 365 Business Central design into work packages and briefs for the people and Microsoft tools that build it: tenant and environment setup in the Business Central admin center, configuration, AppSource app installs, AL per-tenant extensions with AL-Go for GitHub and the AL agent tools, integrations through APIs, Power Automate, Dataverse and Copilot Studio, data migration rehearsals, agents and their billing, reporting, and the update calendar. Gives the build order, what each brief must contain, and the readiness checks. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off to build, implementation plan for Business Central, build order, write the briefs for the partner, what do we do next, start the Business Central project, work packages, go-live checklist."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -34,6 +34,16 @@ Check that the design is ready. If any answer is no, stop and say what is missin
 7. **Agents.** Billing model, linked Power Platform environment, mailboxes and permissions, trial mode where offered, review rules.
 8. **Reporting.** Financial reporting, Power BI apps, Fabric mirroring if decided (`fabric-powerbi-architect`).
 9. **Operate.** Update calendar for the next two major updates, preview sandbox testing each March and September, telemetry dashboards, support contacts.
+
+## Builds in code
+
+When a component is built in code (AL per tenant extensions, API pages, Azure integration code), the AL Language extension, the AL MCP server and AL-Go for GitHub still build and ship it, and `hypervelocity-engineer` runs the delivery workflow around it: repository context, a Research, Plan, Implement, Review task with human gates, quality gates and cloud agent guardrails. Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond the prebuilt Business Central agents (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each brief contains
 

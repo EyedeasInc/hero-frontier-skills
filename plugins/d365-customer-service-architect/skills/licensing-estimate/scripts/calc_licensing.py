@@ -230,7 +230,7 @@ def estimate(s, pricing):
             it = item(pricing, "power_pages_payg_anonymous")
             add_line(lines, it["label"], anon * sites, it["price"])
         notes.append("Power Pages is priced here as pay-as-you-go. Compare capacity packs with the pp-licensing "
-                     "skill in the powerpages-non-spa-site plugin before deciding.")
+                     "skill in the power-pages-architect plugin before deciding.")
 
     # 5. Custom Power Apps build comparison.
     comparison = None

@@ -45,7 +45,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.1.1",
       "license": "MIT",
       "usedFor": "Power Platform depth around Business Central: app surface, Power Platform licensing, environments, ALM and data policies (community companion in this marketplace)"
     },
@@ -53,7 +53,7 @@
       "name": "fabric-powerbi-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/fabric-powerbi-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.2.0",
       "license": "MIT",
       "usedFor": "Fabric capacity and Power BI licensing when Business Central data is mirrored to Fabric or reported in Power BI (community companion in this marketplace)"
     },
@@ -61,7 +61,7 @@
       "name": "frontier-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/frontier-engineer",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.2.1",
       "license": "MIT",
       "usedFor": "Executive level option comparison across Dynamics 365, including Finance and Operations, when Business Central is not the right fit (community companion in this marketplace)"
     },
@@ -69,9 +69,41 @@
       "name": "d365-finance-operations-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-finance-operations-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.1.1",
       "license": "MIT",
       "usedFor": "Finance and Operations solution assessment when Business Central is not the right fit (community companion in this marketplace)"
+    },
+    {
+      "name": "hypervelocity-engineer",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/hypervelocity-engineer",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Delivery workflow with GitHub Copilot when the build is in code: AL per tenant extensions, API pages, Azure integration code (community companion in this marketplace)"
+    },
+    {
+      "name": "copilot-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/copilot-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Copilot Studio and Microsoft 365 Copilot agent design beyond the prebuilt agents (community companion in this marketplace)"
+    },
+    {
+      "name": "foundry-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/foundry-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Pro-code agents on Microsoft Foundry over this product's data (community companion in this marketplace)"
+    },
+    {
+      "name": "ai-governance-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/ai-governance-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Agent governance, agent identity, Purview data security and responsible AI review (community companion in this marketplace)"
     }
   ],
   "mcpServers": [

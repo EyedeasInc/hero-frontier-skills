@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Dynamics 365 Sales design into build briefs: which Microsoft official plugin builds each part (dataverse for tables, business units, teams and roles; model-apps for custom model-driven apps and generative pages; power-automate for approval and integration flows; copilot-studio or mcs-assistant for custom agents; the Sales MCP server for agent tools) and a configuration checklist for what only the Sales Hub app and the Power Platform admin center can set (forecasts, sequences, conversation intelligence, Copilot, the Sales Qualification Agent, server-side synchronization, the LinkedIn solution). Gives the build order and acceptance checks. Does not build anything itself. WHEN: hand off to build, start configuring Dynamics 365 Sales, implementation plan for Sales, which Microsoft plugin builds this, build order, configuration checklist, create build briefs, what do I run next."
+description: "Turn an agreed Dynamics 365 Sales design into build briefs: which Microsoft official plugin builds each part (dataverse for tables, business units, teams and roles; model-apps for custom model-driven apps and generative pages; power-automate for approval and integration flows; copilot-studio or mcs-assistant for custom agents; the Sales MCP server for agent tools) and a configuration checklist for what only the Sales Hub app and the Power Platform admin center can set (forecasts, sequences, conversation intelligence, Copilot, the Sales Qualification Agent, server-side synchronization, the LinkedIn solution). Gives the build order and acceptance checks. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off to build, start configuring Dynamics 365 Sales, implementation plan for Sales, which Microsoft plugin builds this, build order, configuration checklist, create build briefs, what do I run next."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -34,6 +34,16 @@ Stop and say what is missing if any answer is no.
 8. **Forecasting:** forecast configurations, then premium forecasting if licensed and data is ready (configuration checklist).
 9. **Copilot and agents:** Copilot in Dynamics 365 Sales or the Sales agent, then the Sales Qualification Agent in research only mode for a pilot group, then custom agents (`copilot-studio` for standard harness agents, `mcs-assistant` for declarative agents that extend the Sales agent, the Sales MCP server for tools).
 10. **Reporting:** hand to `fabric-powerbi-architect`.
+
+## Builds in code
+
+When a component is built in code (Dataverse plug-ins, PCF controls, Power Apps code apps, Azure Functions for integrations), Microsoft's plugins still build it (`dataverse`, `pcf`, `code-apps-preview`), and `hypervelocity-engineer` runs the delivery workflow around it: `power-platform-code-handoff` turns each brief into agent ready issues and a Research, Plan, Implement, Review task with human gates and quality gates. Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond the prebuilt sales agents (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each brief contains
 

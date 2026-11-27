@@ -22,7 +22,7 @@ AI skills that help you decide whether and how to use Dynamics 365 Human Resourc
 | `/payroll-and-integrations` | Third party payroll through the payroll integration API, Finance postings, virtual tables versus dual-write, Project Operations, recruiting and LinkedIn, Teams, agents and the Dynamics 365 ERP MCP server. |
 | `/security-and-privacy` | Data classification, roles and separation of duties, private location security, sensitive data logging, boundary review, data subject requests and retention. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
-| `/build-handoff` | Build order, configuration and extension briefs, and the shared decision brief for the Finance and Operations architect. |
+| `/build-handoff` | Build order, configuration and extension briefs, and the shared decision brief for the Finance and Operations architect, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `hr-architecture-reviewer` (read-only second opinion with a privacy focus) and `hr-licensing-analyst` (calculator plus licensing rule checks).
 

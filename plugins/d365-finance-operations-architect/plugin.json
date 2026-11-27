@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "d365-finance-operations-architect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamics 365 finance and operations solution architect for Finance, Supply Chain Management, Commerce touchpoints and Project Operations integrated with ERP: an assessment interview with a decision log that never invents answers, solution fit (including when Business Central fits better), base and attach licensing with PPR and capacity math, environments and ALM in the Power Platform admin center (LCS transition, unified developer environments, unified packages), extensibility with X++ and Chain of Command, integration patterns, data migration, Copilot, agents and the Dynamics 365 ERP MCP server, ADRs and build handoff to Microsoft's dataverse plugin (erp-xpp, erp-sql). Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

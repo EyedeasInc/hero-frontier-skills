@@ -22,7 +22,7 @@ AI skills that help you decide how to serve a sales organization with Dynamics 3
 | `/integration-patterns` | Server-side synchronization and Outlook, Teams dialer and conversation intelligence, Business Central or dual-write, Customer Insights Journeys and Data, LinkedIn Sales Navigator. |
 | `/copilot-and-agents` | Copilot in Dynamics 365 Sales, the Sales agent, the Sales Qualification and Opportunity agents, the Sales MCP server and custom agents, with prerequisites, consent, credits and a rollout plan. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
-| `/build-handoff` | Build order, briefs for Microsoft's plugins, and configuration checklists for Sales settings. |
+| `/build-handoff` | Build order, briefs for Microsoft's plugins, and configuration checklists for Sales settings, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `architecture-reviewer` (read-only second opinion on a design) and `licensing-analyst` (calculator plus licensing rule checks).
 

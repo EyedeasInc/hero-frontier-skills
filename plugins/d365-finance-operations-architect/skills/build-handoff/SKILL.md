@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed finance and operations architecture into build briefs for Microsoft's official tooling: which skill builds each part (dataverse erp-xpp for X++ models, extensions, data entities, custom services, ICustomAPI AI tools, compile, unified package deploy and DB sync; erp-sql for read-only analysis on a UDE; dv-connect, dv-query, dv-data, dv-admin, dv-solution; the Dynamics 365 ERP MCP server and copilot-studio for agents), what stays a manual admin center or partner task, the build order, what each brief must contain, and the install commands. Does not build anything itself. WHEN: hand off to build, which Microsoft plugin builds this X++, start building the ERP design, build plan, implementation order, write build briefs, what do I run next, install the dataverse plugin for finance and operations."
+description: "Turn an agreed finance and operations architecture into build briefs for Microsoft's official tooling: which skill builds each part (dataverse erp-xpp for X++ models, extensions, data entities, custom services, ICustomAPI AI tools, compile, unified package deploy and DB sync; erp-sql for read-only analysis on a UDE; dv-connect, dv-query, dv-data, dv-admin, dv-solution; the Dynamics 365 ERP MCP server and copilot-studio for agents), what stays a manual admin center or partner task, the build order, what each brief must contain, and the install commands. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off to build, which Microsoft plugin builds this X++, start building the ERP design, build plan, implementation order, write build briefs, what do I run next, install the dataverse plugin for finance and operations."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -32,6 +32,16 @@ Stop and say what is missing if any answer is no.
 6. **Agents:** ERP MCP server enablement and **Allowed MCP Clients** (admin), Copilot Studio agents (`copilot-studio`), X++ AI tools (`/erp-xpp`).
 7. **Data migration rehearsals:** DMF loads, `/dv-data` for supported API imports, `/erp-sql` for read-only checks on a UDE.
 8. **Reporting:** Link to Microsoft Fabric; hand to `fabric-powerbi-architect`.
+
+## Builds in code
+
+When a component is built in code (X++ extensions, data entities and custom services, ICustomAPI AI tools, Azure integration code), Microsoft's `erp-xpp` skill and Azure tooling still build it, and `hypervelocity-engineer` runs the delivery workflow around it: repository context, a Research, Plan, Implement, Review task with human gates, quality gates and cloud agent guardrails. `erp-xpp` needs Windows, so check where an agent session can compile before assigning X++ work to a cloud agent. Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond the prebuilt finance and operations agents (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each build brief contains
 

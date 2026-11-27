@@ -34,7 +34,7 @@ Turn the chosen shape (from `solution-fit`) into a licensing estimate the custom
    - Customer Service agents and self service agents stop when Copilot Credit quota is depleted; link pay-as-you-go to the environment for agents that must not stop.
    - Microsoft 365 Copilot in the app needs Dynamics 365 Enterprise or Premium for Dataverse grounding, and a Microsoft 365 Copilot license for Work IQ.
    - Digital messaging capacity is bought through Copilot Studio per the Contact Center pricing page; ask the licensing partner what applies to the expected message volume.
-   - Power Pages: compare pay-as-you-go with capacity packs using `pp-licensing` in the `powerpages-non-spa-site` plugin.
+   - Power Pages: compare pay-as-you-go with capacity packs using `pp-licensing` in the `power-pages-architect` plugin.
    - Power Platform pieces outside Customer Service (other apps, flows, Dataverse capacity, managed environments) are priced with `estimate-licensing` in `power-platform-architect`.
 6. **Present the result** in the format below, and write it into the assessment under C3 with the scenario file beside it so anyone can rerun it.
 

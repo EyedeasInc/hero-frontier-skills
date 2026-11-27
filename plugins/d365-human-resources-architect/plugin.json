@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "d365-human-resources-architect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamics 365 Human Resources solution architect on the finance and operations apps infrastructure: a structured assessment interview with a decision log that never invents answers, solution fit (Human Resources versus the Human Resources module in Finance versus a custom Power Apps build), licensing estimates from Microsoft published prices that ask for a quote where none is published, hire to retire process design, third party payroll through the payroll integration API, Dataverse virtual tables, recruiting and LinkedIn, Teams and agents, HR data privacy and security roles, architecture decision records, and build handoff to Microsoft's official plugins and MCP servers. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

@@ -23,7 +23,11 @@ The plugin lives in `microsoft/Dataverse-skills`. Its X++ workflow runs `pac` co
 | Dataverse solutions for dual-write maps, virtual tables, Power Apps on ERP data | `dataverse` | `/dv-solution` | Pair with the `power-platform-architect` plugin for the Power Platform design. |
 | Agent over finance and operations data and actions | Dynamics 365 ERP MCP server, `copilot-studio` | Add the **Dynamics 365 ERP MCP** server on the agent's **Tools** tab in Copilot Studio, or connect another client to `<erp-url>/mcp` | Add the client to **Allowed MCP Clients** first. |
 | Reporting and analytics on ERP data | `fabric-powerbi-architect` (this marketplace) | `link-to-fabric` | Link to Microsoft Fabric replaces Export to Data Lake. |
-| Power Apps, Power Automate, Copilot Studio design around the ERP | `power-platform-architect` (this marketplace) | `select-components`, `estimate-licensing` | |
+| Power Apps and Power Automate design around the ERP (Copilot Studio agent design goes to `copilot-agents-architect`, below) | `power-platform-architect` (this marketplace) | `select-components`, `estimate-licensing` | |
+| Delivery workflow when a component is built in code (X++, data entities, custom services, Azure integration code) | `hypervelocity-engineer` (this marketplace), alongside the Microsoft tool that builds it | `research-plan-implement`, `quality-gates` |  |
+| Copilot Studio or Microsoft 365 Copilot agent design beyond the prebuilt agents, Copilot Credits, agent ALM | `copilot-agents-architect` (this marketplace) | `extend-or-build`, `copilot-studio-agent-design` |  |
+| Pro-code agents on Microsoft Foundry over this product's data | `foundry-agents-architect` (this marketplace) | `assessment-interview`, `agent-design` |  |
+| Agent governance, agent identity, Purview data security, responsible AI review | `ai-governance-architect` (this marketplace) | `governance-assessment`, `responsible-ai-review` |  |
 
 Not covered by any official AI skill today (say so, do not improvise): environment lifecycle operations in the Power Platform admin center (provisioning, copy, restore, service update settings), LCS to admin center migration, Commerce Scale Unit deployment, dual-write map configuration, Data management project design, and functional configuration. Those are admin center, finance and operations client or partner tasks. The `erp-xpp` skill says so itself.
 

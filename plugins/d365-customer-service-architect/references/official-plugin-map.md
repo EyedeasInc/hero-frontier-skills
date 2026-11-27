@@ -25,10 +25,14 @@ The Dataverse plugin is listed in the `power-platform-skills` marketplace and li
 | Custom Power Apps build when Customer Service is not the fit (custom tables, not the restricted Case table) | `dataverse` then `model-apps` (and `canvas-apps` if needed) | As above |
 | SLA action flows, case creation and update flows, integration flows | `power-automate` | `/setup`, then `/build-flow`; `/debug-flow` when a run fails |
 | Customer support site: case submission, case status, knowledge base, sign-in | `power-pages` | `/create-site`, `/setup-datamodel`, `/setup-auth`, `/security-review`, `/deploy-site` |
-| Record-level work on an existing non-SPA support site, Power Pages licensing estimate | `powerpages-non-spa-site` (this marketplace) | `pp-licensing`, then the matching `pp-*` skill |
+| Record-level work on an existing non-SPA support site, Power Pages licensing estimate | `power-pages-architect` (this marketplace) | `pp-licensing`, then the matching `pp-*` skill |
 | Self service agent on the standard harness (topics, knowledge, actions, Escalate and transfer to a representative) | `copilot-studio` (skills-for-copilot-studio) | its author, manage, test and advisor sub-agents |
 | Employee facing agent on the Microsoft Copilot harness | `mcs-assistant` | `/create-agent` |
 | Environment strategy, ALM, data policies, Power Platform licensing outside Customer Service | `power-platform-architect` (this marketplace) | `/environment-strategy`, `/alm-strategy`, `/governance-dlp`, `/estimate-licensing` |
+| Delivery workflow when a component is built in code (Dataverse plug-ins, PCF, code apps, SPA support site, Azure Functions) | `hypervelocity-engineer` (this marketplace), alongside the Microsoft tool that builds it | `power-platform-code-handoff` |
+| Copilot Studio or Microsoft 365 Copilot agent design beyond the prebuilt agents, Copilot Credits, agent ALM | `copilot-agents-architect` (this marketplace) | `extend-or-build`, `copilot-studio-agent-design` |
+| Pro-code agents on Microsoft Foundry over this product's data | `foundry-agents-architect` (this marketplace) | `assessment-interview`, `agent-design` |
+| Agent governance, agent identity, Purview data security, responsible AI review | `ai-governance-architect` (this marketplace) | `governance-assessment`, `responsible-ai-review` |
 | Reading cases and knowledge in an existing environment during discovery, or giving a Copilot Studio agent case tools | Dynamics 365 CX MCP Server - Service | Configure it through Agent 365 Tooling Gateway as Learn describes; admin consent comes first |
 
 ## Configured in the product, not by a plugin

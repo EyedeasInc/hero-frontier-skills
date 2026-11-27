@@ -23,6 +23,10 @@ This plugin decides what to configure, extend or build and why. Field Service it
 | Environments, ALM, data policies | `power-platform-architect` (this marketplace) | `environment-strategy`, `alm-strategy`, `governance-dlp` |
 | Reporting that replaces the deprecated Field Service reports | `fabric-powerbi-architect` (this marketplace) | `link-to-fabric`, `semantic-model-standards` |
 | Project-linked work orders and financials | `d365-project-operations-architect` (this marketplace) | `deployment-fit`, `quote-to-cash-design` |
+| Delivery workflow when a component is built in code (Dataverse plug-ins, PCF, code apps, Azure Functions) | `hypervelocity-engineer` (this marketplace), alongside the Microsoft tool that builds it | `power-platform-code-handoff` |
+| Copilot Studio or Microsoft 365 Copilot agent design beyond the prebuilt agents, Copilot Credits, agent ALM | `copilot-agents-architect` (this marketplace) | `extend-or-build`, `copilot-studio-agent-design` |
+| Pro-code agents on Microsoft Foundry over this product's data | `foundry-agents-architect` (this marketplace) | `assessment-interview`, `agent-design` |
+| Agent governance, agent identity, Purview data security, responsible AI review | `ai-governance-architect` (this marketplace) | `governance-assessment`, `responsible-ai-review` |
 
 ## How to hand off
 

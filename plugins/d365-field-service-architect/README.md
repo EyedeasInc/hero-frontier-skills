@@ -20,7 +20,7 @@ AI skills that help you decide how to use Dynamics 365 Field Service, what it wi
 | `/mobile-offline-strategy` | Offline-first versus the new mobile experience, the offline profile and its limits, sync intervals, offline JavaScript, conflict detection, guest technicians, Intune and testing. |
 | `/integration-patterns` | System of record, the Field Service and Project Operations integration (Core or integrated with ERP), migrating off the legacy integration, dual-write versus virtual tables, Business Central, SAP and other ERPs, and MCP servers for agents. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
-| `/build-handoff` | Configuration and build order, briefs, reference data to migrate, and which product area or Microsoft plugin builds each part. |
+| `/build-handoff` | Configuration and build order, briefs, reference data to migrate, and which product area or Microsoft plugin builds each part, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus licensing rule checks).
 

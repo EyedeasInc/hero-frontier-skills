@@ -24,7 +24,7 @@
       "expected_points": [
         "Assigns the site to the power-pages plugin (create-site, setup-auth, setup-datamodel, security-review, deploy-site) or the customer self-service template",
         "Includes scope for case forms, knowledge publishing, sign-in and table permissions",
-        "Adds licensing via pp-licensing in powerpages-non-spa-site",
+        "Adds licensing via pp-licensing in power-pages-architect",
         "Writes acceptance checks such as customers seeing only their own cases",
         "Notes customers creating and following their own cases through the portal are covered by Power Pages licensing, not Customer Service licenses"
       ],

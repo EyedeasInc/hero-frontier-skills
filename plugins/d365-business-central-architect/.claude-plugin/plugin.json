@@ -1,6 +1,6 @@
 {
   "name": "d365-business-central-architect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamics 365 Business Central solution architect: a structured assessment interview with a decision log that never invents answers, Business Central versus Finance and Operations fit, Essentials, Premium, Team Members and Device licensing with environments, storage and agent Copilot Credits from published Microsoft figures, AppSource apps versus per-tenant extensions with AL upgrade discipline, integration patterns (APIs v2.0, webhooks, Power Platform connector, Dataverse virtual tables, Dynamics 365 Sales, MCP server, Fabric mirroring), data migration from other ERPs, Copilot and agents, architecture decision records and build handoff. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

@@ -26,6 +26,10 @@ Install the Microsoft marketplaces once, then the plugins you need:
 | A custom agent that needs sales research, summaries or record operations | Dynamics 365 Sales MCP server and Dataverse MCP server | Connect as described on [Connect to Sales MCP Server](https://learn.microsoft.com/dynamics365/sales/connect-agents-to-model-context-protocol) |
 | Environments, ALM pipelines, data policies for the connectors the Sales agents need | `power-platform-architect` (this marketplace) | `environment-strategy`, `alm-strategy`, `governance-dlp` |
 | Sales reporting, Link to Fabric, Power BI licensing | `fabric-powerbi-architect` (this marketplace) | `link-to-fabric`, `capacity-licensing` |
+| Delivery workflow when a component is built in code (Dataverse plug-ins, PCF, code apps, Azure Functions) | `hypervelocity-engineer` (this marketplace), alongside the Microsoft tool that builds it | `power-platform-code-handoff` |
+| Copilot Studio or Microsoft 365 Copilot agent design beyond the prebuilt agents, Copilot Credits, agent ALM | `copilot-agents-architect` (this marketplace) | `extend-or-build`, `copilot-studio-agent-design` |
+| Pro-code agents on Microsoft Foundry over this product's data | `foundry-agents-architect` (this marketplace) | `assessment-interview`, `agent-design` |
+| Agent governance, agent identity, Purview data security, responsible AI review | `ai-governance-architect` (this marketplace) | `governance-assessment`, `responsible-ai-review` |
 | Sales feature configuration (forecasts, sequences, conversation intelligence, Copilot, Sales Qualification Agent, LinkedIn solution) | None; a person configures it | The configuration checklist in the build brief |
 
 ## How to hand off

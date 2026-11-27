@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Dynamics 365 Field Service design into a build plan: what is configured in the Field Service app and Power Platform admin center (work order types, incident types, service tasks, characteristics, territories, booking statuses, price lists, agreements, offline profile, Resource Scheduling Optimization goals and scopes), what Microsoft's official plugins build (dataverse, model-apps, canvas-apps, mobile-app, power-automate, copilot-studio), the order to do it in, what each brief contains, reference data to migrate, and the install commands. Does not build anything itself. WHEN: hand off to build, Field Service configuration workbook, build plan for Field Service, implementation order, which Microsoft plugin builds this, what do I run next, Field Service build briefs."
+description: "Turn an agreed Dynamics 365 Field Service design into a build plan: what is configured in the Field Service app and Power Platform admin center (work order types, incident types, service tasks, characteristics, territories, booking statuses, price lists, agreements, offline profile, Resource Scheduling Optimization goals and scopes), what Microsoft's official plugins build (dataverse, model-apps, canvas-apps, mobile-app, power-automate, copilot-studio), the order to do it in, what each brief contains, reference data to migrate, and the install commands. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off to build, Field Service configuration workbook, build plan for Field Service, implementation order, which Microsoft plugin builds this, what do I run next, Field Service build briefs."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -34,6 +34,16 @@ Stop and say what is missing if any answer is no.
 8. **Integrations** in the order the pattern requires (for dual-write: initial sync of reference data before transactions).
 9. **Reporting:** hand to `fabric-powerbi-architect`; do not rebuild the deprecated Field Service reports.
 10. **Pipelines and gates** per the ALM decision.
+
+## Builds in code
+
+When a component is built in code (Dataverse plug-ins, PCF controls for the mobile app, Power Apps code apps, Azure Functions for IoT or ERP integration), Microsoft's plugins still build it (`dataverse`, `pcf`, `code-apps-preview`), and `hypervelocity-engineer` runs the delivery workflow around it: `power-platform-code-handoff` turns each brief into agent ready issues and a Research, Plan, Implement, Review task with human gates and quality gates. Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond Copilot in Field Service (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each brief contains
 

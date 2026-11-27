@@ -155,7 +155,7 @@ def estimate(s, pricing):
                 add("Power Pages anonymous: careers site", anon, "power_pages_payg_anonymous")
             notes.append("Careers site priced pay-as-you-go above the included Power Pages rights. "
                          "Confirm the included capacity with the Licensing Guide; capacity packs "
-                         "may be cheaper (use pp-licensing in the powerpages-non-spa-site plugin).")
+                         "may be cheaper (use pp-licensing in the power-pages-architect plugin).")
         notes.append("LinkedIn job posting needs the customer's own LinkedIn Recruiter or job "
                      "posting contract, bought from LinkedIn. It is not in this total.")
 

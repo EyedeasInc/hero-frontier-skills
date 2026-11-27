@@ -20,7 +20,7 @@ AI skills that help project-based businesses decide how to deploy Dynamics 365 P
 | `/quote-to-cash-design` | Quotes, contracts, billing methods, not-to-exceed, pricing dimensions and price lists, time, expense and material capture, approvals and the Approvals Agent, proforma invoicing and what happens after it per deployment. |
 | `/resource-management` | Central or hybrid mode, generic resources, requests and proposals, booking statuses, skills, shared resources with Field Service. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
-| `/build-handoff` | Provisioning, dual-write, configuration and build order, briefs, data migration, and which product area or Microsoft plugin builds each part. |
+| `/build-handoff` | Provisioning, dual-write, configuration and build order, briefs, data migration, and which product area or Microsoft plugin builds each part, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus licensing rule checks).
 

@@ -71,7 +71,7 @@ Pick three to five questions per section. Each row gives the question, the probe
 | Which systems exchange data with the ERP, in which direction? | CRM, ecommerce, banks, EDI, payroll, PIM, shipping? | Integration inventory |
 | Do you use or plan Dynamics 365 Sales or another CRM? | Who is the system of record for customers and contacts? | Dataverse synchronization versus virtual tables versus API |
 | How fresh must each flow be? | Real time, every 15 minutes, nightly? | Webhooks versus polling versus batch |
-| Do you plan Power Apps, Power Automate or Copilot Studio around Business Central? | Who builds them? | Connector licensing, `power-platform-architect` |
+| Do you plan Power Apps, Power Automate or Copilot Studio around Business Central? | Who builds them? | Connector licensing, `power-platform-architect`; Copilot Studio agent design, `copilot-agents-architect` |
 
 ## C3. Reporting and analytics
 

@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Dynamics 365 Project Operations design into a build plan: deployment through the guided installation flow and the Power Platform admin center, dual-write setup and initial sync for integrated deployments, configuration in Project Operations (parameters, organizational units, roles, pricing dimensions, price lists, transaction categories, approval settings, resource management mode, booking statuses) and in Finance (project categories, cost and revenue profiles, posting), custom pricing dimensions and extensions with Microsoft's official plugins (dataverse, model-apps, power-automate, copilot-studio), agents setup, reference data and open project migration, the order to do it in, and what each brief contains. Does not build anything itself. WHEN: hand off to build, Project Operations configuration workbook, implementation order, build plan for Project Operations, which Microsoft plugin builds this, what do I run next, Project Operations build briefs."
+description: "Turn an agreed Dynamics 365 Project Operations design into a build plan: deployment through the guided installation flow and the Power Platform admin center, dual-write setup and initial sync for integrated deployments, configuration in Project Operations (parameters, organizational units, roles, pricing dimensions, price lists, transaction categories, approval settings, resource management mode, booking statuses) and in Finance (project categories, cost and revenue profiles, posting), custom pricing dimensions and extensions with Microsoft's official plugins (dataverse, model-apps, power-automate, copilot-studio), agents setup, reference data and open project migration, the order to do it in, and what each brief contains. Does not build anything itself. Points to hypervelocity-engineer for the delivery workflow when the build is in code. WHEN: hand off to build, Project Operations configuration workbook, implementation order, build plan for Project Operations, which Microsoft plugin builds this, what do I run next, Project Operations build briefs."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -36,6 +36,16 @@ Stop and say what is missing if any answer is no.
 10. **Data migration:** customers, rates, open projects and contracts, open actuals, in the order the dependencies require.
 11. **Reporting:** hand to `fabric-powerbi-architect`.
 12. **Pipelines and gates** per the ALM decision.
+
+## Builds in code
+
+When a component is built in code (Dataverse plug-ins, PCF controls, Power Apps code apps, Azure Functions for integrations), Microsoft's plugins still build it (`dataverse`, `pcf`, `code-apps-preview`), and `hypervelocity-engineer` runs the delivery workflow around it: `power-platform-code-handoff` turns each brief into agent ready issues and a Research, Plan, Implement, Review task with human gates and quality gates. Give it the same brief.
+
+## Other specialists
+
+- Copilot Studio or Microsoft 365 Copilot agents beyond the prebuilt Project Operations agents (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry that use this product's data or MCP server: `foundry-agents-architect`.
+- Agent governance, agent identity, Purview data security and responsible AI review: `ai-governance-architect`.
 
 ## What each brief contains
 
