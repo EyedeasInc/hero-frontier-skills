@@ -54,9 +54,9 @@
     },
     {
       "name": "power-platform-architect",
-      "source": "EyedeasInc/hero-skills",
+      "source": "EyedeasInc/hero-frontier-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.2",
+      "testedVersion": "0.1.3",
       "license": "MIT",
       "usedFor": "Upstream architecture decisions, licensing, environments and ALM that a code build handoff starts from (community companion in this marketplace)"
     }
@@ -82,7 +82,13 @@
     }
   ],
   "groundedIn": [
-    { "name": "GitHub Docs for GitHub Copilot", "source": "https://docs.github.com/en/copilot" },
-    { "name": "Exam GH-300 study guide (skills measured as of August 7, 2026), used as a coverage checklist", "source": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300" }
+    {
+      "name": "GitHub Docs for GitHub Copilot",
+      "source": "https://docs.github.com/en/copilot"
+    },
+    {
+      "name": "Exam GH-300 study guide (skills measured as of August 7, 2026), used as a coverage checklist",
+      "source": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300"
+    }
   ]
 }

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Hero Skills improves when practitioners share what they have learned on real projects.
+Thanks for helping. Hero Frontier Skills improves when practitioners share what they have learned on real projects.
 
 ## Ways to contribute
 
@@ -52,7 +52,7 @@ Each run is a real Claude session billed to your own credential, so start with o
 ## Repository layout
 
 ```text
-hero-skills/
+hero-frontier-skills/
 ├── marketplace.json                  # open plugin catalog
 ├── .claude-plugin/marketplace.json   # Claude Code and Copilot catalog
 ├── .agents/plugins/marketplace.json  # Codex catalog

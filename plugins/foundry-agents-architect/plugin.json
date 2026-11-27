@@ -1,13 +1,13 @@
 {
   "name": "foundry-agents-architect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Microsoft Foundry architect for pro-code AI apps and agents: an assessment interview with a decision log that never invents answers, model selection and deployment types, Foundry projects with managed identity, private networking and RBAC, retrieval with Foundry IQ knowledge bases and agentic retrieval, Foundry Agent Service design (prompt and hosted agents, tools, toolboxes, memory, MCP, A2A, workflows, approvals), evaluation and red teaming plans, observability, guardrails, CI/CD, cost estimates that flag every quote-needed line, and architecture decision records. Hands build work to Microsoft's azure-skills plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",
     "url": "https://github.com/EyedeasInc"
   },
-  "homepage": "https://github.com/EyedeasInc/hero-skills/tree/main/plugins/foundry-agents-architect",
-  "repository": "https://github.com/EyedeasInc/hero-skills",
+  "homepage": "https://github.com/EyedeasInc/hero-frontier-skills/tree/main/plugins/foundry-agents-architect",
+  "repository": "https://github.com/EyedeasInc/hero-frontier-skills",
   "license": "MIT",
   "keywords": [
     "microsoft foundry",

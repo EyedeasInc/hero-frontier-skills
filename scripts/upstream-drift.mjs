@@ -14,7 +14,7 @@
 //   npm:<package>            npm registry
 //   pypi:<package>           PyPI
 //   vscode-marketplace:<id>  Visual Studio Code Marketplace
-// EyedeasInc/hero-skills (this repository) is skipped. GITHUB_TOKEN is used when set.
+// EyedeasInc/hero-frontier-skills (this repository) is skipped. GITHUB_TOKEN is used when set.
 // Network errors are reported in the table and never fail the run. When GITHUB_OUTPUT
 // is set, writes attention=true if anything is newer or not found.
 import { readFileSync, writeFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ const asJson = args.includes('--json');
 const mdIndex = args.indexOf('--markdown');
 const mdFile = mdIndex >= 0 ? args[mdIndex + 1] : null;
 if (mdIndex >= 0 && !mdFile) { console.error('--markdown needs a file path'); process.exit(2); }
-const HERO = 'EyedeasInc/hero-skills';
+const HERO = 'EyedeasInc/hero-frontier-skills';
 const token = process.env.GITHUB_TOKEN;
 const isRepo = (s) => /^[\w.-]+\/[\w.-]+$/.test(s ?? '');
 
@@ -69,7 +69,7 @@ const newest = (list) => list.filter((v) => parse(v)).sort(compare).at(-1);
 
 class NotFound extends Error {}
 const get = async (url, { json = true, github = false, ...opts } = {}) => {
-  const headers = { 'User-Agent': 'hero-skills-upstream-drift', ...(opts.headers ?? {}) };
+  const headers = { 'User-Agent': 'hero-frontier-skills-upstream-drift', ...(opts.headers ?? {}) };
   if (github && token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(url, { ...opts, headers, signal: AbortSignal.timeout(20000) });
   if (res.status === 404) throw new NotFound(url);

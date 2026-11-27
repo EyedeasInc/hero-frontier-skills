@@ -90,7 +90,7 @@ const count = (types) => all.filter((e) => types.includes(e.type)).length;
 const out = [];
 out.push('# Community');
 out.push('');
-out.push('Hero Skills stands on work that people in the Microsoft community chose to share in public: blog posts, talks, labs, open source tools and AI skills. Thank you to everyone listed here. Each plugin paraphrases what it uses, follows Microsoft Learn where advice differs, and links back to the original (see [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md)).');
+out.push('Hero Frontier Skills stands on work that people in the Microsoft community chose to share in public: blog posts, talks, labs, open source tools and AI skills. Thank you to everyone listed here. Each plugin paraphrases what it uses, follows Microsoft Learn where advice differs, and links back to the original (see [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md)).');
 out.push('');
 const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 out.push(`This page lists ${n(count(['Person']), 'person', 'people')}, ${n(count(['Team']), 'team', 'teams')}, ${n(count(['Organization']), 'company', 'companies')} and ${n(count(['Project']), 'open source project', 'open source projects')} credited across ${plugins.length} plugins. Status (MVP, employer) appears only where a plugin's credits file states it. What each plugin took from each source is in that plugin's \`references/community-credits.md\`.`);
@@ -194,7 +194,7 @@ const pluginSection = (plugin) => {
     }
   }
   lines.push('');
-  lines.push('Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).');
+  lines.push('Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Frontier Skills: [COMMUNITY.md](../../COMMUNITY.md).');
   return lines.join('\n');
 };
 const pluginReadmes = new Map();

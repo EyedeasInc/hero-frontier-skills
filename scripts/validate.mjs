@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Repository checks for hero-skills. Run: node scripts/validate.mjs
+// Repository checks for hero-frontier-skills. Run: node scripts/validate.mjs
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 

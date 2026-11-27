@@ -16,7 +16,7 @@ This plugin builds on public work that these people and projects chose to share.
 - [rgarofalo](https://techcommunity.microsoft.com/blog/azurearchitectureblog/your-private-endpoint-does-not-cover-agent-egress-locking-down-azure-ai-foundry-/4547864) (Microsoft; Tech Community author): Field lessons on locking down Foundry.
 - [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
 
-Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Frontier Skills: [COMMUNITY.md](../../COMMUNITY.md).
 <!-- /community:plugin -->
 
 ## What makes it different
@@ -56,15 +56,15 @@ Install commands for the plugins, and links for the MCP servers, are in [Install
 ### Claude Code
 
 ```text
-/plugin marketplace add EyedeasInc/hero-skills
-/plugin install foundry-agents-architect@hero-skills
+/plugin marketplace add EyedeasInc/hero-frontier-skills
+/plugin install foundry-agents-architect@hero-frontier-skills
 ```
 
 ### GitHub Copilot CLI
 
 ```bash
-copilot plugin marketplace add EyedeasInc/hero-skills
-copilot plugin install foundry-agents-architect@hero-skills
+copilot plugin marketplace add EyedeasInc/hero-frontier-skills
+copilot plugin install foundry-agents-architect@hero-frontier-skills
 ```
 
 <!-- companions -->
@@ -91,11 +91,11 @@ Generated from [upstream.json](upstream.json), which records the version each on
 **Hero companion plugins** from this marketplace:
 
 ```text
-/plugin install power-platform-architect@hero-skills
-/plugin install fabric-powerbi-architect@hero-skills
-/plugin install copilot-agents-architect@hero-skills
-/plugin install ai-governance-architect@hero-skills
-/plugin install hypervelocity-engineer@hero-skills
+/plugin install power-platform-architect@hero-frontier-skills
+/plugin install fabric-powerbi-architect@hero-frontier-skills
+/plugin install copilot-agents-architect@hero-frontier-skills
+/plugin install ai-governance-architect@hero-frontier-skills
+/plugin install hypervelocity-engineer@hero-frontier-skills
 ```
 <!-- /companions -->
 

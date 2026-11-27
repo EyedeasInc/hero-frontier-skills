@@ -20,7 +20,7 @@ The Frontier engineer stays at the level of the whole estate. When a recommendat
 | Dynamics 365 Business Central | `d365-business-central-architect` | Business Central MCP server, AL MCP server, AL-Go for GitHub |
 | Azure infrastructure outside Foundry, Microsoft 365 workloads outside Copilot | none yet; use Microsoft Learn | `azure-skills`, Azure MCP |
 
-Every Hero specialist above is a plugin in this marketplace (`EyedeasInc/hero-skills`); install it by name, for example `/plugin install d365-sales-architect@hero-skills`. Give it the requirements, decision log and the option chosen, so it starts from the decisions already made.
+Every Hero specialist above is a plugin in this marketplace (`EyedeasInc/hero-frontier-skills`); install it by name, for example `/plugin install d365-sales-architect@hero-frontier-skills`. Give it the requirements, decision log and the option chosen, so it starts from the decisions already made.
 
 When no Hero specialist covers a line, say so plainly in the output ("no specialist plugin yet; this section is based on Microsoft Learn as of <date>"), keep recommendations at the decision level, and record what a specialist should review.
 

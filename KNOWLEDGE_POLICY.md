@@ -1,6 +1,6 @@
 # Knowledge policy
 
-Hero Skills packages knowledge that the Microsoft community has shared in public. These rules keep that fair to the people who shared it.
+Hero Frontier Skills packages knowledge that the Microsoft community has shared in public. These rules keep that fair to the people who shared it.
 
 ## Order of authority
 

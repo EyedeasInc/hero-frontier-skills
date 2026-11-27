@@ -16,8 +16,8 @@ does not build. See [Using it with Microsoft's Power Pages plugin](#using-it-wit
 for which plugin to use for each task.
 
 > **Renamed in 1.0.0.** This plugin was `powerpages-non-spa-site` (and `powerpages-traditional-site`
-> before 0.10.0). It is now `power-pages-architect`, part of the [hero-skills](https://github.com/EyedeasInc/hero-skills)
-> marketplace. If you installed the old name, remove it and install `power-pages-architect@hero-skills`
+> before 0.10.0). It is now `power-pages-architect`, part of the [hero-frontier-skills](https://github.com/EyedeasInc/hero-frontier-skills)
+> marketplace. If you installed the old name, remove it and install `power-pages-architect@hero-frontier-skills`
 > (see Install). Skill names are unchanged; only the plugin prefix changes, for example
 > `power-pages-architect:pp-webpage`.
 
@@ -44,7 +44,7 @@ This plugin builds on public work that these people and projects chose to share.
 - [Ulrikke Akerbak](https://ulrikke.akerbak.com/category/power-platform/power-pages/) (MVP): Further reading on Power Pages ALM, pro developer setup, theming, accessibility and Application Insights.
 - [Mamdouh Ibrahim](https://github.com/github/awesome-copilot/tree/main/skills/d365-solution-blueprint): The interview and decision log pattern.
 
-Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Skills: [COMMUNITY.md](../../COMMUNITY.md).
+Sources, licenses and where each idea is used: [references/community-credits.md](references/community-credits.md). Everyone credited across Hero Frontier Skills: [COMMUNITY.md](../../COMMUNITY.md).
 <!-- /community:plugin -->
 
 ## Using it with Microsoft's Power Pages plugin
@@ -172,22 +172,22 @@ word (`/pp-webtemplate`); action/CLI skills keep a hyphen (`/pp-datamodel-migrat
 
 ## Install
 
-The plugin is published in the `hero-skills` marketplace, which Claude Code and GitHub Copilot both read.
+The plugin is published in the `hero-frontier-skills` marketplace, which Claude Code and GitHub Copilot both read.
 
 ### Claude Code
 
 ```text
-/plugin marketplace add EyedeasInc/hero-skills
-/plugin install power-pages-architect@hero-skills
+/plugin marketplace add EyedeasInc/hero-frontier-skills
+/plugin install power-pages-architect@hero-frontier-skills
 ```
 
-Or from a local clone: `/plugin marketplace add /path/to/hero-skills`.
+Or from a local clone: `/plugin marketplace add /path/to/hero-frontier-skills`.
 
 ### GitHub Copilot CLI
 
 ```bash
-copilot plugin marketplace add EyedeasInc/hero-skills
-copilot plugin install power-pages-architect@hero-skills
+copilot plugin marketplace add EyedeasInc/hero-frontier-skills
+copilot plugin install power-pages-architect@hero-frontier-skills
 ```
 
 After pulling changes, reinstall to refresh Copilot's plugin cache.
@@ -198,7 +198,7 @@ Add the marketplace in `settings.json`, then install the plugin from the Extensi
 (`@agentPlugins`) or **Chat: Plugins**:
 
 ```json
-"chat.plugins.marketplaces": ["EyedeasInc/hero-skills"]
+"chat.plugins.marketplaces": ["EyedeasInc/hero-frontier-skills"]
 ```
 
 Plugins installed with the Copilot CLI are picked up by VS Code automatically.
@@ -290,9 +290,9 @@ Generated from [upstream.json](upstream.json), which records the version each on
 **Hero companion plugins** from this marketplace:
 
 ```text
-/plugin install hypervelocity-engineer@hero-skills
-/plugin install power-platform-architect@hero-skills
-/plugin install copilot-agents-architect@hero-skills
+/plugin install hypervelocity-engineer@hero-frontier-skills
+/plugin install power-platform-architect@hero-frontier-skills
+/plugin install copilot-agents-architect@hero-frontier-skills
 ```
 <!-- /companions -->
 

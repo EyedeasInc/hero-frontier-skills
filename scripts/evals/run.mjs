@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs the graded evals for hero-skills plugins with `claude plugin eval`.
+// Runs the graded evals for hero-frontier-skills plugins with `claude plugin eval`.
 // Each run is a real Claude session billed to your own credential, so start small.
 //
 //   node scripts/evals/run.mjs --plugin frontier-engineer --skill roi-and-tco
@@ -87,7 +87,7 @@ for (const { plugin, pluginDir, cases } of built) {
 }
 
 const lines = [
-  `# Hero Skills eval run ${stamp}`,
+  `# Hero Frontier Skills eval run ${stamp}`,
   '',
   `Runs per case: ${opt.runs}. Ablation: ${opt.ablation ? 'with and without the plugin' : 'off'}. Bash for script skills: ${opt.bash ? 'on' : 'off'}.`,
   '',

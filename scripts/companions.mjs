@@ -19,7 +19,7 @@ import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const check = process.argv.includes('--check');
 const refresh = process.argv.includes('--refresh');
-const HERO = 'EyedeasInc/hero-skills';
+const HERO = 'EyedeasInc/hero-frontier-skills';
 const cachePath = join(root, 'scripts', 'upstream-marketplaces.json');
 const isRepo = (s) => /^[\w.-]+\/[\w.-]+$/.test(s ?? '');
 const errors = [];
@@ -34,7 +34,7 @@ let cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) 
 if (refresh) {
   const repos = new Set();
   for (const u of upstreams.values()) for (const d of u.plugins ?? []) if (isRepo(d.source) && d.source !== HERO) repos.add(d.source);
-  const headers = { 'User-Agent': 'hero-skills-companions' };
+  const headers = { 'User-Agent': 'hero-frontier-skills-companions' };
   const next = { checkedOn: new Date().toISOString().slice(0, 10), note: 'Claude Code marketplace name and plugin names read from each repository\'s .claude-plugin/marketplace.json on the default branch. Refresh with: node scripts/companions.mjs --refresh', repos: {} };
   for (const repo of [...repos].sort()) {
     const url = `https://raw.githubusercontent.com/${repo}/HEAD/.claude-plugin/marketplace.json`;
@@ -115,7 +115,7 @@ const section = (plugin, upstream) => {
 
   if (hero.length) {
     lines.push('', '**Hero companion plugins** from this marketplace:', '', '```text');
-    for (const d of hero) lines.push(`/plugin install ${d.name}@hero-skills`);
+    for (const d of hero) lines.push(`/plugin install ${d.name}@hero-frontier-skills`);
     lines.push('```');
   }
   return lines.join('\n');

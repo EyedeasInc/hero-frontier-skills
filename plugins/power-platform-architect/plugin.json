@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "power-platform-architect",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Power Platform solution architect: a structured assessment interview with a decision log that never invents answers, component selection across Power Apps (canvas, model-driven, code, native mobile), Power Pages, Power Automate, Dataverse, Copilot Studio and prompts, licensing and capacity estimates from Microsoft list prices, environment strategy, ALM, DLP and governance, and architecture decision records. Hands build work to Microsoft's official Power Platform plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",
     "url": "https://github.com/EyedeasInc"
   },
-  "homepage": "https://github.com/EyedeasInc/hero-skills/tree/main/plugins/power-platform-architect",
-  "repository": "https://github.com/EyedeasInc/hero-skills",
+  "homepage": "https://github.com/EyedeasInc/hero-frontier-skills/tree/main/plugins/power-platform-architect",
+  "repository": "https://github.com/EyedeasInc/hero-frontier-skills",
   "license": "MIT",
   "keywords": [
     "power platform",

@@ -1,4 +1,4 @@
-# Hero Skills: guidance for AI agents
+# Hero Frontier Skills: guidance for AI agents
 
 This file guides AI agents working in this repository. Each plugin may also have its own `AGENTS.md`.
 

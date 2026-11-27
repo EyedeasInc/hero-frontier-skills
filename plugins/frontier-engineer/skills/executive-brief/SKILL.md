@@ -24,7 +24,7 @@ The assessment, estate map, solution options, licensing estimate and validation.
 - **Cite.** Product, licensing and limit claims carry a Microsoft Learn link in the sources section. Community sources are credited by name.
 - **Honest status.** Open items and conditions appear in the brief, not in a footnote.
 - **Placeholders only** for tenant details; the brief may be forwarded.
-- **Industry context.** Name the regulations that shaped the recommendation and link Microsoft's compliance offering page for each, using the industry lens (`knowledge/industries/` in the hero-skills repository, [knowledge/industries](https://github.com/EyedeasInc/hero-skills/tree/main/knowledge/industries)). Say plainly that a Microsoft compliance offering does not make the customer compliant on its own. Mention a Microsoft industry offering only with its current status.
+- **Industry context.** Name the regulations that shaped the recommendation and link Microsoft's compliance offering page for each, using the industry lens (`knowledge/industries/` in the hero-frontier-skills repository, [knowledge/industries](https://github.com/EyedeasInc/hero-frontier-skills/tree/main/knowledge/industries)). Say plainly that a Microsoft compliance offering does not make the customer compliant on its own. Mention a Microsoft industry offering only with its current status.
 
 ## Steps
 

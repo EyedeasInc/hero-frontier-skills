@@ -70,7 +70,7 @@ Do not let these slide past with "later". If they cannot be decided now, record 
 
 ## Industry lens
 
-In Track A, record the customer's industry. If the hero-skills repository is available, read the matching file in `knowledge/industries/` (published at [knowledge/industries](https://github.com/EyedeasInc/hero-skills/tree/main/knowledge/industries)): financial services, healthcare, manufacturing, retail, public sector, nonprofit or energy. Use it to:
+In Track A, record the customer's industry. If the hero-frontier-skills repository is available, read the matching file in `knowledge/industries/` (published at [knowledge/industries](https://github.com/EyedeasInc/hero-frontier-skills/tree/main/knowledge/industries)): financial services, healthcare, manufacturing, retail, public sector, nonprofit or energy. Use it to:
 
 - Add the industry's regulatory questions to D1 (for example DORA or FFIEC, HIPAA, ITAR, PCI DSS, CJIS or IRS 1075, NERC CIP) and record each answer as a constraint with its source, or as an open item with an owner.
 - Add the industry's documented agent scenarios to C6 as prompts, not as recommendations.

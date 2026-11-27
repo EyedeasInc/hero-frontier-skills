@@ -1,4 +1,4 @@
-# Hero Skills
+# Hero Frontier Skills
 
 AI plugins for the Microsoft business stack, from [Zero to Hero Academy](https://fromzerotoheroes.com).
 
@@ -62,22 +62,24 @@ More plugins join the catalog as they are built.
 
 ## Install
 
-Install any plugin by name. **Upgrading from `powerpages-non-spa-site`?** It is now `power-pages-architect`: remove the old plugin and install the new name.
+Install any plugin by name.
+
+> **Renamed: Hero Skills is now Hero Frontier Skills.** The repository moved to `EyedeasInc/hero-frontier-skills` and the marketplace id changed from `hero-skills` to `hero-frontier-skills`. If you added the old marketplace, remove it (`/plugin marketplace remove hero-skills`), add the new one and reinstall your plugins with `@hero-frontier-skills`. Upgrading from `powerpages-non-spa-site`? It is now `power-pages-architect`.
 
 ### Claude Code
 
 ```text
-/plugin marketplace add EyedeasInc/hero-skills
-/plugin install frontier-engineer@hero-skills
-/plugin install power-pages-architect@hero-skills
+/plugin marketplace add EyedeasInc/hero-frontier-skills
+/plugin install frontier-engineer@hero-frontier-skills
+/plugin install power-pages-architect@hero-frontier-skills
 ```
 
 ### GitHub Copilot CLI
 
 ```bash
-copilot plugin marketplace add EyedeasInc/hero-skills
-copilot plugin install frontier-engineer@hero-skills
-copilot plugin install power-pages-architect@hero-skills
+copilot plugin marketplace add EyedeasInc/hero-frontier-skills
+copilot plugin install frontier-engineer@hero-frontier-skills
+copilot plugin install power-pages-architect@hero-frontier-skills
 ```
 
 ### GitHub Copilot in VS Code
@@ -85,7 +87,7 @@ copilot plugin install power-pages-architect@hero-skills
 Add the marketplace in `settings.json`, then install from the Extensions view (`@agentPlugins`) or **Chat: Plugins**:
 
 ```json
-"chat.plugins.marketplaces": ["EyedeasInc/hero-skills"]
+"chat.plugins.marketplaces": ["EyedeasInc/hero-frontier-skills"]
 ```
 
 ## Where the knowledge comes from

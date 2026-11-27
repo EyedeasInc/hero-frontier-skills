@@ -1,6 +1,6 @@
 # Community
 
-Hero Skills stands on work that people in the Microsoft community chose to share in public: blog posts, talks, labs, open source tools and AI skills. Thank you to everyone listed here. Each plugin paraphrases what it uses, follows Microsoft Learn where advice differs, and links back to the original (see [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md)).
+Hero Frontier Skills stands on work that people in the Microsoft community chose to share in public: blog posts, talks, labs, open source tools and AI skills. Thank you to everyone listed here. Each plugin paraphrases what it uses, follows Microsoft Learn where advice differs, and links back to the original (see [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md)).
 
 This page lists 55 people, 1 team, 1 company and 9 open source projects credited across 15 plugins. Status (MVP, employer) appears only where a plugin's credits file states it. What each plugin took from each source is in that plugin's `references/community-credits.md`.
 
