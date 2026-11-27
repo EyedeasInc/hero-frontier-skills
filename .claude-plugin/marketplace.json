@@ -20,6 +20,12 @@
       "source": "./plugins/power-platform-architect",
       "description": "Power Platform solution architect: assessment interview with a decision log, component selection, licensing and capacity estimates from Microsoft list prices, environment strategy, ALM, DLP and governance, ADRs, and build handoff to Microsoft's official plugins.",
       "category": "architecture"
+    },
+    {
+      "name": "frontier-engineer",
+      "source": "./plugins/frontier-engineer",
+      "description": "AI and Frontier Transformation Engineer for executive teams: requirements interview with a decision log, current estate map, solution selection across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, licensing estimates, architecture validation and a board-ready executive brief.",
+      "category": "architecture"
     }
   ]
 }
