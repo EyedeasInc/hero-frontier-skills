@@ -26,6 +26,12 @@
       "source": "./plugins/frontier-engineer",
       "description": "AI and Frontier Transformation Engineer for executive teams: requirements interview with a decision log, current estate map, solution selection across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, licensing estimates, architecture validation and a board-ready executive brief.",
       "category": "architecture"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "./plugins/fabric-powerbi-architect",
+      "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and Power BI licensing, Link to Fabric for Dataverse and Dynamics 365, and semantic model and report standards. A thin layer over Microsoft's skills-for-fabric plugins and Fabric and Power BI MCP servers.",
+      "category": "architecture"
     }
   ]
 }
