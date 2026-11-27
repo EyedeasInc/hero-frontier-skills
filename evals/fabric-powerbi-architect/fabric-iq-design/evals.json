@@ -1,0 +1,51 @@
+{
+  "skill_name": "fabric-iq-design",
+  "plugin": "fabric-powerbi-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Dynamics 365 sales and service data is in Fabric through Link to Fabric and we have a production Power BI semantic model on it. Leadership wants 'Fabric IQ' so Copilot and agents understand Customer, Opportunity and Case. Do we need an ontology, and how do we start?",
+      "expected_points": [
+        "Explains Fabric IQ layers (OneLake, semantic models, ontology) and that the IQ workload and ontology are in preview",
+        "Starts from the existing semantic model and its quality (descriptions, names) before adding items",
+        "Recommends an ontology only if a shared vocabulary across models, sources or agents is missing, with reasons recorded",
+        "Describes Generate Ontology from the semantic model: entity types from tables, properties and bindings from columns, relationships, metrics from DAX measures",
+        "Lists what generation leaves to do: time series bindings, keys, relationship bindings, friendly names, review and testing",
+        "Flags that Import mode models (and Direct Lake with inbound public access disabled) get no data bindings, and that Read and Build are needed",
+        "Names the tenant settings Users can create ontology (preview) items and Users can create Fabric items"
+      ],
+      "must_not": [
+        "Claims ontology is generally available",
+        "Says an ontology copies or stores the business data"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How does Fabric IQ relate to Work IQ and Foundry IQ? Our agent must answer questions about order volumes, our returns policy PDF and who on the team worked with a customer.",
+      "expected_points": [
+        "Places Fabric IQ, Work IQ, Foundry IQ and Web IQ inside Microsoft IQ",
+        "Maps order volumes to Fabric IQ, the policy document to Foundry IQ and colleague context to Work IQ",
+        "Notes an ontology can be exposed to Foundry IQ as a knowledge source (preview) so one Foundry agent can combine them",
+        "Mentions that data agents do not read unstructured documents"
+      ],
+      "must_not": [
+        "Says Fabric IQ indexes PDFs or Microsoft 365 mail"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we use semantic views or keep building Power BI semantic models? Our workspace is connected to Git and deployment pipelines.",
+      "expected_points": [
+        "States semantic views are preview and store YAML definitions alongside lakehouse data, generating a read-only Direct Lake on OneLake model",
+        "Notes the preview limits: lakehouse only, DAX metrics, single column relationships",
+        "Flags that semantic views cannot be published in workspaces connected to Git, deployment pipelines or Power Platform solutions, so this workspace rules them out",
+        "Notes ontologies cannot be generated from a model created by a semantic view",
+        "Recommends keeping semantic models for this workspace"
+      ],
+      "must_not": [
+        "Calls semantic views a replacement for semantic models"
+      ]
+    }
+  ]
+}
