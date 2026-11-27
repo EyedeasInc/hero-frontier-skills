@@ -1,0 +1,125 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "items holds only prices Microsoft Learn publishes, so they match every other pricing.json in this repository (the validator checks shared SKUs). A null price means Learn publishes none: pass the customer's CSP quote with --price sku=value. published_list_prices holds the figures on Microsoft's Business Central pricing page, which Microsoft labels informational; the calculator shows them only as an indicative line and never as a quote.",
+  "items": {
+    "business_central_essentials": {
+      "label": "Business Central Essentials",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+    },
+    "business_central_premium": {
+      "label": "Business Central Premium",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+    },
+    "business_central_team_member": {
+      "label": "Business Central Team Member",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+    },
+    "business_central_device": {
+      "label": "Business Central Device",
+      "price": null,
+      "unit": "device/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing#device-licenses"
+    },
+    "business_central_additional_environment": {
+      "label": "Business Central Additional Environment Add-on",
+      "price": null,
+      "unit": "environment/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-capacity"
+    },
+    "business_central_database_capacity_1gb": {
+      "label": "Business Central Database Capacity (1 GB)",
+      "price": null,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-capacity"
+    },
+    "business_central_database_capacity_100gb": {
+      "label": "Business Central Database Capacity (100 GB)",
+      "price": null,
+      "unit": "100 GB/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-capacity"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Credits, pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "power_apps_premium": {
+      "label": "Power Apps Premium",
+      "price": 20,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_automate_premium": {
+      "label": "Power Automate Premium",
+      "price": 15,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "power_bi_pro": {
+      "label": "Power BI Pro",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/fabric/enterprise/licenses"
+    }
+  },
+  "published_list_prices": {
+    "checkedOn": "2026-11-27",
+    "source": "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing",
+    "terms": "Per user per month, paid yearly. Microsoft states these prices are for informational purposes only and may not reflect the actual list price; the actual price comes from the CSP partner.",
+    "prices": {
+      "business_central_essentials": 80,
+      "business_central_premium": 110,
+      "business_central_team_member": 8
+    }
+  },
+  "storage_gb": {
+    "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-capacity",
+    "tenant_default": 80,
+    "per_premium": 3,
+    "per_essentials": 2,
+    "per_device": 1,
+    "per_additional_environment": 4
+  },
+  "environments": {
+    "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-capacity",
+    "included_production": 1,
+    "included_sandbox": 3,
+    "sandbox_per_additional_environment": 3
+  },
+  "external_accountant_free_max": 3,
+  "agent_credit_rates": {
+    "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-manage-consumption-billing",
+    "sales_order_agent": {
+      "analyze_email": 2,
+      "attachment_without_sales_data": 2,
+      "attachment_with_sales_data": 5,
+      "availability_check": 5,
+      "quote_or_order_action": 5,
+      "response_email": 2
+    },
+    "payables_agent": {
+      "invoice": 50,
+      "invoice_line": 5,
+      "trial_free_invoices": 50
+    },
+    "expense_agent": {
+      "expense_with_receipt": 25,
+      "approval_policy_category": 15
+    }
+  }
+}

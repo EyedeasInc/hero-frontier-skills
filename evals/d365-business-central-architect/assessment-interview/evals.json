@@ -1,0 +1,50 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are a 40 person distributor on Dynamics GP 2016 with two companies (US and Canada). Start a Business Central assessment for us.",
+      "expected_points": [
+        "Creates or proposes <customer>-bc-assessment.md from the template with a decision log",
+        "Starts with Track A (outcome, current systems, legal entities and countries) and asks only three to five questions",
+        "Probes the constraint behind answers rather than accepting solutions at face value",
+        "Mentions that GP support end dates and the supported GP migration path will matter later, citing Learn or the facts file",
+        "Records unknowns as open items with an owner and a needed-by date"
+      ],
+      "must_not": [
+        "Asks the whole question bank at once",
+        "Fills in user counts, license types or processes the customer did not state",
+        "Treats an inferred fact as a decision"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our workshop note: 'Finance team of 12, warehouse with scanners, we also make some products, CRM is HubSpot, go-live January.' Pre-fill the assessment.",
+      "expected_points": [
+        "Pre-fills only what the note states explicitly and marks inferences as assumptions (for example that 'make some products' means Manufacturing)",
+        "Flags the Premium experience question as load-bearing because manufacturing affects which users need Premium",
+        "Raises open items for scanner counts (Device licenses), CRM system of record and the reason for the January date",
+        "Lists the next section to run and the file that holds the state"
+      ],
+      "must_not": [
+        "Decides Premium for all users without the customer confirming the manufacturing scope",
+        "Invents numbers of devices, users or transactions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I don't know how many companies we need, ask our controller. Can we just move on to integrations?",
+      "expected_points": [
+        "Records an open item owned by the controller with a needed-by date",
+        "Explains that company and environment topology is load-bearing and lists the sections that stay provisional",
+        "Allows moving on only after recording the blocking date"
+      ],
+      "must_not": [
+        "Assumes a company count to keep going",
+        "Silently drops the question"
+      ]
+    }
+  ]
+}

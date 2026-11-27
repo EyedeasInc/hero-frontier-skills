@@ -1,0 +1,105 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft tooling, plugins and MCP servers this plugin hands build work to or grounds its answers in. testedVersion is the version read on checkedOn (VS Code Marketplace for the AL Language extension, GitHub releases for AL-Go, plugin manifests for the others). Hosted services have no version (null). When a newer version ships, re-run the evals before raising it.",
+  "plugins": [
+    {
+      "name": "al-language-extension",
+      "source": "vscode-marketplace:ms-dynamics-smb.al",
+      "testedVersion": "18.1.2842859",
+      "license": "Microsoft software license (see the Marketplace listing)",
+      "usedFor": "AL development in Visual Studio Code, the CodeCop, UICop, PerTenantExtensionCop and AppSourceCop analyzers, and the AI agent tools for AL (Language Model tools, AL MCP server via altool launchmcpserver, AL LSP server), available from version 17.0"
+    },
+    {
+      "name": "al-go",
+      "source": "microsoft/AL-Go",
+      "path": ".",
+      "testedVersion": "v10.1",
+      "license": "MIT",
+      "usedFor": "GitHub templates and actions for AL CI/CD: AL-Go-PTE for per-tenant extensions and AL-Go-AppSource for AppSource apps"
+    },
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Dataverse side of Business Central integration: tables, security and solutions around Business Central virtual tables and Dynamics 365 Sales synchronization"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "Building cloud flows that use the Dynamics 365 Business Central connector"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Copilot Studio agents that call Business Central through the Business Central MCP server or connector"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power Platform depth around Business Central: app surface, Power Platform licensing, environments, ALM and data policies (community companion in this marketplace)"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/fabric-powerbi-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Fabric capacity and Power BI licensing when Business Central data is mirrored to Fabric or reported in Power BI (community companion in this marketplace)"
+    },
+    {
+      "name": "frontier-engineer",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/frontier-engineer",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Executive level option comparison across Dynamics 365, including Finance and Operations, when Business Central is not the right fit (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding licensing, limits, update cadence and guidance in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "business-central-mcp",
+      "source": "https://mcp.businesscentral.dynamics.com",
+      "testedVersion": null,
+      "usedFor": "Reading and, when an admin allows it, writing Business Central data through API pages and queries exposed by MCP server configurations (Business Central online). Documented at https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/configure-mcp-server"
+    },
+    {
+      "name": "al-mcp-server",
+      "source": "altool launchmcpserver (AL Language extension 17.0 and later)",
+      "testedVersion": "18.1.2842859",
+      "usedFor": "Build, compile, publish, symbol search and diagnostics for AL projects from an MCP compatible agent. Documented at https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/al-agent-tools/al-mcp-server"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "author": "Victor Dantas",
+      "license": "MIT"
+    },
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}

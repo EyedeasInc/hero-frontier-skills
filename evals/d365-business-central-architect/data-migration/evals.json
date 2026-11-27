@@ -1,0 +1,46 @@
+{
+  "skill_name": "data-migration",
+  "plugin": "d365-business-central-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We run Business Central on-premises version 19 on SQL Server 2019 and want to move online. What is the path?",
+      "expected_points": [
+        "Says versions 15 to 24 must upgrade on-premises to at least 25 before cloud migration, citing Learn",
+        "Checks SQL Server 2016 or later and compatibility level 130",
+        "Warns to postpone updates on the target environment until migration and data upgrade complete",
+        "Plans rehearsals, reconciliation and cut-over"
+      ],
+      "must_not": [
+        "Says version 19 can migrate directly to online"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are leaving a non-Microsoft ERP with 12 years of history. The CFO wants all of it in Business Central.",
+      "expected_points": [
+        "Frames history depth as a decision with finance, with options: summarized balances, open items only, archive kept read-only",
+        "Links history to database size and capacity cost",
+        "Recommends configuration packages or a partner tool, opening balances through journals, and Yun Zhu's configuration package cautions (credited)",
+        "Offers an ADR for the history decision"
+      ],
+      "must_not": [
+        "Claims ledger entries can be loaded directly through configuration packages",
+        "Accepts full history without discussing cost and retention"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How long do we have on Dynamics GP, and does Microsoft have a migration tool?",
+      "expected_points": [
+        "GP technical support ends December 31, 2029, security updates until April 30, 2031",
+        "Built-in migration from GP 2015 and later to Business Central online, with SQL Server 2016 or later and compatibility level 130",
+        "Cites Microsoft Learn"
+      ],
+      "must_not": [
+        "Gives a different end date without a source"
+      ]
+    }
+  ]
+}
