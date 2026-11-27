@@ -32,9 +32,11 @@
     },
     "m365_copilot": {
       "label": "Microsoft 365 Copilot (enterprise add-on)",
-      "price": null,
+      "price": 30,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+      "source": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+      "condition": "US list price from Microsoft's Microsoft 365 Copilot enterprise pricing page, paid yearly (annual subscription). Requires a qualifying Microsoft 365 plan. Microsoft notes prices shown are for marketing purposes and the actual price comes from checkout or the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "m365_e5": {
       "label": "Microsoft 365 E5",

@@ -106,8 +106,9 @@ def estimate(s, pricing):
             e7 = users * p["m365_e7"]
             if p["m365_e5"] is None or p["m365_copilot"] is None:
                 row["e7_comparison"] = {"e7_monthly": e7, "addon_path_monthly": None}
-                quote_needed.append("m365_e5 and m365_copilot (to compare E7 for {})"
-                                    .format(g.get("group")))
+                missing = [k for k in ("m365_e5", "m365_copilot") if p[k] is None]
+                quote_needed.append("{} (to compare E7 for {})"
+                                    .format(" and ".join(missing), g.get("group")))
             else:
                 addon = users * (p["m365_e5"] + p["m365_copilot"] + p["agent_365"])
                 row["e7_comparison"] = {"e7_monthly": e7, "addon_path_monthly": addon,

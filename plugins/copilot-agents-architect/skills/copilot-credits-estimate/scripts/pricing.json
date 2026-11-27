@@ -11,10 +11,12 @@
     },
     "copilot_studio_pack": {
       "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
-      "price": null,
+      "price": 200,
       "unit": "pack/month",
       "credits_per_unit": 25000,
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+      "source": "https://www.microsoft.com/en-us/copilot/pricing/copilot-studio",
+      "condition": "US list price from Microsoft's Copilot Studio pricing page, per tenant pack of 25,000 Copilot Credits per month. The page shows the price per month and does not state the billing term, so confirm the commitment on the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "copilot_credit_prepurchase": {
       "label": "Copilot Credit prepurchase plan (Copilot Credit Commit Units, one year)",
@@ -23,10 +25,20 @@
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
     },
     "m365_copilot": {
-      "label": "Microsoft 365 Copilot (per user add-on)",
-      "price": null,
+      "label": "Microsoft 365 Copilot (enterprise add-on)",
+      "price": 30,
       "unit": "user/month",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+      "source": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+      "condition": "US list price from Microsoft's Microsoft 365 Copilot enterprise pricing page, paid yearly (annual subscription). Requires a qualifying Microsoft 365 plan. Microsoft notes prices shown are for marketing purposes and the actual price comes from checkout or the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
+    },
+    "m365_copilot_business": {
+      "label": "Microsoft 365 Copilot Business (add-on for Microsoft 365 business plans)",
+      "price": 21,
+      "unit": "user/month",
+      "source": "https://www.microsoft.com/en-us/copilot/pricing/business",
+      "condition": "US list price from Microsoft's Microsoft 365 Copilot business pricing page, paid yearly (annual subscription). The page shows a promotional $18.00 for the first year on annual commitments from July 1, 2026 to December 31, 2026; paid monthly it is $25.20. A quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     },
     "m365_business_standard_with_copilot": {
       "label": "Microsoft 365 Business Standard with Copilot (up to 300 users, annual)",

@@ -72,10 +72,12 @@
     },
     "copilot_studio_pack": {
       "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
-      "price": null,
+      "price": 200,
       "unit": "pack/month",
       "credits_per_unit": 25000,
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+      "source": "https://www.microsoft.com/en-us/copilot/pricing/copilot-studio",
+      "condition": "US list price from Microsoft's Copilot Studio pricing page, per tenant pack of 25,000 Copilot Credits per month. The page shows the price per month and does not state the billing term, so confirm the commitment on the customer's quote; a quote always overrides this figure.",
+      "checkedOn": "2026-11-27"
     }
   },
   "copilot_credit_rates": {
