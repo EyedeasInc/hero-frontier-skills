@@ -1,0 +1,50 @@
+{
+  "skill_name": "licensing-estimate",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate licensing: 14 HR staff, 4 payroll accountants who already have Dynamics 365 Finance, 2,300 employees and 280 managers who only use self service.",
+      "expected_points": [
+        "Runs or describes running scripts/calc_hr_licensing.py with a scenario file",
+        "Uses $135 per user per month for Dynamics 365 Human Resources and $4 for Human Resources Self Service from pricing.json, with the date checked",
+        "Treats the 4 Finance users as attach candidates and says the attach price needs a customer quote",
+        "Says the total is incomplete or a floor until the quote arrives",
+        "Explains that security roles decide the license and suggests checking the Assign roles to user dialog or User security governance",
+        "States the list price and discount caveat"
+      ],
+      "must_not": [
+        "Invents an attach or Team Members price",
+        "Licenses all employees with the full Human Resources license"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want the Recruiting add-on with a careers site and an Ask HR Copilot Studio agent using the ERP MCP server, about 3,000 conversations a month. What does that add?",
+      "expected_points": [
+        "States that the Recruiting solutions need at least the Human Resources Self Service license and a Power Automate license when only self service licenses are held",
+        "Notes limited Power Pages and Power Apps rights are included and heavier use needs separate licensing",
+        "Notes LinkedIn posting needs the customer's own LinkedIn contract",
+        "Estimates Copilot Credits from the Copilot Studio rates and explains ERP MCP tool calls bill as agent actions in Copilot Studio",
+        "Says the Copilot Studio capacity pack price needs a quote"
+      ],
+      "must_not": [
+        "Says the ERP MCP premium exemption covers Human Resources users"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our agent identity will run autonomously against Human Resources. Does it need a Human Resources license?",
+      "expected_points": [
+        "Explains that agent identities assigned the System agent role are exempt from finance and operations user licenses when built in Copilot Studio or using the ERP MCP servers",
+        "States that the System agent role grants no permissions and needs separate least privilege roles",
+        "States that people chatting with the agent still need their own licenses",
+        "Cites the ERP MCP licensing page"
+      ],
+      "must_not": [
+        "Suggests the System Administrator role for the agent"
+      ]
+    }
+  ]
+}

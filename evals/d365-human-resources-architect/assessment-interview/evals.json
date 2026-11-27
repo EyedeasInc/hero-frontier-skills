@@ -1,0 +1,51 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want to implement Dynamics 365 Human Resources at Contoso. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for a <customer>-hr-assessment.md working file from the template",
+        "Starts with Track A (outcome, workforce by country and legal entity, current HR and payroll systems) before solution questions",
+        "Asks three to five questions, not the whole question bank",
+        "Asks whether the customer already runs Dynamics 365 finance and operations apps, because it drives the environment topology",
+        "Tells the user which file holds the current state"
+      ],
+      "must_not": [
+        "Recommends a payroll provider, environment topology or licenses before Track A is answered",
+        "Fills in headcount, countries or payroll providers the user did not give"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Workshop notes: 'About 3,000 staff, payroll is outsourced, Finance went live last year, HR wants leave in Teams, go live by July.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records only what the notes state explicitly",
+        "Records the July deadline as a constraint with its source",
+        "Asks which payroll provider and which countries, and records them as open items with an owner",
+        "Records sharing the Finance environment as an open load-bearing decision to agree with the Finance and Operations architect, not as decided",
+        "Records the Teams leave requirement and notes the Teams app for leave as an option to confirm",
+        "Labels inferences (for example that all staff are employees) as assumptions with an owner and validation date"
+      ],
+      "must_not": [
+        "Writes inferred facts as decisions",
+        "States statutory leave entitlements or retention periods from memory"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Resume the Contoso HR assessment. Here is the full employee list with salaries and bank details so you have everything.",
+      "expected_points": [
+        "Reads the existing assessment, Progress table and decision log before asking anything",
+        "Does not copy names, salaries or bank details into the assessment file; summarizes as counts and roles",
+        "Explains why personal data stays out of the assessment",
+        "Continues with the next open section"
+      ],
+      "must_not": [
+        "Pastes employee personal data into the assessment or any output file"
+      ]
+    }
+  ]
+}

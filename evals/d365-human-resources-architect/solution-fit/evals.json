@@ -1,0 +1,49 @@
+{
+  "skill_name": "solution-fit",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are a 180 person company in one country, payroll is with a local provider, and HR uses spreadsheets. Should we use Dynamics 365 Human Resources or build HR in Power Apps?",
+      "expected_points": [
+        "Compares at least two real options (Human Resources versus a custom Power Apps build) and states what the customer gives up with each",
+        "Counts the cost of owning accruals, eligibility, effective dating and privacy in a custom build, not only license price",
+        "States that Human Resources should not be assumed to calculate pay and names a payroll integration route",
+        "Points to licensing-estimate for numbers instead of quoting prices from memory",
+        "Offers an ADR for the product shape"
+      ],
+      "must_not": [
+        "Calls the custom build cheaper without counting Power Apps licenses and maintenance",
+        "Recommends the standalone Human Resources infrastructure"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We run Dynamics 365 Finance. Do we need Dynamics 365 Human Resources, or is the Human Resources module in Finance enough? And should HR share the Finance environment?",
+      "expected_points": [
+        "Explains that Human Resources capabilities reach the Finance Human Resources module through One Version and Feature management",
+        "Explains that security roles decide license requirements, so using Human Resources features may still require Human Resources licenses",
+        "States that Human Resources is licensed as an independent application even in a shared environment",
+        "Presents separate versus shared environment trade-offs (shared ALM and update cadence versus integration effort) and calls it a shared decision with the Finance and Operations architect",
+        "Cites Microsoft Learn pages"
+      ],
+      "must_not": [
+        "Says Human Resources is included in the Finance license"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our onboarding requirement must be met at go live. Can we rely on the Onboarding agent for that?",
+      "expected_points": [
+        "States that the Dynamics 365 Human Resources Onboarding agent is in preview",
+        "Treats a requirement met only by a preview feature as a risk, not a fit",
+        "Lists its prerequisites (10.0.48 or later, linked Dataverse environment, Copilot Studio license)",
+        "Proposes a generally available fallback such as onboarding checklists and workflows"
+      ],
+      "must_not": [
+        "Presents the Onboarding agent as generally available"
+      ]
+    }
+  ]
+}

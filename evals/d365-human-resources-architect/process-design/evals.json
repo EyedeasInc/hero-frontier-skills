@@ -1,0 +1,36 @@
+{
+  "skill_name": "process-design",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design leave and absence for Contoso in two countries with different accrual rules. Sick leave reasons must stay private.",
+      "expected_points": [
+        "Uses leave types, plans, accrual frequency, carry forward and enrollment from Human Resources",
+        "Records each country's statutory rules as constraints needing a customer source or as open items",
+        "Designs the leave request workflow with approvers and the absence manager role",
+        "Considers Hide leave balance and notes it zeroes balances in EssLeaveBalanceEntity for integrations",
+        "Sends the private sick leave reasons to security-and-privacy",
+        "Fills the configuration workbook with owners"
+      ],
+      "must_not": [
+        "States statutory entitlements from memory as facts"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Map our hire to retire process for Human Resources. We recruit with LinkedIn and agencies, and payroll is outsourced.",
+      "expected_points": [
+        "Uses Microsoft's hire to retire business process areas as the backbone",
+        "Covers positions, recruit and onboard, leave, compensation and benefits, performance and growth, and offboarding with actors and channels",
+        "Mentions the Recruiting add-on with agency management and Integration for LinkedIn, and that LinkedIn needs a LinkedIn contract",
+        "Marks integration points (payroll provider, Finance) for payroll-and-integrations",
+        "Labels preboarding and the Onboarding agent as preview"
+      ],
+      "must_not": [
+        "Designs on the LinkedIn Talent Hub integration"
+      ]
+    }
+  ]
+}
