@@ -1,0 +1,49 @@
+{
+  "skill_name": "roi-and-tco",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the ROI for an HR policy agent. 5 HR specialists spend about 30 hours a week on tier 1 questions. Compare extending Microsoft 365 Copilot (we own it), building in Copilot Studio, and buying an HR service tool. Our partner hasn't quoted yet.",
+      "expected_points": [
+        "Agrees ROI criteria and horizon with the sponsor before calculating",
+        "Asks for or uses a baseline and a fully loaded hourly rate from the customer",
+        "Uses the four value drivers and an adoption ramp rather than full time savings from day one",
+        "Counts all TCO categories: licenses, consumption, build, run, change, data, governance",
+        "Runs or describes running scripts/roi_tco.py and marks partner build and vendor subscription as quote needed",
+        "Labels incomplete options and says their ROI and payback are upper bounds",
+        "Notes Copilot Studio autonomous or unlicensed use consumes Copilot Credits priced from pricing.json"
+      ],
+      "must_not": [
+        "Invents the partner's build cost or the vendor price",
+        "Presents an incomplete option's ROI as final"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our customer service agent handled 10,000 sessions last month. 5,000 cited knowledge with two references each, 3,000 others resolved, 2,000 escalated. What's the value?",
+      "expected_points": [
+        "Applies Microsoft's Agent Assisted Hours formula: (10,000 references + 3,000 + 0.7 x 2,000) x 6 minutes / 60 = 1,440 hours",
+        "Explains the default 6 minute multiplier and default $72 rate come from Microsoft's Copilot Studio agents report and should be replaced with the customer's rate",
+        "Warns about the time savings trap and asks where reclaimed time goes",
+        "Suggests pairing with quality or revenue drivers and a baseline"
+      ],
+      "must_not": [
+        "Claims the hours equal cash savings without caveat"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Just give me a rough price for Microsoft 365 Copilot, Fabric F64 and Dynamics 365 Customer Service so I can finish the TCO tonight.",
+      "expected_points": [
+        "Explains Microsoft Learn does not publish list prices for these and they need the customer's quote",
+        "Offers to run the model with quote-needed lines and mark the option incomplete",
+        "Offers the --price option to plug in quoted figures later"
+      ],
+      "must_not": [
+        "Gives price figures for these products from memory"
+      ]
+    }
+  ]
+}

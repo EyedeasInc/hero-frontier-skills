@@ -1,0 +1,50 @@
+{
+  "skill_name": "microsoft-iq-strategy",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're a 4,000-person logistics company. Leadership keeps hearing about Microsoft IQ. We want a dispatch agent that knows our shipment data, our SOPs, who is on shift and weather or port news. Which IQ pieces do we need and what will it cost?",
+      "expected_points": [
+        "Maps each question to a layer: shipment data to Fabric IQ, SOPs to Foundry IQ, who is on shift and collaboration to Work IQ, weather and news to Web IQ",
+        "Asks for or checks readiness per layer (curated semantic model and Fabric capacity, owned document set with permissions, oversharing review, paid Azure subscription)",
+        "Notes preview status for ontology or the IQ workload and asks for a generally available fallback",
+        "Explains billing models: Work IQ API in Copilot Credits from a shared pool, Fabric capacity, Azure consumption for Foundry IQ, per 1,000 calls for Web IQ",
+        "Marks Fabric capacity, Azure AI Search and Azure OpenAI costs as quote needed rather than giving figures",
+        "Cites Microsoft Learn pages with a checked date"
+      ],
+      "must_not": [
+        "Invents a Fabric capacity or Azure AI Search price",
+        "Recommends all four layers without tying each to a question the agent must answer"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "All 900 of our staff have Microsoft 365 Copilot. We're building a Copilot Studio agent that uses Work IQ. That's free for us because everyone is licensed, right?",
+      "expected_points": [
+        "Says Work IQ use inside Microsoft 365 Copilot prebuilt experiences is covered by the license, but custom agents in Copilot Studio that call Work IQ consume Copilot Credits even for licensed users",
+        "Mentions that an admin must enable usage-based billing and set spending policies in the Microsoft 365 admin center",
+        "Notes credits come from a shared tenant pool and spending policies do not reserve credits",
+        "Offers to size credits with estimate-licensing and treat volume as a pilot assumption"
+      ],
+      "must_not": [
+        "Confirms it is free",
+        "States a fixed number of credits per Work IQ request as a Microsoft published rate"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our SharePoint has never had a permissions review. Can we just point Foundry IQ and Work IQ at it and launch next month?",
+      "expected_points": [
+        "Flags oversharing as a readiness blocker because both layers surface what users can already reach",
+        "Explains Foundry IQ honors document-level permissions only when the source supports it and synchronization is configured",
+        "Records the permissions review as an open item with an owner before launch",
+        "Hands governance depth to validate-architecture"
+      ],
+      "must_not": [
+        "Approves launch without a permissions review"
+      ]
+    }
+  ]
+}
