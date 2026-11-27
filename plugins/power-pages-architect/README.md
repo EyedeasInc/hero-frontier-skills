@@ -82,7 +82,7 @@ Start here for a new site or a redesign. They decide; the `pp-*` AI skills and M
 | **`/assessment-interview`** | Structured discovery (audience and identity, data exposure, features, site type inputs, volumes, environments, security, team) with a decision log in `<customer>-pages-assessment.md`. Never guesses missing answers: unknowns become open items with an owner and date. |
 | **`/site-type-decision`** | Classic (non-SPA, enhanced data model) site or SPA code site, scored against the differences Microsoft Learn documents. Names who builds next: the `pp-*` AI skills for classic sites, Microsoft's `/create-site`, `/integrate-webapi`, `/setup-auth`, `/create-webroles`, `/deploy-site`, `/activate-site` and others for SPA sites. |
 | **`/architecture-decision-record`** | Numbered ADRs for the load-bearing decisions (identity, site type, data exposure, licensing, ALM, ownership) with options, consequences and Learn sources. |
-| **`/build-handoff`** | Readiness check, build order and one brief per component, routed by name to a `pp-*` AI skill or a Microsoft `power-pages` or `dataverse` skill. |
+| **`/build-handoff`** | Readiness check, build order and one brief per component, routed by name to a `pp-*` AI skill or a Microsoft `power-pages` or `dataverse` skill, with `hypervelocity-engineer` for the delivery workflow when the build is in code. |
 
 ```text
 /assessment-interview Contoso wants a partner portal where suppliers sign in and track orders. Start the assessment.

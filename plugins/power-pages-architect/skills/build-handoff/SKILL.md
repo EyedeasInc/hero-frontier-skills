@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Power Pages architecture into build briefs and route each one by name: classic (non-SPA) site work to this plugin's pp-* AI skills (pp-webpage, pp-webtemplate, pp-basicform, pp-list, pp-multistepform, pp-webrole, pp-tablepermission, pp-webapi and the rest), SPA code site work and site creation to Microsoft's power-pages plugin (create-site, setup-datamodel, integrate-webapi, setup-auth, create-webroles, deploy-site, activate-site, test-site, security-review), and Dataverse schema to Microsoft's dataverse plugin. Checks readiness first, sets the build order, and lists what each brief must contain. Does not build anything itself. WHEN: hand off the Power Pages build, which skill builds this page, start building the portal design, Power Pages build plan, implementation order for a Power Pages site, create build briefs for the site, what do I run next for Power Pages."
+description: "Turn an agreed Power Pages architecture into build briefs and route each one by name: classic (non-SPA) site work to this plugin's pp-* AI skills (pp-webpage, pp-webtemplate, pp-basicform, pp-list, pp-multistepform, pp-webrole, pp-tablepermission, pp-webapi and the rest), SPA code site work and site creation to Microsoft's power-pages plugin (create-site, setup-datamodel, integrate-webapi, setup-auth, create-webroles, deploy-site, activate-site, test-site, security-review), and Dataverse schema to Microsoft's dataverse plugin, with hypervelocity-engineer for the delivery workflow when the build is in code (SPA code site, PCF, plug-ins). Checks readiness first, sets the build order, and lists what each brief must contain. Does not build anything itself. WHEN: hand off the Power Pages build, which skill builds this page, start building the portal design, Power Pages build plan, implementation order for a Power Pages site, create build briefs for the site, what do I run next for Power Pages."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -39,6 +39,15 @@ Build in dependency order so each step has what it needs.
 | 9. Hardening | `pp-headers` or Microsoft `/manage-headers`; `pp-firewall` or Microsoft `/manage-firewall`; `pp-securityreview` | Microsoft `/manage-headers`, `/manage-firewall`, `/audit-permissions`, `/scan-code` |
 | 10. Release | `pp-download`, `pp-upload` or Microsoft `/deploy-site`; Microsoft `/plan-alm` and its ALM skills | Microsoft `/plan-alm`, `/deploy-site`, `/test-site` |
 | 11. Final review | Microsoft `/security-review`, then `pp-securityreview` for the Liquid and Web API checks; `pp-cache` if changes do not show | Microsoft `/security-review`, `/test-site` |
+
+## Builds in code
+
+An SPA code site, server logic, PCF controls on forms and Dataverse plug-ins behind the site are code. Microsoft's plugins still build them; point the team to `hypervelocity-engineer` for the delivery workflow around that code (repository context, Research, Plan, Implement, Review with human gates, quality gates; `power-platform-code-handoff` for PCF and plug-ins). Give it the same brief.
+
+## Other specialists
+
+- Environments, ALM pipelines and data policies around the site, and the rest of the Power Platform solution: `power-platform-architect`.
+- A Copilot Studio agent on the site: `copilot-agents-architect`.
 
 ## What each build brief contains
 
