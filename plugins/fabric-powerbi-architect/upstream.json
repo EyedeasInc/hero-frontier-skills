@@ -8,7 +8,7 @@
       "path": "plugins/fabric-skills",
       "testedVersion": "0.3.23",
       "license": "MIT",
-      "usedFor": "Fabric workloads, e2e-fabric-cost-estimation, e2e-medallion-architecture, deployment pipelines and Git integration"
+      "usedFor": "Fabric workloads, e2e-fabric-cost-estimation, e2e-medallion-architecture, deployment pipelines and Git integration, and for Fabric IQ: ontology-cli, plan-cli, fabriciq, eventhouse-cli and activator-cli"
     },
     {
       "name": "powerbi-authoring",
@@ -50,7 +50,47 @@
       "name": "fabric-iq-mcp",
       "source": "https://learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp",
       "testedVersion": null,
-      "usedFor": "Read-only questions over governed Power BI data for agents"
+      "usedFor": "Read-only questions over governed Power BI reports and semantic models for agents and MCP clients (generally available); does not serve ontologies or data agents"
+    },
+    {
+      "name": "fabric-data-agent-mcp",
+      "source": "https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server",
+      "testedVersion": null,
+      "usedFor": "Each published Fabric data agent exposed as an MCP server with one tool (streamable HTTP, Fabric bearer token)"
+    },
+    {
+      "name": "fabric-iq-ontology-mcp",
+      "source": "https://learn.microsoft.com/fabric/iq/ontology/how-to-use-ontology-mcp-server",
+      "testedVersion": null,
+      "usedFor": "Ontology (preview) exposed to MCP clients, Copilot Studio and Foundry agents"
+    }
+  ],
+  "hostedServices": [
+    {
+      "name": "Fabric data agent",
+      "source": "https://learn.microsoft.com/fabric/data-science/concept-data-agent",
+      "testedVersion": null,
+      "usedFor": "Conversational Q&A over Fabric data (generally available); Foundry integration, evaluation SDK, Build agent with AI, topics and service principal support are preview"
+    },
+    {
+      "name": "Ontology (Fabric IQ)",
+      "source": "https://learn.microsoft.com/fabric/iq/ontology/overview",
+      "testedVersion": null,
+      "usedFor": "Shared business vocabulary over OneLake data (preview); old experience retires January 31, 2027"
+    },
+    {
+      "name": "Operations agent (Real-Time Intelligence)",
+      "source": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent",
+      "testedVersion": null,
+      "usedFor": "Monitoring live eventhouse or ontology data with rules and governed actions (preview)"
+    }
+  ],
+  "tools": [
+    {
+      "name": "fabric-data-agent-sdk",
+      "source": "pypi:fabric-data-agent-sdk",
+      "testedVersion": "0.1.36a0",
+      "usedFor": "Programmatic data agent evaluation (evaluate_data_agent, evaluate_few_shots), preview"
     }
   ],
   "inspiredBy": [

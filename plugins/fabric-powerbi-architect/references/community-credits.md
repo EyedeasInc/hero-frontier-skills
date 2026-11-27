@@ -12,7 +12,7 @@ This plugin follows the repository [knowledge policy](../../../KNOWLEDGE_POLICY.
 
 ## Microsoft official plugins and MCP servers (the base layer)
 
-Listed with tested versions in [`upstream.json`](../upstream.json): `skills-for-fabric` (fabric-skills, powerbi-authoring), `Dataverse-skills` (dataverse), and the Microsoft Learn, Fabric Core, Power BI Authoring and Fabric IQ MCP servers.
+Listed with tested versions in [`upstream.json`](../upstream.json): `skills-for-fabric` (fabric-skills, powerbi-authoring), `Dataverse-skills` (dataverse), the Microsoft Learn, Fabric Core, Power BI Authoring, Fabric IQ, Fabric data agent and ontology MCP servers, and the Fabric data agent Python SDK.
 
 ## Microsoft Learn (authoritative)
 
@@ -36,6 +36,40 @@ Dataverse and Dynamics 365 data
 - Power BI modeling guidance for Power Platform: https://learn.microsoft.com/power-bi/guidance/powerbi-modeling-guidance-for-power-platform
 - Power BI report from Dataverse: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-powerbi-connector
 - OneLake security: https://learn.microsoft.com/fabric/onelake/security/get-started-security
+
+Fabric IQ, data agents and operations agents
+- What is Fabric IQ?: https://learn.microsoft.com/fabric/iq/overview
+- Get started with Fabric IQ: https://learn.microsoft.com/fabric/iq/get-started-with-fabric-iq
+- Fabric IQ integrations overview: https://learn.microsoft.com/fabric/iq/connectors/overview
+- What is ontology (preview)?: https://learn.microsoft.com/fabric/iq/ontology/overview
+- Generate an ontology from semantic models: https://learn.microsoft.com/fabric/iq/ontology/how-to-generate-from-semantic-models
+- Troubleshoot ontology: https://learn.microsoft.com/fabric/iq/ontology/resources-troubleshooting
+- Ontology billing and capacity usage: https://learn.microsoft.com/fabric/iq/ontology/resources-capacity-usage
+- Ontology as an MCP server: https://learn.microsoft.com/fabric/iq/ontology/how-to-use-ontology-mcp-server
+- Semantic views (preview): https://learn.microsoft.com/fabric/fundamentals/semantic-views-overview
+- Graph in Microsoft Fabric: https://learn.microsoft.com/fabric/graph/overview
+- What is planning in Fabric?: https://learn.microsoft.com/fabric/iq/plan/overview
+- Planning billing and usage: https://learn.microsoft.com/fabric/iq/plan/resources/billing-fabric-plan
+- Fabric data agent concepts: https://learn.microsoft.com/fabric/data-science/concept-data-agent
+- Create a Fabric data agent: https://learn.microsoft.com/fabric/data-science/how-to-create-data-agent
+- Data agent tenant settings: https://learn.microsoft.com/fabric/data-science/data-agent-tenant-settings
+- Data agent sharing and permissions: https://learn.microsoft.com/fabric/data-science/data-agent-sharing
+- Data agent runtimes: https://learn.microsoft.com/fabric/data-science/data-agent-runtime
+- Build agent with AI: https://learn.microsoft.com/fabric/data-science/data-agent-creator-agent-overview
+- Example queries: https://learn.microsoft.com/fabric/data-science/data-agent-example-queries
+- Evaluate your data agent: https://learn.microsoft.com/fabric/data-science/evaluate-data-agent
+- Data agent in Microsoft Copilot: https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-365-copilot
+- Co-publishers in Microsoft Copilot: https://learn.microsoft.com/fabric/data-science/data-agent-enable-co-publishers
+- Data agent as a tool in Copilot Studio: https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool
+- Data agent in Foundry with Fabric IQ: https://learn.microsoft.com/fabric/data-science/data-agent-foundry-fabric-iq
+- Data agent as an MCP server: https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server
+- Data agent consumption: https://learn.microsoft.com/fabric/fundamentals/data-agent-consumption
+- Operations agents: https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent
+- Operations agent actions: https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-actions
+- Operations agent capacity and billing: https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-billing
+- Operations agent transparency note: https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-transparency-note
+- Outbound access protection for operations agents: https://learn.microsoft.com/fabric/security/workspace-outbound-access-protection-operations-agent
+- Fabric operations and meters: https://learn.microsoft.com/fabric/enterprise/fabric-operations
 
 Modeling and reports
 - Star schema: https://learn.microsoft.com/power-bi/guidance/star-schema
