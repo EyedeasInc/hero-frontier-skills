@@ -34,6 +34,12 @@
       "category": "architecture"
     },
     {
+      "name": "copilot-agents-architect",
+      "source": "./plugins/copilot-agents-architect",
+      "description": "Microsoft 365 Copilot and agents architect, low code first: assessment interview with a decision log, extend or build decision from Copilot as is to Copilot Studio harnesses, declarative and Copilot Studio agent design, knowledge and grounding with Work IQ, Copilot Credits estimates from Microsoft published rates with quotes asked for everywhere else, adoption plans, agent ALM, ADRs and build handoff to Microsoft's official plugins.",
+      "category": "architecture"
+    },
+    {
       "name": "power-pages-architect",
       "source": "./plugins/power-pages-architect",
       "description": "Power Pages architect, a superset of Microsoft's power-pages plugin: runs an assessment interview with a decision log that never guesses missing answers, decides classic (non-SPA, enhanced data model) versus SPA code site from Microsoft Learn, records architecture decisions, plans security and licensing, builds classic sites record by record with its pp-* AI skills (pages, templates, forms, lists, navigation, Liquid, Web API, web roles, table and column permissions, headers, WAF, data model and Bootstrap migration, licensing estimates) and hands SPA work to Microsoft's plugin by skill name. Formerly powerpages-non-spa-site. Works in Claude Code and GitHub Copilot (CLI and VS Code).",

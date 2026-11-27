@@ -50,6 +50,18 @@
       "category": "Productivity"
     },
     {
+      "name": "copilot-agents-architect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/copilot-agents-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "power-pages-architect",
       "source": {
         "source": "local",
