@@ -85,7 +85,7 @@ Add the marketplace in `settings.json`, then install from the Extensions view (`
 Thank you to the MVPs, practitioners, teams and open source maintainers whose public work these plugins build on. [COMMUNITY.md](COMMUNITY.md) lists every one of them, with links to their work and the plugins that draw on it.
 
 <!-- community:top -->
-Credited across the most plugins: Mamdouh Ibrahim (14 plugins), Elliot Margot (4 plugins), Tim Leung (2 plugins) and Tomas Prokop (2 plugins).
+Credited across the most plugins: Mamdouh Ibrahim (14 plugins), Elliot Margot (4 plugins), Reza Dorrani (2 plugins), Tim Leung (2 plugins) and Tomas Prokop (2 plugins).
 <!-- /community:top -->
 
 ## Contributing

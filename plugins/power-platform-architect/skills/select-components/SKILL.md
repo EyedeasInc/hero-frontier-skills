@@ -34,6 +34,8 @@ Apply these in order. Each row is a rule of thumb, not a law; the reason column 
 
 ### Interface per persona
 
+Start from the job to be done, then pick the app type (field notes in `../../references/field-notes.md` credit Shane Young and Reza Dorrani for this framing).
+
 | Persona and need | Choose | Watch for |
 |---|---|---|
 | Employees working many related records, process stages, desktop first | **Model-driven app** | Standard look; customization through forms, views, generative pages. Build with `model-apps`. |

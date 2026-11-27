@@ -33,7 +33,7 @@ For Power Apps, Power Automate, Dataverse capacity and Power Pages, use the `pow
    - Copilot Chat users without the license: does the agent use SharePoint, connectors, embedded files or Dataverse? Then usage-based billing must be on, and email, people or Teams knowledge will not work at all for them.
    - Government cloud: usage-based billing is not supported in GCC and GCC High.
    - Agent flows outside **When an agent calls the flow**, and every autonomous trigger: billed at the standard rate.
-   - Microsoft Copilot harness: billing starts while building and testing; budget for build and evaluation, not only production.
+   - Microsoft Copilot harness: billing starts while building and testing; budget for build and evaluation, not only production. Before makers start, give each environment a credit allocation and clear **Draw from the available capacity in my tenant** where the allocation should be a cap (an environment group rule can enforce it), decide the billing model, and provide a governed place to learn and test ([manage costs for the Microsoft Copilot harness](https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness)). Daniel Christian's checklist for the new Copilot Studio experience makes the same points and adds a Center of Excellence review before agents grow (credited in `../../references/community-credits.md`).
    - Evaluations and AI review steps in pipelines consume credits.
    - Bring-your-own-model (including Foundry models) bills separately.
    - Shared pool: capacity allocated to Power Platform environments reduces what Cowork and Work IQ can use; spending policies limit, they do not reserve.

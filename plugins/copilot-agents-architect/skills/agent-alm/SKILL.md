@@ -15,7 +15,7 @@ Environment strategy and data policies for the Power Platform estate belong to `
 
 ## Steps
 
-1. **Environments.** At least development, test and production. Development and test as sandbox, production as production type. An Entra security group per environment. Managed Environments on test and production to block unmanaged customizations. Align the **Knowledge sources for agents** setting across stages so a source allowed in test is not blocked in production. Add environments only for a real problem (early release ring, hotfix).
+1. **Environments.** At least development, test and production. Development and test as sandbox, production as production type. An Entra security group per environment. Managed Environments on test and production to block unmanaged customizations. Align the **Knowledge sources for agents** setting across stages so a source allowed in test is not blocked in production. Add environments only for a real problem (early release ring, hotfix). Daniel Christian's five tips for custom agents line up with this: decide early whether the agent is internal or external (external needs stronger security and compliance), give it dedicated environments, plan message consumption, build inside solutions and use the reporting tools from day one (credited in `../../references/community-credits.md`).
 2. **Golden rules** (Microsoft's): customize only in development; always work in a custom solution set as the preferred solution; custom publisher and prefix; separate solutions only for independent deployment; environment variables for settings and secrets (secret type backed by Azure Key Vault); deploy managed; promote the same artifact; automate as importance grows.
 3. **Choose the approach.**
 

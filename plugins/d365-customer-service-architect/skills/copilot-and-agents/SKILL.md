@@ -20,6 +20,7 @@ Microsoft has renamed Copilot Studio bots to agents and human agents to customer
 - **Who gets it:** representatives in default experience profiles get Copilot features; create custom experience profiles to limit features per group. Custom security roles need the Copilot table privileges and **prvIntelligenceUsage**.
 - **Region:** ask a question, compose an email and summaries are generally available in North America and in preview in other supported regions. Outside the in-region geographies Learn lists (United States, Australia, India, United Kingdom, GCC and GCC High), data movement across regions must be allowed before opt-in; Europe has it on by default. Record the customer's data residency decision before turning anything on.
 - **Microsoft 365 Copilot in the app** needs Dynamics 365 Enterprise or Premium for Dataverse grounding and a Microsoft 365 Copilot license for Work IQ. Service Agent brings case summaries, knowledge answers and case actions into Microsoft 365 Copilot and other apps where Copilot is enabled.
+- **Service Agent in practice.** Dian Taylor's hands-on test (credited in `../../references/community-credits.md`) found that Service Agent responses could take around 13 seconds, slow for a live call, and that it did not always surface related Teams chats and Outlook email unless asked explicitly. She recommends running it alongside the existing Copilot in Customer Service rather than replacing it for now. Configuration is done in chat (maker mode) at organization, app profile or personal scope, and it needs settings in the Microsoft 365 admin center, the Power Platform admin center and the model-driven app. Pilot it with a few representatives and measure before committing.
 - **Review before send:** representatives review AI output before it reaches a customer. Record transcripts of Copilot interactions if the customer wants to measure use and quality.
 - Carl de Souza's hands-on walkthrough (credited) shows the representative experience; settings have since moved, so configure from the current Learn pages.
 
@@ -32,6 +33,8 @@ Microsoft has renamed Copilot Studio bots to agents and human agents to customer
 | Customer Knowledge Management Agent | Drafts and updates knowledge from closed cases | Who approves before publishing |
 | Quality Evaluation Agent and Quality Assurance Agent | Evaluates interactions against a supervisor-defined framework; real-time and closed conversation evaluation in preview | Evaluation criteria, works council or HR approval |
 | Service Operations Agent | Conversational configuration and troubleshooting for admins | Who may use it in production |
+
+For Quality Evaluation Agent, settle the evaluation framework before setup. Taylor's configuration guide notes that turning on criteria scoring cannot be undone, built-in criteria can be copied but not edited, a question marked critical fails the whole evaluation, and simulations run on recent records and consume Copilot Credits. Cases are evaluated in Customer Service and conversations in Contact Center.
 
 All of these consume Copilot Credits through prepaid capacity or pay-as-you-go linked to the environment. When the quota is depleted, the capability stops until capacity is added. Microsoft does not publish a per case rate; estimate with Microsoft's estimator or a pilot, and put the figure into `licensing-estimate` as a customer estimate.
 
@@ -65,6 +68,7 @@ The Dynamics 365 CX MCP Server - Service exposes case, knowledge, timeline and e
 
 - Name an owner for each agent, its knowledge and its credit budget. Set monthly consumption limits per agent in the Power Platform admin center.
 - Decide approval levels for autonomous actions (create, update, resolve, close, publish).
+- **Governance policies for outbound email** check emails written by representatives or by AI before they are sent, with three enforcement modes (flag silently, warn and allow sending, block) and a separate strictness level ([governance policies](https://learn.microsoft.com/dynamics365/customer-service/use/use-governance-policies)). Following Dian Taylor's guide: start new policies in flag mode so supervisors can review violations without interrupting representatives, run the simulation (up to 30 emails) before publishing, expect warn overrides to log an extra violation, and remember that attachment checks read text in .docx, .pdf and .txt files only. The generated policy instructions are changed by editing the description and regenerating, and every generation consumes Copilot Credits.
 - Record AI decisions as ADRs: harness, autonomy level, data movement, billing model.
 
 ## Output

@@ -51,6 +51,8 @@ Run `knowledge-and-grounding` for each source. In the design, list source, scope
 | Operate a system with no API through its screens | Computer use | 5 credits per step (15 premium), plus Cloud PC hours; hosted browser is preview and not for production |
 | Delegate to another agent | Child, connected or A2A agent | Depends on the called agent |
 
+Inside a workflow, keep the deterministic steps (connectors, conditions, loops, variables) separate from the AI steps (agent, prompt, classify, Microsoft 365 Copilot, human review), and use a human review step before anything costly or customer facing. Reza Dorrani's workflow tutorials show the pattern on email triage (classify, then a different AI block per branch) and on document approvals (an agent node with structured JSON output feeding a deterministic approval and an audit log). Daniel Christian notes that an inline agent built inside a workflow is not registered in Agent 365, so record inline agents in the agent inventory yourself if governance depends on that registry (both credited in `../../references/community-credits.md`; check [the agent node in workflows](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow) for current behavior).
+
 For each tool, write its description, inputs and outputs, authentication (user or maker credentials) and what happens on failure.
 
 ## 5. Autonomy and triggers
@@ -66,6 +68,7 @@ For each tool, write its description, inputs and outputs, authentication (user o
 - **Connected Copilot Studio agents**: separate owners and release cadence in the same environment.
 - **A2A agents** (GA on the standard harness): agents hosted elsewhere that implement A2A; you are responsible for data flows, quality, permissions and oversight of external agents.
 - **Foundry, Fabric data, Agents SDK agents**: preview as connected agents.
+- **Agents or workflows as the orchestrator.** Daniel Christian's comparison: orchestrating sub-agents from an agent relies on instructions alone, needs the sub-agents published, and is the route when you must call external agents; orchestrating from a workflow gives explicit steps (classify, conditions, human review) with inline or existing agents, suits autonomous scenarios, but cannot call external agents. Pick per scenario and record it.
 - Keep the parent's instructions explicit about the orchestration pattern and keep each sub-agent description distinct.
 
 ## 7. Channels and authentication
