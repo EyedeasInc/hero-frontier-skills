@@ -62,6 +62,18 @@
       "category": "Productivity"
     },
     {
+      "name": "ai-governance-architect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai-governance-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "power-pages-architect",
       "source": {
         "source": "local",
