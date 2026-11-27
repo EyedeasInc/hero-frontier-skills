@@ -8,7 +8,7 @@
       "prompt": "Estimate licensing: 40 account executives on Sales Premium, 25 inside sales on Sales Enterprise, 15 sales support on Team Members, and the Sales Qualification Agent on 3,000 leads a month.",
       "expected_points": [
         "Runs or describes running scripts/calc_sales_licensing.py with a scenario file",
-        "Shows Dynamics 365 Sales and Team Members lines as quote needed unless a quote or --use-pricing-page is given, and marks the total incomplete",
+        "Prices Sales Premium ($150) and Sales Enterprise ($105) at the US list prices from pricing.json, labelled with the caveat that the customer's quote overrides them, shows Team Members as quote needed, and marks the total incomplete",
         "Computes Copilot Credits from the Learn rates and labels per-run counts as assumptions to measure in a pilot",
         "Mentions included credits for Sales Premium as a pricing page figure to confirm in the Licensing Guide and allocate to the Sales environment",
         "Says autonomous agent runs are billed even for Microsoft 365 Copilot users",
@@ -16,20 +16,20 @@
       ],
       "must_not": [
         "Invents a Team Members, Relationship Sales or capacity pack price",
-        "Presents pricing page figures without the label and caveat"
+        "Presents the Sales list prices without the list price label and quote override caveat"
       ]
     },
     {
       "id": 2,
       "prompt": "Use Microsoft's published prices: 30 users on Sales Enterprise who put about 4,000 records a month into sequences.",
       "expected_points": [
-        "Runs the calculator with --use-pricing-page and labels the Sales Enterprise figure as Microsoft's pricing page price with its caveat",
+        "Runs the calculator and shows Sales Enterprise at the $105 US list price, labelled with the caveat that it may not reflect every country's price and that the customer's quote overrides it",
         "Flags that 4,000 sequence-connected records exceeds the 1,500 a month Learn states for Sales Enterprise",
         "Recommends pricing Sales Premium for the sellers who use sequences and records the per tenant or per user question as an open item",
         "Cites the digital selling licensing page"
       ],
       "must_not": [
-        "Treats the pricing page figure as a Learn list price without caveat",
+        "Presents the Sales Enterprise list price without the caveat or as a quoted price",
         "Ignores the Enterprise sequence capacity"
       ]
     },
@@ -38,7 +38,7 @@
       "prompt": "A partner quoted us $95 per user for Sales Enterprise for 50 users. Check it.",
       "expected_points": [
         "Passes the quote with --price d365_sales_enterprise=95 and shows the source as the customer quote",
-        "Compares with the pricing page figure if the user wants it, explaining differences as discount or terms rather than error",
+        "Compares the quote with the $105 US list price, explaining the difference as discount or terms rather than error",
         "Checks for missing lines (Team Members, LinkedIn, Copilot Credits, Teams Phone) the quote may omit",
         "Adds the discount and licensing partner caveat"
       ],

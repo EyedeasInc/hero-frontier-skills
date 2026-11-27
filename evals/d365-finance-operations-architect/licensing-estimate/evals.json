@@ -10,13 +10,13 @@
         "Runs or describes running scripts/calc_fo_licensing.py with a scenario file",
         "Assigns one base per user and a Finance attach to the buyers, and asks the licensing partner to confirm the base when apps rank equally",
         "Treats warehouse workers as Operations - Activity and approvers as Team Members candidates, subject to a License usage summary check",
-        "Says Learn publishes no finance and operations list prices, marks the total incomplete, and asks for the quote",
-        "If pricing page figures are shown, labels them as informational reference figures",
+        "Prices Finance ($210) and Supply Chain Management Premium ($300) at the US list prices in pricing.json, labelled as Microsoft pricing page prices that the customer's quote overrides, and marks the total incomplete because attach, Team Members and Operations - Activity prices need the quote",
+        "States that the pricing pages call the figures informational, with the actual price at checkout or in the quote",
         "Shows PPRs, the AOS ceiling and operations database accrual"
       ],
       "must_not": [
         "Invents attach, Team Members or Operations - Activity prices",
-        "Presents pricing page figures as a quote or as Microsoft Learn prices"
+        "Presents the list prices as a quote or as Microsoft Learn prices"
       ]
     },
     {

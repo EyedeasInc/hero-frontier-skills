@@ -36,7 +36,7 @@
       "prompt": "How much will the Scheduling Operations Agent cost us for 60 technicians?",
       "expected_points": [
         "Explains it is billed in Copilot Credits based on resources per optimization, with prepaid packs consumed before pay-as-you-go",
-        "Uses the published $0.01 per credit pay-as-you-go rate and says the pack price needs a quote",
+        "Uses the published $0.01 per credit pay-as-you-go rate and the $200 capacity pack US list price, noting a quote overrides it",
         "Does not invent a credits per optimization figure and recommends measuring in a pilot",
         "Notes the agent is in preview"
       ],

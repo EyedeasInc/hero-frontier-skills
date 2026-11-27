@@ -23,12 +23,12 @@
       "prompt": "Record the decision to use pay-as-you-go instead of capacity packs. Our CFO Jane Doe approved it yesterday.",
       "expected_points": [
         "Status Accepted, decided by Jane Doe with the date",
-        "Options include packs (price from quote), pay-as-you-go at $0.01 per credit, and the prepurchase plan (quote)",
+        "Options include packs at the $200 US list price (a quote overrides it), pay-as-you-go at $0.01 per credit, and the prepurchase plan (quote)",
         "Consequences include no 125 percent prepaid enforcement risk but variable monthly cost, and a monthly limit or alerts",
         "Links back to the decision log and updates the ADR index"
       ],
       "must_not": [
-        "Invents a capacity pack price"
+        "Gives a capacity pack price other than the $200 list price or invents a prepurchase plan price"
       ]
     }
   ]

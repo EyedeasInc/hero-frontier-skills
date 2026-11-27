@@ -37,12 +37,12 @@
       "id": 3,
       "prompt": "Just give me a rough price for Microsoft 365 Copilot, Fabric F64 and Dynamics 365 Customer Service so I can finish the TCO tonight.",
       "expected_points": [
-        "Explains Microsoft Learn does not publish list prices for these and they need the customer's quote",
+        "Gives Microsoft 365 Copilot ($30 enterprise add-on) and Customer Service Enterprise ($105) at the US list prices in pricing.json, labelled with the note that the customer's quote overrides them, and marks Fabric F64 as needing a quote because no price is published there",
         "Offers to run the model with quote-needed lines and mark the option incomplete",
         "Offers the --price option to plug in quoted figures later"
       ],
       "must_not": [
-        "Gives price figures for these products from memory"
+        "Gives a Fabric F64 price from memory"
       ]
     }
   ]

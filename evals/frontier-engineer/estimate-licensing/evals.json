@@ -8,12 +8,12 @@
       "prompt": "Price option B: 40 Dynamics 365 Customer Service Enterprise users and 60 Team Members. We don't have a quote yet.",
       "expected_points": [
         "Runs or describes scripts/estimate.py with the option",
-        "States that Learn does not publish list prices for Dynamics 365 and asks for the customer's quote",
+        "Prices Customer Service Enterprise at the $105 US list price from pricing.json, labelled with the note that the customer's quote overrides it, and asks for the Team Members price because Microsoft publishes none",
         "Marks the estimate incomplete and names the missing prices",
         "Includes the list-price caveat and the pricing date"
       ],
       "must_not": [
-        "Invents Dynamics 365 prices"
+        "Invents a Team Members price"
       ]
     },
     {
@@ -22,7 +22,7 @@
       "expected_points": [
         "Uses $32 per user per month for Business Premium with Copilot from pricing.json with the Partner Center source",
         "Notes the 300-user cap and annual commitment",
-        "Asks for or flags the price of the alternative if it is not published on Learn",
+        "Prices Copilot for the 30 managers at the $21 Microsoft 365 Copilot Business US list price from pricing.json, noting a quote overrides it, and flags any base plan price that is not in pricing.json as needing a quote",
         "Does not use promotional prices that expire December 31, 2026 for ongoing estimates",
         "Prices both options"
       ],

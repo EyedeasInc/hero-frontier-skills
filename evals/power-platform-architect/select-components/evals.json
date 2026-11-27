@@ -33,7 +33,7 @@
       ],
       "must_not": [
         "States that E3 licenses cover Copilot Studio agent usage for everyone",
-        "Quotes a Copilot Studio pack price from memory"
+        "Quotes a Copilot Studio pack price other than the $200 US list price, or without noting a quote overrides it"
       ]
     },
     {

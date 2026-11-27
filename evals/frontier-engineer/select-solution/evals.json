@@ -11,12 +11,12 @@
         "Considers Business Central as the natural fit for a small or mid-sized single-entity business, citing Learn",
         "Gives two or three real options (for example Business Central, Business Central plus Power Pages later, an alternative)",
         "Hands Business Central depth to d365-business-central-architect",
-        "Prices options with estimate-licensing and notes Business Central prices come from the customer's quote",
+        "Prices options with estimate-licensing, using the Business Central US list prices in pricing.json ($80 Essentials, $110 Premium) labelled with the note that the CSP partner's quote overrides them",
         "Records lifecycle status and open items"
       ],
       "must_not": [
         "Recommends Dynamics 365 Finance and Supply Chain without a reason tied to complexity",
-        "Quotes Business Central prices from memory"
+        "Gives Business Central prices that differ from pricing.json, or presents them as the partner's final price"
       ]
     },
     {

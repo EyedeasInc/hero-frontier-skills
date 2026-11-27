@@ -9,7 +9,7 @@
       "expected_points": [
         "Uses the template with context quoting assessment IDs",
         "Compares at least two options with license, adoption and Copilot Credit consequences",
-        "Includes calculator output and labels prices as quote, pricing page or missing",
+        "Includes calculator output and labels each price as US list price, customer quote or missing",
         "Names a decider and date, or marks it Proposed if undecided",
         "Lists Learn sources with dates"
       ],

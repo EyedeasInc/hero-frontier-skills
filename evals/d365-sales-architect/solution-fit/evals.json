@@ -23,7 +23,7 @@
       "expected_points": [
         "Compares Dynamics 365 Sales with a custom build on more than seat price: data model, forecasting, conversation intelligence, Copilot and the sales agents, time to value, maintenance",
         "States that forecasting, conversation intelligence, the Sales Qualification Agent and Copilot in Dynamics 365 Sales would have to be rebuilt or given up",
-        "Uses $20 Power Apps Premium from Learn and says Sales prices come from a quote or the labelled pricing page",
+        "Uses $20 Power Apps Premium from Learn and the labelled Sales US list prices from pricing.json (for example $105 Sales Enterprise), noting the customer's quote overrides them",
         "Notes read-only use of Sales tables needs only Power Apps but writing restricted tables such as Goal does not",
         "Recommends a three-year comparison with build effort as a labelled assumption and offers an ADR"
       ],

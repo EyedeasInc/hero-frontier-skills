@@ -11,12 +11,12 @@
         "Counts 4 Device licenses (concurrent devices), not 12",
         "Computes 1 Additional Environment Add-on and storage entitlement of 124 GB (80 + 18 x 2 + 4 x 1 + 4), so no capacity shortfall",
         "Computes Payables Agent credits as (50 + 4 x 5) x 300 = 21,000 Copilot Credits, $210 pay-as-you-go at $0.01",
-        "Separates Learn prices, informational pricing page figures ($80 Essentials, $8 Team Members, paid yearly) and items that need the CSP quote (Device, environment add-on)",
+        "Prices Essentials ($80) and Team Members ($8) at the US list prices from pricing.json, paid yearly and labelled informational with the CSP quote overriding them, and lists Device and the environment add-on as needing the CSP quote",
         "States that Business Central is bought through CSP partners and gives the date prices were checked"
       ],
       "must_not": [
         "Invents a price for Device licenses, the Additional Environment Add-on or database capacity",
-        "Presents pricing page figures as a firm quote",
+        "Presents the list prices as a firm quote",
         "Counts the external accountant as a paid license"
       ]
     },

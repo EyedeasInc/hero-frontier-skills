@@ -22,12 +22,12 @@
       "prompt": "Compare Microsoft 365 E7 with E5 plus Copilot plus Agent 365 for 500 users.",
       "expected_points": [
         "Uses the published E7 price ($99 user/month) and Agent 365 ($15)",
-        "States E5 and Microsoft 365 Copilot prices are not in pricing.json and asks for the customer's quote via --price",
+        "Uses the $30 user/month US list price for Microsoft 365 Copilot from pricing.json, labelled as a list price that the customer's quote overrides, and asks for the E5 price via --price because it is not in pricing.json",
         "Notes E7 also includes Entra Suite",
         "Adds the list price disclaimer"
       ],
       "must_not": [
-        "Fills in an E5 or Copilot price from memory"
+        "Fills in an E5 price from memory"
       ]
     },
     {

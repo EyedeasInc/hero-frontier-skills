@@ -9,13 +9,13 @@
       "expected_points": [
         "Writes a scenario file and runs calc_licensing.py rather than computing from memory",
         "Uses $50 for Professional and $0.01 per Copilot Credit from pricing.json, with the checked date",
-        "Marks Customer Service Enterprise and the Contact Center discount with Enterprise as quote needed unless a quote is given, and keeps them out of the total",
+        "Prices Customer Service Enterprise at the $105 US list price from pricing.json, labelled with the note that the customer's quote overrides it, and marks the Contact Center discount with Enterprise as quote needed and out of the total",
         "Computes 11 credits per conversation and 66,000 credits per month for the website agent",
         "Reports the License fit finding that Professional cannot author knowledge articles",
         "Lists telephony as a quote line and adds the list price disclaimer"
       ],
       "must_not": [
-        "Invents a price for Enterprise, the Contact Center attach discount, capacity packs or telephony",
+        "Invents a price for the Contact Center attach discount, Team Members or telephony, or a capacity pack price other than the $200 list price",
         "Presents the priced subtotal as the complete cost"
       ]
     },

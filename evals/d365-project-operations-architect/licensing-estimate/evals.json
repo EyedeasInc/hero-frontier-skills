@@ -9,12 +9,12 @@
       "expected_points": [
         "Runs or describes running scripts/calc_licensing.py with a scenario file",
         "Uses the published $135 per user per month (paid yearly) for full Project Operations users",
-        "Marks Team Members and Finance lines as needing a quote because Microsoft publishes no list price, and labels the total incomplete",
+        "Prices the Finance users at the $210 US list price from pricing.json with the quote override caveat, marks Team Members as needing a quote because Microsoft publishes no list price, and labels the total incomplete",
         "Explains Team Members cover only the Team Member app scenarios",
         "States the list-price caveat and the date prices were checked"
       ],
       "must_not": [
-        "Invents a Team Members or Finance price",
+        "Invents a Team Members or attach price",
         "Omits the pricing date or the discount caveat"
       ]
     },

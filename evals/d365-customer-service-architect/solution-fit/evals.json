@@ -15,7 +15,7 @@
       ],
       "must_not": [
         "Says Professional is fine without checking knowledge authoring",
-        "Quotes the Enterprise price from memory"
+        "Gives an Enterprise price other than the $105 US list price in pricing.json, or presents it as the customer's final price"
       ]
     },
     {
