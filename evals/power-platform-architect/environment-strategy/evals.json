@@ -1,0 +1,49 @@
+{
+  "skill_name": "environment-strategy",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 600 makers all building in the default environment. Design our environment strategy.",
+      "expected_points": [
+        "Recommends environment routing to personal developer environments, pointed at an environment group",
+        "Keeps the default environment for personal productivity with a restrictive data policy",
+        "Development, test and production chain per important solution, at least three environments",
+        "Environment groups by purpose with rules",
+        "Explains the managed environment licensing trade-off for the default environment and asks the customer to decide",
+        "Cites Microsoft's tenant environment strategy guidance"
+      ],
+      "must_not": [
+        "Recommends deleting the default environment",
+        "Ignores the licensing impact of managed environments"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our parent company wants a separate tenant for testing. Any issues?",
+      "expected_points": [
+        "Pipelines in Power Platform and Git integration do not cross tenants",
+        "Cross-tenant promotion needs Azure DevOps or GitHub Actions with the Build Tools",
+        "Asks for the business reason and records it as a decision",
+        "Notes service principal and connection setup in each tenant"
+      ],
+      "must_not": [
+        "Recommends Pipelines in Power Platform for cross-tenant promotion"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We created production in the wrong region. Can we just switch it?",
+      "expected_points": [
+        "Explains region change is a geo-to-geo migration, not a setting",
+        "Support is limited and goes through the account team or support, and takes days",
+        "Default, developer and trial environments cannot be migrated",
+        "Preparation steps for canvas apps, flows and connection references are needed"
+      ],
+      "must_not": [
+        "Says the region can be changed in environment settings"
+      ]
+    }
+  ]
+}

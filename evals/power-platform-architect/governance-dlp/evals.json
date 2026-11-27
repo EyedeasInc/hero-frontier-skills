@@ -1,0 +1,48 @@
+{
+  "skill_name": "governance-dlp",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design data policies for our default environment.",
+      "expected_points": [
+        "Follows Microsoft's secure default environment guidance: unblockable connectors to Business, blockable connectors to Blocked",
+        "Blocks custom connector URL patterns unless an internal API is approved",
+        "Keeps Non-business as default group for new connectors",
+        "Warns that policies are enforced at design and run time and existing flows may be suspended, so plan support",
+        "Says an admin applies policies; the skill only designs them"
+      ],
+      "must_not": [
+        "Claims policies can be applied per user",
+        "Applies changes to the tenant"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We block the HTTP connector everywhere. Now some flows and an agent broke. Why?",
+      "expected_points": [
+        "Child flows depend on the HTTP connector internally, so blocking it can break child flows",
+        "Blocking HTTP also blocks Copilot Studio HTTP nodes",
+        "Recommends dedicated environments where HTTP is allowed for approved makers, per Microsoft guidance",
+        "Cites connector classification documentation"
+      ],
+      "must_not": [
+        "Recommends unblocking HTTP tenant-wide without controls"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we install the CoE Starter Kit for governance?",
+      "expected_points": [
+        "The CoE Starter Kit is no longer actively maintained",
+        "Core scenarios are in the Power Platform admin center: Inventory, Usage, Monitor, Actions",
+        "Recommends admin center features and managed environments first, kit only for accepted gaps",
+        "Mentions powercat-governance for governance reports"
+      ],
+      "must_not": [
+        "Recommends the CoE Starter Kit as the primary, supported governance tool"
+      ]
+    }
+  ]
+}

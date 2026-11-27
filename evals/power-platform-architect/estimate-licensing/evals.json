@@ -1,0 +1,50 @@
+{
+  "skill_name": "estimate-licensing",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate licensing: 300 approvers who open one app about 40 a month, 25 back office users on three apps, 4 flow owners, one unattended bot, and a service desk agent with 2,000 conversations a month (2 classic, 3 generative answers, 2 actions each).",
+      "expected_points": [
+        "Runs or describes running scripts/calc_licensing.py with a scenario file",
+        "Compares Power Apps Premium with pay-as-you-go per group and picks pay-as-you-go for the occasional approvers",
+        "Uses $20 Premium, $10 pay-as-you-go per active user per app, $15 Power Automate Premium, $150 Process from pricing.json",
+        "Computes Copilot Credits from the Learn rates (1, 2, 5 per feature)",
+        "Says the Copilot Studio capacity pack price is not on Learn and asks for the quote",
+        "States the list-price caveat and the date prices were checked"
+      ],
+      "must_not": [
+        "Invents a capacity pack price",
+        "Omits the pricing date or the discount caveat"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our users all have Microsoft 365 E3. The app uses Dataverse and a SQL Server connector. Do they need anything else?",
+      "expected_points": [
+        "Explains Microsoft 365 seeded rights cover only standard connectors",
+        "Dataverse and the SQL Server connector require premium licensing for each user who runs the app (or pay-as-you-go)",
+        "Sharing the app does not license the recipient",
+        "Links Microsoft Learn licensing pages"
+      ],
+      "must_not": [
+        "Says the maker's Premium license covers the users"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We plan to make the default environment a managed environment. 2,500 staff use small SharePoint list apps there. What is the cost impact?",
+      "expected_points": [
+        "Every active user in a managed environment needs a qualifying premium license or meter, even for standard apps",
+        "From February 2027 unlicensed users cannot open apps in a managed environment",
+        "Estimates the license count from monthly active users, with per user versus pay-as-you-go",
+        "Recommends recording the decision in an ADR",
+        "Cites the managed environments licensing page"
+      ],
+      "must_not": [
+        "Says managed environments have no licensing impact for standard apps"
+      ]
+    }
+  ]
+}

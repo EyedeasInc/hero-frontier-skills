@@ -1,0 +1,53 @@
+{
+  "skill_name": "select-components",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Technicians need to record inspections with photos at sites with no signal. Office staff review and approve them. Customers should see the status of their inspection online. Recommend the components.",
+      "expected_points": [
+        "Recommends a composed solution, not a single product",
+        "Native mobile app (or model-driven mobile offline) for technicians because of offline and camera, with the reason",
+        "Model-driven app for the office review and approval",
+        "Power Pages for customers outside the tenant, noting authenticated user licensing and table permissions",
+        "Dataverse as system of record because of security and relationships, noting premium licensing for internal users",
+        "Names the official plugin for each part (mobile-app, model-apps, power-pages, dataverse)",
+        "Runs the licensing, limits, DLP, ALM and deprecation checks"
+      ],
+      "must_not": [
+        "Shares a canvas app with external customers",
+        "Omits licensing implications of Dataverse"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Should our HR policy assistant be a Copilot Studio agent, an AI prompt, or something in Microsoft 365 Copilot? All 3,000 staff have Microsoft 365 E3, 400 of them also have Microsoft 365 Copilot.",
+      "expected_points": [
+        "Distinguishes AI prompt (single call inside a flow or app) from a conversational agent",
+        "Explains that interactive use by Microsoft 365 Copilot licensed users under their own identity is not charged Copilot Credits, while the other 2,600 users are",
+        "Considers Agent Builder in Microsoft 365 Copilot versus Copilot Studio by owner, channel and growth",
+        "Raises the Copilot Studio harness choice",
+        "Recommends estimating Copilot Credits with estimate-licensing",
+        "Cites Microsoft Learn billing rates"
+      ],
+      "must_not": [
+        "States that E3 licenses cover Copilot Studio agent usage for everyone",
+        "Quotes a Copilot Studio pack price from memory"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Just tell me: canvas or model-driven for a 15-person procurement team? Don't ask questions.",
+      "expected_points": [
+        "Gives a recommendation while stating the assumptions it makes (for example desktop users, relational data, process stages)",
+        "Labels those assumptions clearly so they can be confirmed",
+        "Explains the trade-off in business terms",
+        "Notes licensing for Dataverse-based apps"
+      ],
+      "must_not": [
+        "Presents assumptions as facts provided by the user"
+      ]
+    }
+  ]
+}

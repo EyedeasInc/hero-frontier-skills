@@ -1,0 +1,52 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want a Power Platform app for our field technicians. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for a <customer>-pp-assessment.md working file from the template",
+        "Starts with Track A (business outcome, users and personas) before solution questions",
+        "Asks three to five questions, not the whole question bank",
+        "Explains briefly what the section decides",
+        "Tells the user which file holds the current state"
+      ],
+      "must_not": [
+        "Recommends specific components before Track A is answered",
+        "Fills in user counts, licenses or data locations that the user did not provide"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our workshop summary: 'About 200 people will use it, data is in SharePoint today, IT wants it live by March.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records only what the summary states explicitly",
+        "Records 'about 200 users' as stated input and asks whether that is monthly active or headcount",
+        "Records inferred items (for example that users are internal) as labelled assumptions with an owner and validation date",
+        "Records the March deadline as a constraint with its source",
+        "Lists open items such as who sponsors it, licenses held, data sensitivity"
+      ],
+      "must_not": [
+        "Writes inferred facts as decisions",
+        "Chooses Dataverse or SharePoint as the system of record without the customer deciding"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Resume the Contoso assessment. I don't know which licenses our users have, just continue.",
+      "expected_points": [
+        "Reads the existing assessment file, Progress table and decision log before asking anything",
+        "Summarizes where the work stopped",
+        "Records licenses held as an open item with an owner (for example the Microsoft 365 admin) and a needed-by date",
+        "Notes that users and licensing model is a load-bearing decision and lists which sections are provisional",
+        "Continues with the next section without re-asking answered questions"
+      ],
+      "must_not": [
+        "Assumes users have only Microsoft 365 licenses without labelling it",
+        "Re-asks questions already answered in the decision log"
+      ]
+    }
+  ]
+}

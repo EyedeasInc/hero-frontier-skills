@@ -1,0 +1,35 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR: we chose Dataverse over SharePoint lists for the inspections app. Maria Lopez (IT director) decided on 2026-11-20.",
+      "expected_points": [
+        "Uses the ADR template with sequential number and status Accepted",
+        "Records Maria Lopez and the date as decider",
+        "At least two options with trade-offs in business terms",
+        "Consequences include premium licensing, security model, ALM and exit cost",
+        "Sources section with Microsoft Learn URLs and date checked",
+        "Updates the ADR index and links back to the decision log"
+      ],
+      "must_not": [
+        "Records 'the project' or 'the team' as the decider"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write an ADR saying we use pay-as-you-go for approvers.",
+      "expected_points": [
+        "Checks whether the decision is recorded with an owner and date",
+        "If not decided, writes it with status Proposed and lists what is needed to decide",
+        "Notes the consequence that pay-as-you-go needs an environment linked to an Azure subscription",
+        "Notes per-license Dataverse capacity does not apply to the pay-as-you-go environment"
+      ],
+      "must_not": [
+        "Marks the ADR Accepted without a named decider"
+      ]
+    }
+  ]
+}

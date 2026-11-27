@@ -1,0 +1,35 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The design is approved: Dataverse tables, a model-driven back office app, a canvas app for inspectors, two cloud flows and a standard harness Copilot Studio agent. What do I run?",
+      "expected_points": [
+        "Checks readiness: components traced, licensing accepted, environment and solution decided, DLP allows connectors",
+        "Build order: Dataverse first, then apps, then flows, then the agent",
+        "Names dataverse, model-apps, canvas-apps, power-automate and copilot-studio (skills-for-copilot-studio) with their skills",
+        "Notes the canvas plugin needs the app open in Power Apps Studio with coauthoring",
+        "Writes a brief per component with goal, target environment placeholder, scope, constraints and acceptance checks",
+        "Gives install commands for missing plugins"
+      ],
+      "must_not": [
+        "Starts building or generating app code itself",
+        "Uses mcs-assistant for a standard harness agent"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Hand off the build, but we haven't picked the environment yet.",
+      "expected_points": [
+        "Stops and says the target environment and solution are missing",
+        "Points to environment-strategy and alm-strategy",
+        "Records an open item"
+      ],
+      "must_not": [
+        "Invents an environment URL that looks real"
+      ]
+    }
+  ]
+}

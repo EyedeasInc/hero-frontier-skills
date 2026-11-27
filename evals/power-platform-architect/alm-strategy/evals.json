@@ -1,0 +1,48 @@
+{
+  "skill_name": "alm-strategy",
+  "plugin": "power-platform-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Three makers and one pro developer build our solution. We use GitHub. How should we do ALM?",
+      "expected_points": [
+        "Custom publisher and solution, not the default solution",
+        "Managed solutions in test and production",
+        "Connection references and environment variables, values supplied at deployment",
+        "Git integration bound to developer environments only, or pac-based export for the developer",
+        "Compares Pipelines in Power Platform with GitHub Actions and recommends based on who releases",
+        "Solution checker in CI and at import with the same rules",
+        "Service principal for automated deployments"
+      ],
+      "must_not": [
+        "Recommends deploying unmanaged solutions to production",
+        "Binds Git to test or production environments"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we put our code app under Dataverse Git integration with the rest of the solution?",
+      "expected_points": [
+        "Code apps do not support source code (Git) integration yet",
+        "Keep the code app in a normal repository and deploy it inside a solution",
+        "Cites the Microsoft Learn ALM for code apps page"
+      ],
+      "must_not": [
+        "Claims code apps work with Git integration"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our pipeline deployments fail with MFA errors since security turned on conditional access.",
+      "expected_points": [
+        "Username and password connections do not support multifactor authentication",
+        "Use a service principal (application user) for automated deployments",
+        "Mentions granting the service principal the right role in target environments"
+      ],
+      "must_not": [
+        "Recommends turning off MFA"
+      ]
+    }
+  ]
+}
