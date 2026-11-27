@@ -1,0 +1,100 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins and MCP servers this plugin hands hands-on work to, plus the Hero companions it hands depth to. testedVersion is read from each plugin's .claude-plugin/plugin.json (or npm) on checkedOn; hosted MCP services have no version (null). When a newer version ships, re-run the evals before raising it.",
+  "plugins": [
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Connecting to the Dataverse environment linked to Human Resources (dv-connect, including linked ERP checks), virtual table queries, Dataverse security, solutions, and X++ extensions to Human Resources (erp-xpp)"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Model-driven apps and generative pages over Human Resources virtual tables"
+    },
+    {
+      "name": "canvas-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/canvas-apps",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Canvas apps for frontline HR scenarios over virtual tables"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "Cloud flows around Human Resources events, the Teams leave app flows and recruiting flows"
+    },
+    {
+      "name": "power-pages",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-pages",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Securing and deploying the recruiting careers site and other Power Pages sites over Human Resources data"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Copilot Studio agents for HR questions and actions (standard harness)"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power Platform depth when the answer is a custom Power Apps build, or for environments, ALM and data policies around Human Resources extensions"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/fabric-powerbi-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Workforce analytics: Link to Fabric, semantic models and Power BI licensing"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding product state, dates, deprecations and licensing rules in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "dynamics-365-erp-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "testedVersion": null,
+      "usedFor": "Agents that read and act on Human Resources data and forms in finance and operations apps under a scoped security role (dynamic server; the static server retired October 1, 2026)"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    },
+    {
+      "name": "power-platform-architect (plugin)",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "author": "Victor Dantas",
+      "license": "MIT"
+    }
+  ]
+}
