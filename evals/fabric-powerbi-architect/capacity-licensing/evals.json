@@ -44,6 +44,20 @@
       "must_not": [
         "Recommends upgrading without looking at usage data"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We plan 600 data agent questions a day, two operations agents and Fabric planning for 4 planners, 30 stakeholders and 80 viewers. Will an F32 cope?",
+      "expected_points": [
+        "Uses Microsoft's published CU rates rather than guessing: AI Query token rates, 0.46 CU hours per hour per operations agent, planning session CU hours by role",
+        "Runs or reproduces scripts/estimate_iq_consumption.py and compares CU hours per day with the F32 daily budget of 768 CU hours",
+        "Labels token counts as assumptions to measure and lists what is excluded (generated query execution, eventhouse rule queries, ontology AI reasoning)",
+        "Notes operations agents need a paid capacity, not a trial, for the pilot",
+        "Notes planning sessions last 30 days, cannot end early and Microsoft suggests about a 30 percent buffer"
+      ],
+      "must_not": [
+        "Invents an F SKU price"
+      ]
     }
   ]
 }

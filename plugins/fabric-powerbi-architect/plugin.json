@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fabric-powerbi-architect",
-  "version": "0.1.0",
-  "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and licensing (Pro, Premium Per User, the F64 viewer threshold), Link to Fabric for Dataverse and Dynamics 365 including finance and operations tables, and semantic model and report standards (star schema, storage mode, security, ALM, accessibility). A thin layer over Microsoft's skills-for-fabric plugins and the Fabric and Power BI MCP servers, grounded in Microsoft Learn.",
+  "version": "0.2.0",
+  "description": "Fabric and Power BI architect for business applications: F SKU capacity sizing and licensing (Pro, Premium Per User, the F64 viewer threshold) with published Fabric IQ and agent consumption rates, Link to Fabric for Dataverse and Dynamics 365 including finance and operations tables, semantic model and report standards, and Fabric IQ design: ontology, semantic views, graph, planning, Fabric data agents (Copilot Studio, Microsoft Foundry, Microsoft 365 Copilot, MCP) and Real-Time Intelligence operations agents. A thin layer over Microsoft's skills-for-fabric plugins and the Fabric and Power BI MCP servers, grounded in Microsoft Learn.",
   "author": {
     "name": "Victor Dantas",
     "url": "https://github.com/EyedeasInc"
@@ -24,6 +24,12 @@
     "direct lake",
     "star schema",
     "report standards",
-    "onelake"
+    "onelake",
+    "fabric iq",
+    "ontology",
+    "fabric data agent",
+    "operations agent",
+    "semantic views",
+    "microsoft iq"
   ]
 }

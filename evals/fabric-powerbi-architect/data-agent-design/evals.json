@@ -1,0 +1,56 @@
+{
+  "skill_name": "data-agent-design",
+  "plugin": "fabric-powerbi-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want sales managers to ask questions in Teams about pipeline and revenue from our Fabric lakehouse and a Power BI semantic model. Design the data agent and tell me what permissions people need.",
+      "expected_points": [
+        "Lists prerequisites: paid F2 or higher (or P1 with Fabric), Copilot and Azure OpenAI tenant settings, cross-geo settings outside the US and EU",
+        "Selects focused tables and writes agent instructions for routing between lakehouse and semantic model",
+        "Notes example queries are not supported for semantic model sources and points to model descriptions instead",
+        "Explains the agent runs with each user's identity and that RLS and CLS apply",
+        "States minimum source permissions: Read on the semantic model (no Build, no workspace role) and Read on the lakehouse",
+        "Explains publish, the description, and sharing levels, and that default users only query the published version",
+        "Describes publishing to Microsoft Copilot (Agent Store) with license, same tenant and ownership notes",
+        "Warns that responses consumed outside Fabric can leave the compliance boundary"
+      ],
+      "must_not": [
+        "Says sharing the agent grants access to the data",
+        "Requires Build permission for users who only ask questions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our data agent gives wrong numbers about 30 percent of the time. How do we measure and improve it before we put it in Copilot Studio?",
+      "expected_points": [
+        "Builds a ground truth set of questions and expected answers with the business owner",
+        "Uses the Fabric data agent Python SDK (preview) evaluate_data_agent, get_evaluation_summary and get_evaluation_details, optionally a critic_prompt",
+        "Reads generated queries and fixes table selection, instructions, data source instructions and example queries",
+        "Validates example queries with evaluate_few_shots",
+        "Compares draft and published versions and re-runs after changes; keeps the standard runtime for production",
+        "For Copilot Studio, chooses user or agent author authentication deliberately and writes a precise description"
+      ],
+      "must_not": [
+        "Suggests changing the language model the agent uses"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can we call our Fabric data agent from a custom MCP client and from a Foundry agent? What does it cost on our capacity?",
+      "expected_points": [
+        "Explains each published agent is an MCP server with one tool and gives the endpoint pattern with placeholders",
+        "Notes the client must bring a Fabric token with the api.fabric.microsoft.com/.default scope; no dynamic client registration",
+        "Labels the Foundry integration as preview and lists same tenant, published agent and Foundry project prerequisites",
+        "Gives the AI Query rates: 100, 10 and 400 CU seconds per 1,000 input, cached and output tokens, as background smoothed usage",
+        "Notes generated query execution bills separately to the source engine and that instructions and history add tokens",
+        "Distinguishes the Fabric IQ MCP server (Power BI) which does not serve data agents"
+      ],
+      "must_not": [
+        "Invents a price per question in currency",
+        "Uses a real workspace or item ID"
+      ]
+    }
+  ]
+}

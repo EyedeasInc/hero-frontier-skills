@@ -1,0 +1,67 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Capacity unit (CU) consumption rates Microsoft publishes for Fabric IQ items and agents. These are CU rates, not prices: the money cost is the customer's F SKU price. Microsoft can change rates with notice. The query each agent generates bills separately to the engine that runs it (SQL, DAX, KQL) and is not included here.",
+  "rates": {
+    "data_agent": {
+      "operation": "AI Query (item kind LlmPlugin)",
+      "type": "background",
+      "cu_seconds_per_1000_input_tokens": 100,
+      "cu_seconds_per_1000_cached_input_tokens": 10,
+      "cu_seconds_per_1000_output_tokens": 400,
+      "source": "https://learn.microsoft.com/fabric/fundamentals/data-agent-consumption"
+    },
+    "operations_agent_compute": {
+      "operation": "Operations agent compute",
+      "type": "background",
+      "cu_hours_per_hour_running": 0.46,
+      "source": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-billing"
+    },
+    "operations_agent_reasoning": {
+      "operation": "Operations agent autonomous reasoning",
+      "type": "background",
+      "cu_seconds_per_1000_input_tokens": 400,
+      "cu_seconds_per_1000_cached_input_tokens": 40,
+      "cu_seconds_per_1000_output_tokens": 1600,
+      "source": "https://learn.microsoft.com/fabric/real-time-intelligence/operations-agent-billing"
+    },
+    "copilot_in_fabric": {
+      "operation": "Copilot in Fabric",
+      "type": "background",
+      "cu_seconds_per_1000_input_tokens": 100,
+      "cu_seconds_per_1000_cached_input_tokens": 10,
+      "cu_seconds_per_1000_output_tokens": 400,
+      "source": "https://learn.microsoft.com/fabric/fundamentals/copilot-fabric-consumption"
+    },
+    "graph": {
+      "operation": "Graph general operations",
+      "cu_seconds_per_second_of_uptime": 10,
+      "minimum_cache_storage_gb": 100,
+      "source": "https://learn.microsoft.com/fabric/graph/overview#pricing-and-capacity-units"
+    },
+    "planning": {
+      "operation": "Fabric Planning sessions",
+      "session_hours": 730,
+      "cu_hours_per_session": {
+        "planner": 847,
+        "stakeholder": 168,
+        "viewer": 37
+      },
+      "f0_multiplier": 1.5,
+      "suggested_buffer_for_other_workloads": 0.3,
+      "source": "https://learn.microsoft.com/fabric/iq/plan/resources/billing-fabric-plan"
+    },
+    "ontology": {
+      "operation": "Ontology Discovery, Ontology Logic and Operations, Ontology AI Reasoning",
+      "discovery_cu_seconds_per_call": 1000,
+      "discovery_billable": false,
+      "ai_reasoning": "dynamic; Microsoft example estimates about 0.5 to 1 CU hours for a light improvement and about 20 CU hours for drafting an ontology from a workspace",
+      "logic_and_operations": "billed at the rate of the child eventhouse or graph item",
+      "suggested_evaluation_sku": "F8",
+      "source": "https://learn.microsoft.com/fabric/iq/ontology/resources-capacity-usage"
+    },
+    "semantic_views": {
+      "operation": "none (Direct Lake query meters and OneLake storage)",
+      "source": "https://learn.microsoft.com/fabric/fundamentals/semantic-views-overview"
+    }
+  }
+}

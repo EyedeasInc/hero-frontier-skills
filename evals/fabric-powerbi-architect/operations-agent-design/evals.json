@@ -1,0 +1,50 @@
+{
+  "skill_name": "operations-agent-design",
+  "plugin": "fabric-powerbi-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We stream freezer temperatures from our stores into an eventhouse. We want an AI agent that warns the store manager in Teams and can open a maintenance ticket through Power Automate. Design it.",
+      "expected_points": [
+        "States operations agents are preview and need a paid capacity (no trial), an eventhouse with a KQL database or an ontology, Teams and the Fabric Operations Agent app",
+        "Defines goal, instructions and data source, then reviews the generated playbook and each rule's query with Copy code",
+        "Explains rules run every five minutes and chooses a transition condition such as Crosses above to avoid repeated alerts",
+        "Configures a Power Automate action with its connection saved in an Activator item and a clear action description",
+        "Keeps recommendations in approval mode before any autonomous rule, with sign-off",
+        "Explains the agent runs with the creator's delegated permissions and has an Entra Agent ID",
+        "Notes recipients need write permission on the agent and Power Automate licensing may apply"
+      ],
+      "must_not": [
+        "Says operations agents run on trial capacities",
+        "Recommends autonomous actions from day one"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our security team turned on workspace outbound access protection. Will our operations agent still work, and what will five agents cost on an F16?",
+      "expected_points": [
+        "Explains outbound access protection for operations agents is preview, supports in-workspace scenarios only and blocks Power Automate actions and cross-workspace targets",
+        "Suggests Teams notifications or in-workspace Fabric items, or leaving protection off where flows are essential, recorded as a decision",
+        "Gives operations agent compute at 0.46 CU hours per hour per running agent and reasoning token rates",
+        "Computes about 55 CU hours per day for five always-on agents against 384 CU hours for F16, before reasoning and eventhouse queries",
+        "Mentions eventhouse rule queries and 30 day OneLake storage add consumption and that pilots must measure"
+      ],
+      "must_not": [
+        "Claims there is a programmatic way to bypass outbound access protection"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we use Activator or an operations agent to email finance when an invoice over 50,000 is posted?",
+      "expected_points": [
+        "Recommends Activator for a fixed threshold and fixed action",
+        "Explains operations agents add language model reasoning, a playbook and recommendations, useful when the agent must explain context or choose among actions",
+        "Mentions the cost and preview status difference"
+      ],
+      "must_not": [
+        "Recommends an operations agent without comparing it to Activator"
+      ]
+    }
+  ]
+}
