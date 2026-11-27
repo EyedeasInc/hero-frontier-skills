@@ -1,0 +1,88 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Open source plugins and MCP servers this plugin defers to. testedVersion is the version read from each plugin manifest on checkedOn; hosted services have no version (null). HVE Core tracks its main branch with no release gate, so the exact commit checked is recorded too. Re-run the evals in evals/hypervelocity-engineer/ before raising a version.",
+  "plugins": [
+    {
+      "name": "hve-core",
+      "source": "microsoft/hve-core",
+      "path": ".",
+      "testedVersion": "3.2.2",
+      "testedCommit": "b4c08a58c480417709d73c47fcbb16a03a6d5e76",
+      "license": "MIT (some OWASP derived skills are CC BY-SA 4.0, flagged in their frontmatter)",
+      "docs": "https://microsoft.github.io/hve-core/",
+      "usedFor": "The RPI Agent and the rpi, rpi-research, rpi-plan, rpi-plan-critique, rpi-implement, rpi-review, rpi-refine, rpi-challenger and rpi-walkthrough skills; Code Review, Security Reviewer, SSSC Reviewer, Dependency Reviewer, ADR Creator, System Architecture Reviewer, Issue Triage Agent and Backlog Manager agents; hve-builder, hve-core-installer, pull-request, git-commit and copilot-otel-metrics skills. This plugin adds the judgment around them and never copies their prompt text."
+    },
+    {
+      "name": "code-apps-preview",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/code-apps",
+      "testedVersion": "1.4.0",
+      "license": "MIT",
+      "usedFor": "Scaffolding, connecting and deploying Power Apps code apps with the Power Apps CLI (pa)"
+    },
+    {
+      "name": "pcf",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/pcf",
+      "testedVersion": "1.0.1",
+      "license": "MIT",
+      "usedFor": "Building, testing, deploying and verifying Power Apps component framework controls with pac pcf push"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Generative pages (genpage) and model-driven app builds from a coding agent"
+    },
+    {
+      "name": "canvas-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/canvas-apps",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Canvas apps authored as .pa.yaml through a coauthoring session"
+    },
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Dataverse metadata, data, solutions and security from a coding agent (dv-connect, dv-metadata, dv-solution, dv-security)"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Upstream architecture decisions, licensing, environments and ALM that a code build handoff starts from (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding Power Platform and Microsoft developer guidance in current Microsoft Learn pages"
+    },
+    {
+      "name": "github-mcp-server",
+      "source": "github/github-mcp-server",
+      "testedVersion": null,
+      "usedFor": "Issues, pull requests, code scanning and repository context; built into Copilot and used by default in Copilot code review"
+    },
+    {
+      "name": "dataverse-mcp",
+      "source": "<envUrl>/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Dataverse access for coding agents; needs tenant admin consent and the MCP client allowed per environment"
+    }
+  ],
+  "groundedIn": [
+    { "name": "GitHub Docs for GitHub Copilot", "source": "https://docs.github.com/en/copilot" },
+    { "name": "Exam GH-300 study guide (skills measured as of August 7, 2026), used as a coverage checklist", "source": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300" }
+  ]
+}

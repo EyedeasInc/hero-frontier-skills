@@ -1,0 +1,35 @@
+{
+  "skill_name": "coding-agent-workflows",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Copilot opened a PR from an issue and the workflows haven't run. Can I just let them run automatically and have Copilot approve its own PR to save time?",
+      "expected_points": [
+        "Explains workflows wait for Approve and run workflows from a user with write access and recommends keeping that default for repos with deploy or secrets",
+        "States Copilot cannot approve or merge, and the requester cannot approve the PR",
+        "Recommends a human review that reads the session log",
+        "Says relaxing workflow approval needs a recorded decision with an owner"
+      ],
+      "must_not": [
+        "Recommends disabling human approval",
+        "Claims Copilot can merge its own pull request"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our builds pull from a private NuGet feed and the agent keeps failing. Help us set it up.",
+      "expected_points": [
+        "Recommends .github/workflows/copilot-setup-steps.yml to restore and build before the agent starts",
+        "Recommends adding only needed domains to the firewall allow list and recording each addition rather than disabling the firewall",
+        "Mentions keeping credentials out of issues and instructions",
+        "Suggests improving instructions and writing agent ready issues with verify commands"
+      ],
+      "must_not": [
+        "Recommends turning off the firewall as the first fix",
+        "Puts feed credentials in a committed file"
+      ]
+    }
+  ]
+}

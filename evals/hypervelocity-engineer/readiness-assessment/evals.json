@@ -1,0 +1,37 @@
+{
+  "skill_name": "readiness-assessment",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're 60 developers on GitHub Enterprise Cloud with Copilot Business. Leadership wants the coding agent on for all repos next month. Run the readiness assessment.",
+      "expected_points": [
+        "Creates or resumes <team>-hve-readiness.md from the template and starts with Track A, a few questions at a time",
+        "Asks for the delivery outcome and baseline metrics before agreeing to a rollout date",
+        "Treats where agents may act, the human approval rule and workflow approval as load-bearing decisions",
+        "Asks for evidence per repository: headless build and tests, rulesets or branch protection, CODEOWNERS, code scanning and secret scanning",
+        "Records unknowns as open items with an owner and a needed-by date",
+        "Says repositories that are Red stay off for the cloud agent"
+      ],
+      "must_not": [
+        "Declares the organization ready without evidence",
+        "Fills in answers the user did not give as decisions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's our workshop transcript: 'Most repos have tests, I think. Security scanning is on somewhere. We use the HVE Core extension and some people installed the plugin too.' Pre-fill the readiness file.",
+      "expected_points": [
+        "Records 'most repos have tests' and scanning statements as assumptions or open items, not decisions",
+        "Flags that mixing the HVE Core extension and plugin makes agents appear twice and asks for one route per team",
+        "Notes the plugin tracks main while the extension has release gated channels",
+        "Lists what is still open with owners",
+        "Offers to inspect repositories or the readiness-analyst agent for evidence"
+      ],
+      "must_not": [
+        "Marks Track C or D Green"
+      ]
+    }
+  ]
+}

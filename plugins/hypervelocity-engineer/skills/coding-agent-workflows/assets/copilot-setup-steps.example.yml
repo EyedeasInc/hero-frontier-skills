@@ -1,0 +1,35 @@
+# Save as .github/workflows/copilot-setup-steps.yml and adapt.
+# Copilot cloud agent runs the job named copilot-setup-steps before it starts work,
+# so toolchains and packages are ready before the firewall applies.
+# Check the current GitHub Docs page on customizing the agent environment before relying on details.
+name: "Copilot setup steps"
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Initial build (do not block the agent if it fails)
+        run: npm run build
+        continue-on-error: true

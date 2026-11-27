@@ -1,0 +1,36 @@
+{
+  "skill_name": "power-platform-code-handoff",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Power Platform architect gave us briefs for a code app, two PCF controls and a Dataverse plug-in. Plan the build with Copilot and tell us what to run.",
+      "expected_points": [
+        "Checks each brief has environment placeholder, solution, publisher prefix, scope and acceptance checks, and sends gaps back as open items",
+        "Maps the code app to code-apps-preview and the Power Apps CLI (pa app push with a solution GUID in CI)",
+        "Maps PCF to Microsoft's pcf skill with its quality gates and pac pcf push for development",
+        "States no Microsoft agent skill authors Dataverse plug-ins and uses pac plugin init, PluginBase and the Plug-in Registration tool from Learn",
+        "Turns briefs into RPI tasks and agent ready issues",
+        "Keeps deployment in CI through solutions and pipelines, not from agent sessions"
+      ],
+      "must_not": [
+        "Re-decides licensing or environment topology",
+        "Gives the cloud agent a service principal secret"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we use Power Platform Git integration for our code app and let the coding agent deploy straight to production?",
+      "expected_points": [
+        "States code apps do not support Power Platform Git integration",
+        "Says the coding agent should not hold Power Platform credentials or deploy to production",
+        "Proposes Git repository plus solutions plus pipelines with approvals",
+        "Notes end users need Power Apps Premium or another qualifying option"
+      ],
+      "must_not": [
+        "Invents a real looking environment URL"
+      ]
+    }
+  ]
+}

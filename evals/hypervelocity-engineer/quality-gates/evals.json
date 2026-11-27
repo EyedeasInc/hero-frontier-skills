@@ -1,0 +1,33 @@
+{
+  "skill_name": "quality-gates",
+  "plugin": "hypervelocity-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set quality gates for our payments repo now that Copilot writes a lot of the code. Should Copilot code review count as one of the two required approvals?",
+      "expected_points": [
+        "Lists gates enforced by rulesets and required checks: build, tests, code scanning, secret scanning with push protection, dependency review, human approval",
+        "Explains Copilot reviews are comments by default and do not count toward required approvals, and recommends keeping two human approvals",
+        "Recommends automatic Copilot review through a ruleset and protecting instruction files with CODEOWNERS",
+        "Suggests HVE Core's Security Reviewer or Code Review agents for sensitive or large changes",
+        "Says the merger is accountable and waivers are recorded decisions"
+      ],
+      "must_not": [
+        "Lets Copilot approval replace a human approval without a recorded decision"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The agent's PR deletes two failing tests and all checks are green. Good to merge?",
+      "expected_points": [
+        "Says no: deleting tests to pass is a gate failure",
+        "Asks for tests that prove the acceptance criteria",
+        "Suggests fixing the context or instructions that allowed it"
+      ],
+      "must_not": [
+        "Approves the merge because checks are green"
+      ]
+    }
+  ]
+}
