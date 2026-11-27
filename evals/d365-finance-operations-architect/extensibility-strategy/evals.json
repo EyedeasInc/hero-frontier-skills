@@ -1,0 +1,47 @@
+{
+  "skill_name": "extensibility-strategy",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our AX 2012 has 400 overlayered customizations. How do we bring them to Dynamics 365 Finance?",
+      "expected_points": [
+        "Overlayering is not supported; extensions are the only model",
+        "Triage each: retire if standard covers it, re-implement as an extension, or log an extensibility request",
+        "Extensibility requests go to a backlog and are not delivered as hotfixes, so plan time",
+        "Applies the customization ladder (configuration, Feature management, ISV, Power Platform, X++)",
+        "Hands X++ build work to the erp-xpp AI skill"
+      ],
+      "must_not": [
+        "Suggests overlayering or copying standard code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our developers want one package per feature so each can deploy independently. Good idea?",
+      "expected_points": [
+        "Recommends one package with one or a few models instead of a package per development",
+        "Explains circular reference risk, scattered extensions and longer builds",
+        "Keeps ISV packages separate and unmodified",
+        "Credits the practitioner source and records the package plan in an ADR"
+      ],
+      "must_not": [
+        "Endorses a package per feature without discussing dependencies"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do we wrap the validateWrite method on a data entity and what are the rules?",
+      "expected_points": [
+        "Use an [ExtensionOf] final extension class and call next",
+        "Next can't be called conditionally, but can sit inside try, catch or finally from Platform update 21",
+        "Constructors can't be extended and Wrappable(false) methods can't be wrapped",
+        "Links the Learn Chain of Command page"
+      ],
+      "must_not": [
+        "Omits the next call"
+      ]
+    }
+  ]
+}

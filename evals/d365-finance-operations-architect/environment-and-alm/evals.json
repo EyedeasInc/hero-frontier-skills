@@ -1,0 +1,50 @@
+{
+  "skill_name": "environment-and-alm",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are a new Dynamics 365 Finance customer. Our partner wants to create a Lifecycle Services project and cloud-hosted dev VMs. Is that right?",
+      "expected_points": [
+        "New Lifecycle Services projects for Finance, Supply Chain Management and Project Operations are frozen since February 16, 2026; use the Power Platform admin center",
+        "Mentions the exception request process as an open item if the partner insists",
+        "Cloud-hosted development environments lose Power Platform integration; use unified developer environments",
+        "Proposes a topology (UDEs, build and test, UAT, migration, production) sized against the capacity pool",
+        "Unified packages deployed with Azure Pipelines or the PAC CLI"
+      ],
+      "must_not": [
+        "Recommends a new LCS project for a new Finance customer without noting the freeze"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are on LCS with one production and three sandboxes. Plan our move to the Power Platform admin center.",
+      "expected_points": [
+        "Migration is one way, per environment, and in public preview; sandboxes first and production not recommended during preview",
+        "Prerequisites: Deployed status, Power Platform link, no storage deficit, admin of the linked Power Platform environment, no Commerce",
+        "Build UDEs and unified package pipelines before migrating",
+        "Keep at least one sandbox in LCS while production is in LCS to avoid a code freeze",
+        "About 15 minutes of downtime per AOS and a validation checklist after each migration",
+        "The LCS slot isn't returned and backups can't be downloaded as .bacpac"
+      ],
+      "must_not": [
+        "Recommends migrating production first",
+        "Says the migration can be rolled back"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How often must we take service updates, and can we skip a year?",
+      "expected_points": [
+        "Four service updates a year in February, April, July and October",
+        "At least two a year; only one consecutive update can be paused",
+        "Microsoft auto-applies the latest update if the pause window ends",
+        "Plan regression testing in the UAT sandbox and the update window against blackout periods"
+      ],
+      "must_not": [
+        "Says a customer can pause three updates or skip a year"
+      ]
+    }
+  ]
+}

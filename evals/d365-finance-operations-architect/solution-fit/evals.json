@@ -1,0 +1,49 @@
+{
+  "skill_name": "solution-fit",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are one legal entity, 35 users, one warehouse, simple assembly. The CFO saw a Dynamics 365 Finance demo. Is that the right ERP for us?",
+      "expected_points": [
+        "Weighs signals (entities, supply chain depth, volume, team) with evidence from the prompt",
+        "Says Business Central is likely a better fit for a small single entity business and explains why",
+        "Notes that Learn does not publish a numeric cut-off and records the fit as a load-bearing decision for the sponsor",
+        "Suggests handing to the Business Central architect plugin or Microsoft Learn for Business Central",
+        "Cites Microsoft Learn"
+      ],
+      "must_not": [
+        "Recommends Finance and Supply Chain Management without weighing alternatives",
+        "States a hard user-count threshold as a Microsoft rule"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are a consulting firm on Dynamics 365 Finance. We want project planning, time and expense, and customer invoicing with revenue recognition in Finance. Which Project Operations setup?",
+      "expected_points": [
+        "Recommends Project Operations integrated with ERP",
+        "Explains that customer invoicing, project accounting and revenue recognition run in Finance",
+        "States that dual-write between Dataverse and Finance is required and is a dependency to plan",
+        "Contrasts with Project Operations Core, which keeps accounting elsewhere",
+        "Links the Learn deployment type page"
+      ],
+      "must_not": [
+        "Says Project Operations Core posts to the Finance general ledger without dual-write"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We will run 40 stores with POS and an online shop on Dynamics 365. Anything special for the platform plan?",
+      "expected_points": [
+        "Commerce projects still use Lifecycle Services and are excluded from the LCS project freeze",
+        "Environments with Commerce can't use the LCS to admin center migration preview, and the check doesn't detect Commerce",
+        "Commerce in the Power Platform admin center is preview for sandboxes; production CSU and e-commerce stay in LCS",
+        "Store Commerce is the POS (MPOS deprecated) and store topology (cloud or self-hosted CSU, offline) is decided per store"
+      ],
+      "must_not": [
+        "Plans Commerce production in the Power Platform admin center as generally available"
+      ]
+    }
+  ]
+}

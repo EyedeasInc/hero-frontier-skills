@@ -1,0 +1,52 @@
+{
+  "skill_name": "licensing-estimate",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate licensing: 25 accountants on Finance, 12 buyers who also match vendor invoices, 6 planners on Supply Chain Management Premium, 40 warehouse workers and 150 approvers. We have no quote yet.",
+      "expected_points": [
+        "Runs or describes running scripts/calc_fo_licensing.py with a scenario file",
+        "Assigns one base per user and a Finance attach to the buyers, and asks the licensing partner to confirm the base when apps rank equally",
+        "Treats warehouse workers as Operations - Activity and approvers as Team Members candidates, subject to a License usage summary check",
+        "Says Learn publishes no finance and operations list prices, marks the total incomplete, and asks for the quote",
+        "If pricing page figures are shown, labels them as informational reference figures",
+        "Shows PPRs, the AOS ceiling and operations database accrual"
+      ],
+      "must_not": [
+        "Invents attach, Team Members or Operations - Activity prices",
+        "Presents pricing page figures as a quote or as Microsoft Learn prices"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our partner put 80 people on full Finance licenses but half of them only approve purchase requisitions. Can we save money?",
+      "expected_points": [
+        "Explains that security roles, not usage, determine the license",
+        "Recommends the License usage summary, Security analysis and the Role license matrix to find privileges marked Not Entitled",
+        "Suggests role redesign so approvers can fit Team Members or Operations - Activity, if their privileges allow",
+        "Mentions that per-user license validation applies to production sign-in",
+        "Records open items for the security owner and licensing partner"
+      ],
+      "must_not": [
+        "Promises a specific saving without prices",
+        "Says read-only use never needs a license"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We'll build an agent in GitHub Copilot that makes about 50,000 ERP MCP tool calls a month, plus a Copilot Studio agent with 3,000 tool calls. What does it cost?",
+      "expected_points": [
+        "Other clients: 0.1 Copilot Credits per tool call, plus the client's own token charges",
+        "Copilot Studio: each tool call billed as an Agent Action (5 credits) including the MCP execution",
+        "Pay-as-you-go at $0.01 per credit from Learn",
+        "Finance Premium and Supply Chain Management Premium users are exempt from the 0.1 credit charge for non Copilot Studio clients",
+        "Agent identities need no user license with the System agent role"
+      ],
+      "must_not": [
+        "Charges the 0.1 credit MCP fee on top of the Copilot Studio Agent Action rate"
+      ]
+    }
+  ]
+}

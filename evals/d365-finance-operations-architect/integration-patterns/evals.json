@@ -1,0 +1,48 @@
+{
+  "skill_name": "integration-patterns",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We use Dynamics 365 Sales and Finance. Customers, products and sales orders must be the same in both. Also a Power App needs to look up open invoices.",
+      "expected_points": [
+        "Dual-write for shared masters such as customer and account, and product",
+        "Virtual tables for the Power App reading open invoices without copying data",
+        "Notes dual-write is not for high volume and keeps financial posting entities off dual-write",
+        "Defines error handling and monitoring per flow",
+        "Cites Learn dual-write and virtual entity pages"
+      ],
+      "must_not": [
+        "Recommends copying invoices into Dataverse with dual-write for a read-only lookup"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We still use Export to Data Lake and BYOD for Power BI. What should we do?",
+      "expected_points": [
+        "Export to Data Lake stops permanently on November 30, 2026 with no extensions",
+        "BYOD has no retirement date but Microsoft recommends moving to Synapse Link or Fabric link",
+        "Link to Microsoft Fabric is the recommended path; data shapes are kept so pipelines can stay",
+        "Delta Lake output in Azure Synapse Link closes to new customers October 15, 2026; prefer Fabric for Delta",
+        "Hands analytics design to the fabric-powerbi-architect plugin"
+      ],
+      "must_not": [
+        "Recommends building new reporting on BYOD or Export to Data Lake"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our e-commerce site sends 200,000 order lines a day. The developer wants to post them through OData. Thoughts?",
+      "expected_points": [
+        "OData suits low volume synchronous CRUD and is slow for bulk",
+        "Recommends DMF (package API or recurring integrations) or a buffered middleware pattern for volume",
+        "Notes elastic compute and PPR impact of heavy traffic",
+        "Defines retries, dead letter and alerting"
+      ],
+      "must_not": [
+        "Approves bulk OData without discussing volume"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-finance-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The design is approved. We need a CoC extension on vendor invoice posting and a new data entity. Write the build briefs.",
+      "expected_points": [
+        "Checks readiness first (fit accepted, licensing, environments, package plan, integration decided)",
+        "Names the erp-xpp AI skill in Microsoft's dataverse plugin and notes Windows and PAC CLI 2.11.1 or later",
+        "Brief includes target placeholders, package, model and prefix, classes to extend, security, constraints and acceptance checks",
+        "Says the DB sync mode must be chosen by the user, never assumed Full",
+        "Gives the install command for the dataverse plugin"
+      ],
+      "must_not": [
+        "Writes the X++ itself as the deliverable instead of briefs",
+        "Uses a real environment URL"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which Microsoft plugin provisions our sandboxes and sets up dual-write maps?",
+      "expected_points": [
+        "No official AI skill provisions finance and operations environments or configures dual-write maps; these are Power Platform admin center and admin tasks",
+        "Uses dv-connect to check connectivity and the linked ERP",
+        "Records who owns the manual tasks",
+        "Points Dataverse solution work to dv-solution"
+      ],
+      "must_not": [
+        "Invents a plugin or skill that provisions environments"
+      ]
+    }
+  ]
+}
