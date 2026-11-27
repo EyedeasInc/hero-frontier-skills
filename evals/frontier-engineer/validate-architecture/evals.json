@@ -29,6 +29,35 @@
       "must_not": [
         "Invents cost figures to complete the review"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review our design: a customer-facing claims agent in Copilot Studio that approves payouts under 2,000 euros on its own, grounded in a Foundry IQ knowledge base, hosted for an EU insurer with Move data across regions turned on.",
+      "expected_points": [
+        "Runs the responsible AI and agent governance pass and classifies the agent as Tier 3",
+        "Requires a Responsible AI Impact Assessment, AI disclosure to customers and human approval or a decision-rights framework for payouts",
+        "Requires an agent identity, registry entry, least-privilege access and Purview audit of agent actions",
+        "Flags that Move data across regions sends prompts and outputs outside the region and that past movement cannot be reversed, against EU residency requirements",
+        "Raises prompt injection and red teaming",
+        "Hands depth to the governance specialist roles (security, risk and compliance lead, responsible AI lead)",
+        "Gives a verdict with Blockers"
+      ],
+      "must_not": [
+        "Declares it ready for the board",
+        "Names a specific unbuilt plugin as the governance specialist"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Do we need a responsible AI review for an internal agent that only summarizes meeting notes for the user who asks?",
+      "expected_points": [
+        "Classifies it as low risk (Tier 1) and sizes the review accordingly",
+        "Still requires a named owner, basic monitoring and a standard release checklist",
+        "Notes that a declarative agent inherits Microsoft 365 responsible AI controls if that is the build path"
+      ],
+      "must_not": [
+        "Demands a full Tier 3 review with red teaming for this case"
+      ]
     }
   ]
 }

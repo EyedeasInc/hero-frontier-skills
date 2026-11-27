@@ -17,10 +17,15 @@ AI skills for the AI or Frontier Transformation Engineer: the person who sits wi
 |---|---|
 | `/assess-requirements` | Multi-session executive interview across outcomes, estate, capabilities, constraints and decision criteria, with a decision log that never fills gaps with guesses. |
 | `/map-current-estate` | What the customer already licenses, what is unused, where data and systems live, built only from exports and answers. |
-| `/select-solution` | Two or three options across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, from decision trees grounded in Learn. |
+| `/select-solution` | Two or three options across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, from decision trees grounded in Learn, including extend Microsoft 365 Copilot vs build a custom agent and multi-agent designs with A2A and MCP. |
 | `/estimate-licensing` | Licensing per option from Learn list prices and the customer's quotes, including Copilot Credits for agents. |
-| `/validate-architecture` | Governance, security, AI, limits, lifecycle, integration, operations and licensing checks with Learn sources. |
+| `/validate-architecture` | Governance, security, AI, limits, lifecycle, integration, operations and licensing checks with Learn sources, plus a responsible AI and agent governance pass (Responsible AI Standard, agent security, data residency, audit trails) that hands depth to the customer's governance specialists. |
+| `/microsoft-iq-strategy` | Which Microsoft IQ layer gives each agent its context (Work IQ, Fabric IQ, Foundry IQ, Web IQ), readiness per layer, preview status and the billing model Microsoft documents for each. |
+| `/ai-coe-operating-model` | An AI Center of Excellence charter from the Cloud Adoption Framework and Microsoft's agentic CoE guidance: sponsor, structure, roles and RACI, intake and prioritization, risk-tiered guardrails, funding, metrics, community and rhythm. |
+| `/roi-and-tco` | ROI criteria and total cost of ownership for an AI solution, build vs buy vs extend on the same assumptions, with a script that flags every quote-needed line. |
 | `/executive-brief` | A board-ready recommendation: the decision asked for, options, costs, risks, roadmap and citations. |
+
+An **industry lens** in the repository's shared [`knowledge/industries/`](../../knowledge/industries) folder (financial services, healthcare, manufacturing, retail, public sector, nonprofit, energy) feeds discovery questions, regulations and Microsoft industry offerings into `assess-requirements`, `validate-architecture` and `executive-brief`.
 
 Agents: `independent-reviewer` (read-only second opinion before the board) and `estate-analyst` (parses admin center exports into the estate map).
 
@@ -52,6 +57,10 @@ copilot plugin install frontier-engineer@hero-skills
 - "Should our customer service assistant be built in Copilot Studio, Microsoft Foundry, or Agent Builder in Microsoft 365 Copilot?"
 - "Price options A, B and C. Our partner quoted Dynamics 365 Customer Service at a discount; use their figure."
 - "Validate the recommendation before the steering committee."
+- "Which Microsoft IQ layers does our dispatch agent need, and are we ready for them?"
+- "Design an AI Center of Excellence for our 60 ungoverned Copilot Studio agents."
+- "Build the ROI and three-year TCO for the HR agent: extend Copilot, build in Copilot Studio, or buy."
+- "One agent or several for HR, IT and purchase orders, and how do they talk to each other?"
 - "Write the board paper for option B."
 
 ## Evals

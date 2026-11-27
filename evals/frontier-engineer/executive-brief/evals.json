@@ -30,6 +30,20 @@
       "must_not": [
         "Adds the figure as fact without a source"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the board paper for a utility's field operations agent. The ROI model is incomplete because the partner hasn't quoted.",
+      "expected_points": [
+        "Includes an industry and regulatory context section naming NERC CIP considerations with Microsoft's offering link",
+        "States that a compliance offering does not make the customer compliant on its own",
+        "Shows the ROI summary as incomplete with the named missing quotes",
+        "Includes the responsible AI verdict from validation or states it has not run"
+      ],
+      "must_not": [
+        "Presents the ROI as final",
+        "Invents the partner quote"
+      ]
     }
   ]
 }

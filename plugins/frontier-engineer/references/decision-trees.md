@@ -35,7 +35,42 @@ Then: **does a prebuilt agent already do it?** Microsoft 365 Copilot agents, Dyn
 
 Also weigh who owns and supports it after launch, and whether it will outgrow simple questions and answers (Elliot Margot, PnP blog, May 21, 2026, credited in `community-credits.md`). An organization can run more than one platform; avoid adding platforms without a reason.
 
-Billing differs: Copilot Studio meters Copilot Credits (with inclusions for Microsoft 365 Copilot licensed users acting interactively), Work IQ API use is usage-based and shares Copilot Credits, Foundry bills Azure consumption. Price every option with `estimate-licensing`.
+Billing differs: Copilot Studio meters Copilot Credits (with inclusions for Microsoft 365 Copilot licensed users acting interactively), Work IQ API use is usage-based and shares Copilot Credits, Foundry bills Azure consumption. Price every option with `estimate-licensing`; build the business case with `roi-and-tco`. For which context layer each agent needs (Work IQ, Fabric IQ, Foundry IQ, Web IQ), use `microsoft-iq-strategy`.
+
+### 2a. Extend Microsoft 365 Copilot or build a custom agent?
+
+Microsoft separates two ways to build for Microsoft 365 Copilot ([Compare declarative and custom engine agents](https://learn.microsoft.com/plugins/agents-overview); [Declarative agent architecture](https://learn.microsoft.com/plugins/declarative-agent-architecture)):
+
+| Deciding question | Extend (declarative agent on Copilot's orchestrator and models) | Build (custom engine agent: your orchestrator and models) |
+|---|---|---|
+| Where do users work? | Inside Microsoft 365 apps (Copilot Chat, Teams, SharePoint, Outlook) | Also outside Microsoft 365, or in group settings such as a Teams channel or meeting |
+| What does it mostly do? | Retrieve and summarize, assisted actions through API or MCP plugins, document help | Complex workflows with exact business rules, multiple system integrations, durable processes with ordering, retries and transactions |
+| Who starts the interaction? | The user | The user or the agent (proactive and autonomous triggers) |
+| Models | Copilot's models | Your choice, including small, fine-tuned or industry models |
+| Compliance and responsible AI | Inherits Microsoft 365 security, compliance and responsible AI controls | You own them |
+| Tooling | Agent Builder (low code), Work IQ Dev Tools for supported pro-code scenarios | Copilot Studio (low code) or Microsoft 365 Agents SDK, Teams SDK, Microsoft Foundry and Agent Framework (pro code) |
+| Hosting cost | None beyond Copilot licensing and any metered actions | Your hosting, models and orchestration |
+
+Before either: Microsoft says you don't need a new agent when an existing Microsoft experience or approved agent already meets the outcome ([Declarative agents](https://learn.microsoft.com/plugins/overview-declarative-agent)). A declarative agent can still be the conversational front end while a service owns a durable process. The CAF decision tree points Microsoft 365 Copilot customers who need domain skills to Microsoft 365 Copilot extensibility first, Copilot Studio to automate business functions, and Foundry for pro-code development ([AI adoption](https://learn.microsoft.com/azure/cloud-adoption-framework/ai/strategy)).
+
+### 2b. One agent or several? Multi-agent patterns across the stack
+
+**Start with one agent.** CAF says to start with a multi-agent system only when the use case crosses security or compliance boundaries, involves multiple teams, or is known to grow; otherwise test a single agent first ([Organizational readiness for AI agents](https://learn.microsoft.com/azure/cloud-adoption-framework/ai-agents/organizational-readiness)). Microsoft's Foundry reference architecture adds three more signals: requests span distinct expertise, information needs different permission levels, or different steps benefit from different models. Multi-agent designs add coordination complexity and latency ([Baseline Microsoft Foundry chat reference architecture](https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat)). Avoid both over-delegation (an agent per small task) and one monolithic agent ([Agent design framework](https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-design-canvas-framework)).
+
+**Choose the coordination style.** Deterministic, workflow-oriented chains for strict ordering, approvals and auditability (Power Automate, Azure Logic Apps, Copilot Studio topics, Agent Framework workflows); LLM-orchestrated delegation for open-ended requests with no fixed path ([Workflow-oriented multi-agent patterns](https://learn.microsoft.com/agents/architecture/multi-agent-workflow-oriented); [Single-agent and multi-agent architectures in contact centers](https://learn.microsoft.com/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design)). The Azure Architecture Center names sequential, concurrent, group chat, handoff and magentic orchestration ([AI agent orchestration patterns](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns)).
+
+**Where the pieces run.**
+
+| Platform | How agents call agents | Notes |
+|---|---|---|
+| Microsoft 365 Copilot | Users reach declarative and custom engine agents in Copilot; custom engine agents support agent-to-agent communication | Prebuilt Microsoft 365 agents first |
+| Copilot Studio | Child agents (inline), connected Copilot Studio agents, and external agents: Foundry agents, Fabric data agents, Microsoft 365 Agents SDK agents and any A2A agent ([Add other agents overview](https://learn.microsoft.com/microsoft-copilot-studio/authoring-add-other-agents); [Connected agents overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-other-agents)) | Foundry, Fabric and Agents SDK connections are preview on the standard harness; check status before committing. Routing relies on distinct descriptions; follow Microsoft's multi-agent checklist ([Multi-agent orchestration patterns](https://learn.microsoft.com/microsoft-copilot-studio/guidance/multi-agent-patterns)) |
+| Microsoft Foundry | A2A tool (A2A protocol v1.0 generally available), MCP tools, hosted agents running Microsoft Agent Framework workflows ([Connect to an A2A agent endpoint](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent)) | Foundry is retiring its visual workflows on December 1, 2026; Microsoft recommends Agent Framework, Azure Logic Apps or direct A2A instead ([Build a workflow in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/workflow)). The classic Connected Agents tool isn't available in the new Foundry Agent Service |
+| Dynamics 365 and Fabric | Prebuilt agents and Fabric data agents act as specialist agents behind a Copilot Studio or Foundry orchestrator | Business data stays governed in its system |
+
+**Open protocols.** Use **A2A** (Agent2Agent) when one agent delegates a task to another agent, including agents on other frameworks or hosted outside Copilot Studio; use **MCP** (Model Context Protocol) when an agent needs tools or resources; use custom connectors or HTTP for plain APIs; use the Activity Protocol for Microsoft 365 Agents SDK agents ([Connect an agent over A2A](https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent)). Work IQ itself exposes A2A, MCP and REST endpoints. Every cross-platform call needs authentication designed per endpoint, least-privilege tool access and an owner for each agent in the chain.
+
+**Governance for multi-agent systems.** Each agent gets its own identity and registry entry; the orchestrator never widens a user's access; audit spans the whole chain; responsible AI review covers the composed behavior, not each agent alone (`validate-architecture`, section 9).
 
 ## 3. Business applications: which Dynamics 365 or Power Platform?
 

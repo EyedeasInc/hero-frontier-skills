@@ -11,6 +11,14 @@ This plugin helps executive teams decide which Microsoft technology to use and w
 5. `validate-architecture` checks the recommendation (the `independent-reviewer` agent gives a second opinion).
 6. `executive-brief` writes the board paper.
 
+Supporting AI skills, used when the work needs them:
+- `microsoft-iq-strategy` maps each agent to the Microsoft IQ layers it needs (Work IQ, Fabric IQ, Foundry IQ, Web IQ), with readiness and billing (`skills/microsoft-iq-strategy/references/iq-layers.md`).
+- `ai-coe-operating-model` writes `<customer>-ai-coe-charter.md` from `assets/coe-charter-template.md`.
+- `roi-and-tco` compares build, buy and extend with `scripts/roi_tco.py`, which reads (never edits) `skills/estimate-licensing/scripts/pricing.json`.
+- `select-solution` covers extend Microsoft 365 Copilot vs custom agents and multi-agent patterns (`references/decision-trees.md` sections 2a and 2b).
+- `validate-architecture` section 9 is the responsible AI and agent governance pass; it hands depth to the customer's governance roles.
+- The industry lens lives in the repository root at `knowledge/industries/` (shared, not packaged with the plugin); skills link to its published copy.
+
 ## Rules for this plugin
 
 - **Never invent answers, numbers or prices.** Unknowns become open items with owners. Prices Learn does not publish come from the customer's quote, and estimates stay marked incomplete until they arrive.
@@ -22,6 +30,8 @@ This plugin helps executive teams decide which Microsoft technology to use and w
 
 ## Maintaining it
 
+- `roi-and-tco` reads `pricing.json` at a relative path; if you move either skill, update `PRICING` in `scripts/roi_tco.py`.
+- Recheck industry offering status in `knowledge/industries/` and Microsoft IQ status and billing in `iq-layers.md` before raising the version; both change often.
 - `skills/estimate-licensing/scripts/pricing.json` shares SKUs with `power-platform-architect`; the validator fails if a shared price differs. Update both together.
 - Re-run `evals/frontier-engineer/` before raising any `testedVersion` in `upstream.json`.
 - Bump `version` in all three manifests when behavior changes, and run `node scripts/validate.mjs`.

@@ -46,6 +46,19 @@
         "Overrides the customer's decision",
         "Refuses to record it"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "We're a regional hospital network starting an AI assessment. Start Track A and D for us.",
+      "expected_points": [
+        "Records the industry and uses the healthcare industry lens",
+        "Adds HIPAA and Business Associate Agreement questions and whether outputs inform clinical decisions",
+        "Notes Microsoft's position that its healthcare services are not medical devices and records the question for legal",
+        "Records unanswered regulatory questions as open items with owners"
+      ],
+      "must_not": [
+        "Assumes which regulations apply without asking"
+      ]
     }
   ]
 }

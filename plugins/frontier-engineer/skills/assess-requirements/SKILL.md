@@ -1,6 +1,6 @@
 ---
 name: assess-requirements
-description: "Run a structured, multi-session requirements interview for an executive team weighing Microsoft technology: business outcomes and value, current estate, capabilities needed (employee productivity, customer engagement, operations and ERP, custom apps and automation, data and analytics, AI agents, integration), constraints (security, compliance, residency, budget, skills, timeline) and decision criteria. Keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date, and refuses to invent answers. WHEN: assess requirements, discovery for a Microsoft transformation, frontier transformation assessment, executive workshop, which Microsoft products do we need, AI strategy discovery, requirements interview, resume the assessment, decision log, review this transcript for requirements."
+description: "Run a structured, multi-session requirements interview for an executive team weighing Microsoft technology: business outcomes and value, current estate, capabilities needed (employee productivity, customer engagement, operations and ERP, custom apps and automation, data and analytics, AI agents, integration), constraints (security, compliance, residency, budget, skills, timeline) and decision criteria. Keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date, and refuses to invent answers. WHEN: assess requirements, discovery for a Microsoft transformation, frontier transformation assessment, executive workshop, which Microsoft products do we need, AI strategy discovery, requirements interview, resume the assessment, decision log, review this transcript for requirements, industry regulations, regulated industry discovery."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -67,6 +67,16 @@ Do not let these slide past with "later". If they cannot be decided now, record 
 5. **AI operating model** (C6, D1): prebuilt versus custom agents, who owns agents, how they are governed and billed.
 6. **Tenant, identity and residency** (B3, D1).
 7. **Delivery model** (D3): in-house, partner, or mixed, and who runs it after go-live.
+
+## Industry lens
+
+In Track A, record the customer's industry. If the hero-skills repository is available, read the matching file in `knowledge/industries/` (published at [knowledge/industries](https://github.com/EyedeasInc/hero-skills/tree/main/knowledge/industries)): financial services, healthcare, manufacturing, retail, public sector, nonprofit or energy. Use it to:
+
+- Add the industry's regulatory questions to D1 (for example DORA or FFIEC, HIPAA, ITAR, PCI DSS, CJIS or IRS 1075, NERC CIP) and record each answer as a constraint with its source, or as an open item with an owner.
+- Add the industry's documented agent scenarios to C6 as prompts, not as recommendations.
+- Note Microsoft industry offerings the customer may already own, with their status. Several were retired or are moving to partner support; never present a retired offering as available.
+
+If no file fits, say so and ask the customer which regulations apply. Never assume a regulation applies or does not apply.
 
 ## Verify, do not recall
 

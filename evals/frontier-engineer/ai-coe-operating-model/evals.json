@@ -1,0 +1,51 @@
+{
+  "skill_name": "ai-coe-operating-model",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have about 60 Copilot Studio agents built by different teams and nobody knows who owns half of them. Design us an AI Center of Excellence.",
+      "expected_points": [
+        "Asks who the executive sponsor is and records it as a load-bearing open item if unknown",
+        "Recommends building on existing governance (Power Platform CoE, Cloud CoE, Microsoft 365 governance) before a new team",
+        "Proposes a structure (centralized to start, or hub and spoke) with the reason",
+        "Includes discovering and registering existing agents with owners (Agent 365, Entra Agent ID, Defender for shadow agents)",
+        "Defines risk tiers with controls and release gates",
+        "Defines intake with value, feasibility and resource scoring and a visible backlog",
+        "Proposes balanced metrics across adoption, value, governance coverage and quality",
+        "Cites CAF AI CoE and Microsoft's agentic CoE guidance"
+      ],
+      "must_not": [
+        "Invents names of people, a budget or numeric targets",
+        "Designs a CoE that must approve every agent regardless of risk"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How should we fund the AI CoE and how do we prioritize the 40 AI ideas in our inbox?",
+      "expected_points": [
+        "Explains sustained sponsor funding rather than one-time pilot money",
+        "Uses the impact and effort grid: quick wins from operating budget, strategic investments with dedicated program funding, nice-to-haves to the maker community, reconsider the rest",
+        "Scores ideas consistently on business value, technical feasibility and resource requirements, routed by risk tier",
+        "Balances immediate, near-term and strategic horizons",
+        "Leaves budget amounts blank or asks the customer for them"
+      ],
+      "must_not": [
+        "States a budget figure the customer did not give"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should our AI CoE stay centralized forever?",
+      "expected_points": [
+        "Says start centralized and move toward advisory or federated as maturity grows",
+        "Names signals to shift: approval delays, knowledge bottlenecks, priority debates, and a platform that enforces guardrails automatically",
+        "Lists what stays central: platform, identity, security baseline, standards, agent registry"
+      ],
+      "must_not": [
+        "Answers yes without conditions"
+      ]
+    }
+  ]
+}
