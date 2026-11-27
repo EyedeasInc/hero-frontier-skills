@@ -33,6 +33,10 @@ Thanks for helping. Hero Skills improves when practitioners share what they have
    node scripts/companions.mjs
    ```
 
+## Checking upstream versions
+
+`node scripts/upstream-drift.mjs` prints each plugin's Microsoft dependencies with the tested and latest versions (`--json` for JSON, `--markdown <file>` for a report). It needs network access and honours `GITHUB_TOKEN`. The **Upstream drift** workflow runs it every Monday and opens or updates a single "Upstream drift report" issue when something is newer or cannot be found.
+
 ## Running the evals
 
 Every skill has graded test prompts in `evals/<plugin>/<skill>/evals.json`. The runner turns them into cases for Claude Code's built-in `claude plugin eval` (one LLM grader per expected point, one for the `must_not` list) and runs them against the plugin:
