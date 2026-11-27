@@ -33,7 +33,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 LICENSE_KEYS = {
-    "hr_full": "d365_human_resources",
+    "hr_full": "d365_human_resources_full",
     "hr_self_service": "d365_human_resources_self_service",
     "hr_attach": "d365_human_resources_attach",
     "team_members": "d365_team_members",

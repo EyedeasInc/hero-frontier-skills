@@ -3,7 +3,7 @@
   "currency": "USD",
   "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. Microsoft states that web prices are informational and may differ by currency, country and region. They exclude enterprise agreements, education, nonprofit, government and negotiated discounts. A null price means Microsoft does not publish one: ask for the customer's quote and pass it with --price.",
   "items": {
-    "d365_human_resources": {
+    "d365_human_resources_full": {
       "label": "Dynamics 365 Human Resources",
       "price": 135,
       "unit": "user/month",
