@@ -12,7 +12,7 @@ metadata:
 Turn the personas and roles in the assessment into a licensing estimate the customer can check. Two rules come first:
 
 1. **Never quote a price from memory.** Run `scripts/calc_hr_licensing.py`. It reads `scripts/pricing.json`, which holds US prices from Microsoft's official pricing page and Microsoft Learn with the date checked and a source URL for each. If the date is more than three months old, re-check the sources and update the file first.
-2. **Never fill a price Microsoft does not publish.** Attach licenses, Team Members, Copilot Studio capacity packs, extra sandboxes and capacity, LinkedIn contracts and payroll provider fees come from quotes. Pass them with `--price key=value`. Without them, the estimate says it is incomplete and lists each missing quote.
+2. **Never fill a price Microsoft does not publish.** Attach licenses, Team Members, extra sandboxes and capacity, LinkedIn contracts and payroll provider fees come from quotes. Pass them with `--price key=value`. Without them, the estimate says it is incomplete and lists each missing quote.
 
 Published on checkedOn: Dynamics 365 Human Resources $135.00 user/month and Dynamics 365 Human Resources Self Service $4.00 user/month, both paid yearly ([pricing page](https://www.microsoft.com/en-us/dynamics-365/products/human-resources/pricing)). Microsoft notes web prices are informational and vary by country and currency.
 

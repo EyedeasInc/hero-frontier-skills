@@ -10,7 +10,7 @@
         "Runs or describes running scripts/calc_copilot_credits.py with a scenario file",
         "Uses Learn rates (1, 2, 5 credits; 13 per 100 flow actions; 8 per page; 5 per computer use step)",
         "Excludes the 40 percent licensed interactive share only for the HR agent and bills the autonomous agent fully, including computer use",
-        "Reports pay-as-you-go at $0.01 per credit and says the capacity pack price needs a quote",
+        "Reports pay-as-you-go at $0.01 per credit and compares it with capacity packs at the $200 US list price, noting a quote overrides it",
         "States the pricing date and the list-price caveat"
       ],
       "must_not": [
@@ -23,7 +23,7 @@
       "prompt": "Is it cheaper to buy Microsoft 365 Copilot for our 60 managers than to pay for their agent use with pay-as-you-go? They each use about 900 credits a month in agents.",
       "expected_points": [
         "Computes metered cost (60 x 900 x $0.01 = $540 a month)",
-        "Says the Microsoft 365 Copilot price is not on Learn and asks for the quote to compute the break-even (license price divided by $0.01)",
+        "Computes the break-even from the $30 US list price for Microsoft 365 Copilot (license price divided by $0.01) and notes a quote overrides it",
         "Notes the license brings more than agent use (Copilot in apps, analytics, SharePoint Advanced Management) and never covers autonomous runs, computer use or the Microsoft Copilot harness",
         "Recommends confirming with the licensing partner"
       ],

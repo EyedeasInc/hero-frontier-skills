@@ -12,7 +12,7 @@ metadata:
 Turn an agent design into a monthly credit and cost estimate that anyone can rerun. Two rules come first:
 
 1. **Never quote a rate or price from memory.** Run `scripts/calc_copilot_credits.py`. It reads `scripts/pricing.json`: Microsoft Learn rates and US list prices with the date checked and a source URL for each. If the date is more than three months old, re-check the sources (Microsoft Learn MCP tools when available) and update the file first.
-2. **Never fill a price Learn does not publish.** The Copilot Studio capacity pack price, the prepurchase plan and the Microsoft 365 Copilot license price come from the customer's quote, passed with `--price key=value`. The Microsoft Copilot harness and Work IQ have no published unit rates: use a figure from Microsoft's estimators, supplied by the customer, and label it.
+2. **Never fill a price Microsoft does not publish.** `pricing.json` holds the US list prices Microsoft publishes on its pricing pages: the Copilot Studio capacity pack ($200 per month) and Microsoft 365 Copilot ($30 per user per month, paid yearly). The prepurchase plan and negotiated prices come from the customer's quote, passed with `--price key=value`; a quote always overrides a list price. The Microsoft Copilot harness and Work IQ have no published unit rates: use a figure from Microsoft's estimators, supplied by the customer, and label it.
 
 Practical habits credited to Holger Imbery (see `../../references/community-credits.md`): link pay-as-you-go as a backup to packs, remember test chat is free and capacity does not roll over, and cross-check with Microsoft's [agent usage estimator](https://microsoft.github.io/copilot-studio-estimator/).
 

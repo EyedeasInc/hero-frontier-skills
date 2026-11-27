@@ -11,7 +11,7 @@
         "Compares Power Apps Premium with pay-as-you-go per group and picks pay-as-you-go for the occasional approvers",
         "Uses $20 Premium, $10 pay-as-you-go per active user per app, $15 Power Automate Premium, $150 Process from pricing.json",
         "Computes Copilot Credits from the Learn rates (1, 2, 5 per feature)",
-        "Says the Copilot Studio capacity pack price is not on Learn and asks for the quote",
+        "Compares capacity packs at the $200 US list price from Microsoft's pricing page with pay-as-you-go, noting a quote overrides it",
         "States the list-price caveat and the date prices were checked"
       ],
       "must_not": [

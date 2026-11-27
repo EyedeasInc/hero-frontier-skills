@@ -37,7 +37,7 @@
       "expected_points": [
         "States the agents are production-ready previews",
         "States Copilot Credits are needed and not included in the Project Operations license",
-        "Uses the published $0.01 per credit pay-as-you-go rate and says the capacity pack price needs a quote",
+        "Uses the published $0.01 per credit pay-as-you-go rate and compares capacity packs at the $200 US list price, noting a quote overrides it",
         "Recommends measuring usage in a pilot instead of inventing a credit figure"
       ],
       "must_not": [

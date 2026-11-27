@@ -16,7 +16,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labelled as assumptions.
-- **Never quote a price from memory.** Use the calculator. Prices Microsoft does not publish (Contact Center attach discount, capacity packs, Team Members, telephony, negotiated prices) come from the customer's quote. Customer Service Enterprise is held as quote needed in `pricing.json` to stay identical to other plugins in this marketplace.
+- **Never quote a price from memory.** Use the calculator. Prices Microsoft does not publish (Contact Center attach discount, Team Members, telephony, negotiated prices) come from the customer's quote. Customer Service Enterprise is held as quote needed in `pricing.json` to stay identical to other plugins in this marketplace.
 - **Microsoft Learn wins.** Ground product, limit, licensing and deprecation statements in Learn (Microsoft Learn MCP server when available) and Microsoft's pricing pages, and cite the URL. When community advice differs, follow Learn and say so.
 - **Watch deprecations and previews.** The table in `references/product-facts.md` lists what not to design on. Never plan production on a preview feature.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.

@@ -8,7 +8,7 @@ AI skills that help you decide how to deliver customer service on Dynamics 365, 
 
 - **It refuses to invent answers.** Seat counts, call volumes and SLA targets go into a decision log as decisions, assumptions, constraints or open items with an owner and a date.
 - **It checks license fit, not just price.** Restricted tables decide who can work cases, entitlements, knowledge and routing rules, so the calculator flags designs a license cannot support, including custom Power Apps builds on the Case table.
-- **It never guesses a price.** Prices come from Microsoft's pricing pages and Learn with the date checked. Where Microsoft publishes none (Contact Center attach discount, capacity packs, telephony), the estimate says a customer quote is needed.
+- **It never guesses a price.** Prices come from Microsoft's pricing pages and Learn with the date checked. Where Microsoft publishes none (Contact Center attach discount, telephony), the estimate says a customer quote is needed.
 - **It keeps up with deprecations.** Customer Service Hub for new Enterprise organizations, Unified Service Desk, standard SLAs, contracts, routing diagnostics, forecasting and more are listed with their replacements.
 
 ## Skills

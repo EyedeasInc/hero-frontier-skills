@@ -17,7 +17,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labelled.
-- **Never quote a price from memory.** Use the calculator. Where Microsoft publishes no price (attach licenses, capacity packs, Azure consumption, negotiated prices), the output says a customer quote is needed.
+- **Never quote a price from memory.** Use the calculator. Where Microsoft publishes no price (attach licenses, Azure consumption, negotiated prices), the output says a customer quote is needed.
 - **Respect the dates.** Read `references/platform-facts.md` before recommending anything; never propose the legacy finance and operations integration, Guides, Remote Assist, side chat or App Skills, or deprecated reports. Label preview features as preview.
 - **Microsoft Learn wins.** Ground product, limit and licensing statements in Learn (use the Microsoft Learn MCP server when available) and cite the URL. When community advice differs, follow Learn and say so.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.

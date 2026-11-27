@@ -29,7 +29,7 @@ Microsoft now calls Copilot Studio bots "agents" and human agents "customer serv
 | Dynamics 365 Contact Center Digital | $95 per user per month | Digital channels | Same page |
 | Dynamics 365 Contact Center Voice | $95 per user per month | Voice channel | Same page |
 | Copilot Credits, pay-as-you-go | $0.01 per Copilot Credit | Agent and AI feature consumption | [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) |
-| Copilot Studio capacity pack (25,000 Copilot Credits) | Not published on Learn: customer quote | Prepaid tenant capacity | [Copilot Studio licensing](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) |
+| Copilot Studio capacity pack (25,000 Copilot Credits) | $200 per pack per month, US list price checked 2026-11-27; a quote overrides it | Prepaid tenant capacity | [Copilot Studio pricing](https://www.microsoft.com/en-us/copilot/pricing/copilot-studio) |
 | Voice telephony (Azure Communication Services) | Not published as a Dynamics price: Azure pricing or quote | Phone numbers, calling minutes, SMS. "Priced separately" per the Contact Center pricing page. | Same page; [voice channel FAQ](https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-faqs) |
 | Digital messaging capacity | Bought through Copilot Studio per the pricing page footnote; no unit price on the page | Messaging capacity for Contact Center | [Contact Center pricing](https://www.microsoft.com/dynamics-365/products/contact-center/pricing) |
 | Power Pages pay-as-you-go | $4 per authenticated and $0.30 per anonymous active user per site per month | Support sites | [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) |

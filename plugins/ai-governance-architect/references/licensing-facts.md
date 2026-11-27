@@ -9,11 +9,12 @@ Checked 2026-11-27. Only prices that Microsoft publishes are used; everything el
 | Microsoft Agent 365 | $15.00 user/month | [Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) |
 | Microsoft 365 E7 (includes Agent 365, Microsoft 365 E5, Microsoft Copilot, Entra Suite) | $99.00 user/month | Same page |
 | Microsoft 365 E7 (No Teams) | $90.45 user/month | Same page |
+| Microsoft 365 Copilot (enterprise add-on) | $30.00 user/month | [Microsoft 365 Copilot enterprise pricing](https://www.microsoft.com/en-us/copilot/pricing/enterprise) (same figure as the other plugins in this marketplace) |
 | Copilot Credit, pay-as-you-go | $0.01 per credit | [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) (same figure as the other plugins in this marketplace) |
 
 ## Quote needed
 
-Microsoft 365 Copilot, Microsoft 365 E3 and E5, Entra ID P1 and P2, Entra Suite, Purview Suite, Defender Suite, SharePoint Advanced Management standalone, Purview pay-as-you-go meters (Azure pricing page, usage based), Defender for AI Services and Defender CSPM (Azure pricing page, usage based), Security Copilot SCUs, and any enterprise agreement price. The calculator keeps these at `null` and asks for `--price key=value`.
+Microsoft 365 E3 and E5, Entra ID P1 and P2, Entra Suite, Purview Suite, Defender Suite, SharePoint Advanced Management standalone, Purview pay-as-you-go meters (Azure pricing page, usage based), Defender for AI Services and Defender CSPM (Azure pricing page, usage based), Security Copilot SCUs, and any enterprise agreement price. The calculator keeps these at `null` and asks for `--price key=value`.
 
 ## Rules that change the bill
 

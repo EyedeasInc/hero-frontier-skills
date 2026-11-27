@@ -13,7 +13,7 @@ Turn the persona table from `solution-fit` into an estimate the customer can che
 
 1. **Never quote a price from memory.** Run `scripts/calc_sales_licensing.py`. It reads `scripts/pricing.json`, which records the date checked and a source for each figure. If the date is more than three months old, re-check the sources first.
 2. **Microsoft Learn does not publish Dynamics 365 Sales prices.** By default those lines say "quote needed". Microsoft's Sales pricing page shows prices with a caveat that they may not reflect the actual list price everywhere; use them only when the user asks, with `--use-pricing-page`, and keep the label in the output. The customer's quote always wins: pass it with `--price key=value`.
-3. **Never fill a price nobody published.** Team Members, Relationship Sales, LinkedIn Sales Navigator, Microsoft 365 Copilot, Customer Insights, Teams Phone and Copilot Studio capacity packs come from the customer's quote. If you do not have them, the estimate says so and the total is marked incomplete.
+3. **Never fill a price nobody published.** Team Members, Relationship Sales, LinkedIn Sales Navigator, Customer Insights and Teams Phone come from the customer's quote. Microsoft 365 Copilot ($30 per user per month) and the Copilot Studio capacity pack ($200 per month) use US list prices from Microsoft's pricing pages until a quote overrides them. If you do not have them, the estimate says so and the total is marked incomplete.
 
 ## Steps
 

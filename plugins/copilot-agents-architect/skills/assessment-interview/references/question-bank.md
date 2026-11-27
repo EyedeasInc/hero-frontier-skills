@@ -107,7 +107,7 @@ Pick three to five questions per section. Each row gives the question, the probe
 |---|---|---|
 | Do you own Copilot Studio capacity packs, a prepurchase plan, or pay-as-you-go? | How much is already consumed by other agents or Cowork? | Shared pool planning |
 | Is capacity allocated to specific environments? | | Enforcement per environment |
-| Do you have a quote for packs or Microsoft 365 Copilot? | | Prices the calculator cannot fill |
+| Do you have a quote for packs, the prepurchase plan or Microsoft 365 Copilot? | | A quote overrides the list prices in the calculator; the prepurchase plan needs one |
 
 ## D3. Budget and cost controls
 

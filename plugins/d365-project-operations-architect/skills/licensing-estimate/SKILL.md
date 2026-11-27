@@ -12,7 +12,7 @@ metadata:
 Turn the design into an estimate the customer can check. Two rules come first:
 
 1. **Never quote a price from memory.** Run `scripts/calc_licensing.py`. It reads `scripts/pricing.json`, which holds US list prices from Microsoft's pricing pages and Learn with the date checked and a source URL for each. If the date is more than three months old, re-check and update the file and `../../references/licensing-facts.md` first.
-2. **Never fill a price Microsoft does not publish.** Team Members, Finance, Supply Chain Management, Business Central, attach licenses, the Copilot Studio capacity pack and negotiated prices come from the customer's quote. Pass them with `--price key=value`; until then the calculator marks those lines **needs quote** and labels the total incomplete.
+2. **Never fill a price Microsoft does not publish.** Team Members, Finance, Supply Chain Management, Business Central, attach licenses and negotiated prices come from the customer's quote. Pass them with `--price key=value`; until then the calculator marks those lines **needs quote** and labels the total incomplete.
 
 Published on 2026-11-27: Project Operations $135 per user per month paid yearly, Copilot Credits $0.01 each pay-as-you-go, Power Apps Premium $20 per user per month. Run `python3 scripts/calc_licensing.py --prices` for the current table.
 

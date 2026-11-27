@@ -17,7 +17,7 @@ If more than three months have passed since the date above, re-check the sources
 | Copilot Studio | Tenant capacity pack of 25,000 Copilot Credits per month; pay-as-you-go $0.01 per credit | Agents built in Copilot Studio; the user license for makers is $0 | [Copilot Studio licensing](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing), [billing rates](https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management), [meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) |
 | Power Pages | Capacity packs per site per month, or pay-as-you-go $4 per authenticated and $0.30 per anonymous active user per site per month | External and internal websites | Use the `pp-licensing` skill in the `power-pages-architect` plugin for the full calculation |
 
-The capacity pack list price for Copilot Studio is not stated on Learn. Read it from the customer's quote or the Copilot Studio Licensing Guide (linked from the billing rates page). Do not quote a figure from memory.
+The capacity pack US list price is $200 per pack per month on Microsoft's [Copilot Studio pricing page](https://www.microsoft.com/en-us/copilot/pricing/copilot-studio) (checked 2026-11-27); Learn does not state it. The page does not state the billing term, so confirm the commitment on the customer's quote, which always overrides the list price.
 
 ## Copilot Credits: how agents are metered
 

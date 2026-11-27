@@ -9,7 +9,7 @@ metadata:
 
 # Estimate AI governance licensing
 
-Read `../../references/licensing-facts.md` first. Use the calculator; never quote a price from memory. Microsoft publishes Agent 365 and Microsoft 365 E7 prices; most other figures (Microsoft 365 Copilot, E5, Entra ID P1 and P2, metered Azure services) need the customer's quote.
+Read `../../references/licensing-facts.md` first. Use the calculator; never quote a price from memory. Microsoft publishes Agent 365, Microsoft 365 E7 and Microsoft 365 Copilot ($30 per user per month, paid yearly) prices; most other figures (E5, Entra ID P1 and P2, metered Azure services) need the customer's quote.
 
 ## Steps
 

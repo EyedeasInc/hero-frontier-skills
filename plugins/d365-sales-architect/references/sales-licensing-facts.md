@@ -14,11 +14,11 @@ The authoritative source for use rights is the [Dynamics 365 Licensing Guide](ht
 | Microsoft Relationship Sales | Not published; 10-seat minimum, contact sales | Same page; Learn says it is not available for direct purchase ([Buy Dynamics 365 Sales](https://learn.microsoft.com/dynamics365/sales/buy-dynamics-365-sales)) | Quote needed |
 | Dynamics 365 Team Members | Not published on Learn | Learn says pricing is in the Microsoft 365 admin center or from a partner ([Sales Team Member app](https://learn.microsoft.com/dynamics365/sales/sales-team-member)) | Quote needed |
 | LinkedIn Sales Navigator Advanced Plus | Not published by Microsoft | LinkedIn | Quote needed |
-| Microsoft 365 Copilot | Not taken from memory | Microsoft 365 licensing pages | Quote needed |
+| Microsoft 365 Copilot | $30 per user per month, paid yearly (enterprise add-on) | [Microsoft 365 Copilot enterprise pricing](https://www.microsoft.com/en-us/copilot/pricing/enterprise) | US list price, checked 2026-11-27; a quote overrides it |
 | Customer Insights (Data and Journeys) | Not published on Learn | Learn says it is licensed per tenant with capacity add-ons ([overview](https://learn.microsoft.com/dynamics365/customer-insights/data/overview)) | Quote needed |
 | Power Apps Premium | $20 per user per month ($12 with 2,000+ new licenses) | [Licensing FAQ](https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps) | Used for custom build comparisons and dashboard-only users |
 | Copilot Credits pay-as-you-go | $0.01 per credit | [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) | Used for agent estimates |
-| Copilot Studio capacity pack | 25,000 credits per month; price not on Learn | [Copilot Studio licensing](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) | Quote needed |
+| Copilot Studio capacity pack | 25,000 credits per month; $200 per pack per month | [Copilot Studio pricing](https://www.microsoft.com/en-us/copilot/pricing/copilot-studio) | US list price, checked 2026-11-27; a quote overrides it |
 
 Never quote a Sales price from memory or from a partner blog. Run the calculator.
 

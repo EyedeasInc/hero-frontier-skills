@@ -32,7 +32,7 @@ When a user holds more than one license, the greater use rights win. Source: [Ac
 | Additional Environment Add-on | Not published | | Customer quote |
 | Database Capacity (1 GB), (100 GB), Overage (1 GB) | Not published | | Customer quote |
 | Copilot Credits, pay-as-you-go | $0.01 per Copilot Credit | [Pay-as-you-go meters](https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters) | Learn |
-| Copilot Studio capacity pack (25,000 Copilot Credits) | Not published on Learn | | Customer quote |
+| Copilot Studio capacity pack (25,000 Copilot Credits) | $200 per pack per month | | [Copilot Studio pricing](https://www.microsoft.com/en-us/copilot/pricing/copilot-studio), US list price checked 2026-11-27; a quote overrides it |
 
 The calculator keeps Learn-only prices in `items` (identical to the other plugins in this repository, so Business Central user prices there are `null`) and the pricing page figures in `published_list_prices`, labeled as indicative. A CSP quote always replaces them.
 

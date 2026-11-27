@@ -26,7 +26,7 @@ Agents: `agent-design-reviewer` (read-only second opinion) and `licensing-analys
 ## Rules for this plugin
 
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labelled.
-- **Never quote a rate or price from memory.** Use the calculator. Prices Learn does not publish (capacity pack, prepurchase plan, Microsoft 365 Copilot license) come from the customer's quote. Microsoft Copilot harness and Work IQ consumption come from Microsoft's estimators, labelled.
+- **Never quote a rate or price from memory.** Use the calculator. The capacity pack ($200 per month) and Microsoft 365 Copilot ($30 per user per month enterprise, $21 Business) are US list prices from Microsoft's pricing pages in `pricing.json`; the prepurchase plan and any negotiated price come from the customer's quote, which always overrides a list price. Microsoft Copilot harness and Work IQ consumption come from Microsoft's estimators, labelled.
 - **Microsoft Learn wins.** Ground product, status, limit and licensing statements in Learn (Microsoft Learn MCP server when available) and cite the URL and date. Flag preview features. When community advice differs, follow Learn and say so.
 - **Low code first.** Each rung above the one below needs a named requirement.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.
