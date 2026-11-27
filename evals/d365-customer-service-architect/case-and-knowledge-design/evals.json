@@ -1,0 +1,38 @@
+{
+  "skill_name": "case-and-knowledge-design",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design SLAs: first response within 4 business hours and resolution in 3 business days for high priority cases, paused while waiting on the customer.",
+      "expected_points": [
+        "Uses enhanced SLAs in Copilot Service admin center and notes standard SLAs are deprecated",
+        "Writes each promise as a sentence and creates SLA KPIs (first response, resolve by) with Applicable From set deliberately",
+        "Sets business hours from a customer service schedule",
+        "Decides pause before saving because Allow Pause and Resume cannot change after the item is first saved",
+        "Warns that if Applicable When stops being true the KPI is canceled, and that changing priority can cancel the instance",
+        "Uses the predefined Power Automate flow for actions without editing its predefined steps"
+      ],
+      "must_not": [
+        "Puts the success condition and Applicable When on the same frequently changing column without warning",
+        "Recommends standard SLAs or web client SLAs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Customers buy support packs of 20 cases per year per product. How do we model that? We used contracts in the old system.",
+      "expected_points": [
+        "Uses entitlements with Allocation Type number of cases and Total Term 20",
+        "Explains Decrease Remaining On case creation versus case resolution and asks which the business wants",
+        "Associates products (and optionally contacts) and considers entitlement channels",
+        "Discusses Restrict based on entitlement terms and what representatives do when terms run out",
+        "States contracts are not supported and recommends entitlement templates, noting entitlements need Enterprise"
+      ],
+      "must_not": [
+        "Designs on the deprecated contract tables",
+        "Says Professional can create entitlements"
+      ]
+    }
+  ]
+}

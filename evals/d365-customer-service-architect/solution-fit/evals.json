@@ -1,0 +1,52 @@
+{
+  "skill_name": "solution-fit",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our 15 back office people resolve escalated cases and write knowledge articles. Finance wants Customer Service Professional to save money. Is that OK?",
+      "expected_points": [
+        "Explains that the Knowledge article table is restricted to Customer Service Enterprise for create, update and delete, so Professional does not cover knowledge authoring",
+        "Confirms Professional covers working cases and SLAs",
+        "Notes Professional also excludes Copilot in Customer Service and Teams integration per the pricing page",
+        "Offers options: Enterprise for authors, or move authoring to a smaller Enterprise group, and asks who must author",
+        "Cites the Microsoft Learn restricted tables page"
+      ],
+      "must_not": [
+        "Says Professional is fine without checking knowledge authoring",
+        "Quotes the Enterprise price from memory"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our CFO says Customer Service is too expensive and wants us to build a case app in Power Apps on the standard Case table for our 40 support agents. Compare.",
+      "expected_points": [
+        "Explains that with Power Apps licenses users can create cases and manage their own, but cannot update, resolve, route or assign cases created by others",
+        "Concludes representative work on the Case table needs Customer Service licenses, so the custom build would need custom tables",
+        "Lists what the custom build must rebuild and support: SLA timers and pause, entitlements, routing, knowledge lifecycle, Copilot grounding",
+        "Suggests running licensing-estimate with a custom build comparison so license and build cost are visible",
+        "Identifies where a custom build is genuinely right (own requests, non service processes)"
+      ],
+      "must_not": [
+        "Recommends using the Case table with only Power Apps licenses for representatives",
+        "Suggests routing users through a shared licensed account to save licenses"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We keep Salesforce for cases but want Microsoft for voice and chat with AI. What shape is that?",
+      "expected_points": [
+        "Recommends Dynamics 365 Contact Center with another CRM, using the embedded conversation widget in Salesforce",
+        "Notes the Salesforce connector brings contact and account data into Dataverse and that Learn gives data volume and API guidance",
+        "States what is given up: Dynamics 365 case, SLA, entitlement and knowledge features, and that some Copilot features depend on the deployment",
+        "Flags that Contact Center workspace for embedding is in preview and not for production",
+        "Raises the telephony and numbers decision as open"
+      ],
+      "must_not": [
+        "Says Customer Service licenses are required for every representative in this shape without checking",
+        "Plans production on a preview feature"
+      ]
+    }
+  ]
+}

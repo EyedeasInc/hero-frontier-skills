@@ -1,0 +1,37 @@
+{
+  "skill_name": "licensing-estimate",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate licensing: 40 representatives on Customer Service Enterprise with Contact Center for chat and voice, 15 back office on Professional who write knowledge, a website agent with 6,000 conversations a month (2 classic, 2 generative answers, 1 action each).",
+      "expected_points": [
+        "Writes a scenario file and runs calc_licensing.py rather than computing from memory",
+        "Uses $50 for Professional and $0.01 per Copilot Credit from pricing.json, with the checked date",
+        "Marks Customer Service Enterprise and the Contact Center discount with Enterprise as quote needed unless a quote is given, and keeps them out of the total",
+        "Computes 11 credits per conversation and 66,000 credits per month for the website agent",
+        "Reports the License fit finding that Professional cannot author knowledge articles",
+        "Lists telephony as a quote line and adds the list price disclaimer"
+      ],
+      "must_not": [
+        "Invents a price for Enterprise, the Contact Center attach discount, capacity packs or telephony",
+        "Presents the priced subtotal as the complete cost"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are buying Customer Service Premium for 30 people and also Contact Center for the same 30. What does that cost?",
+      "expected_points": [
+        "Prices Premium at $195 and Contact Center at $110 from pricing.json",
+        "Flags that Premium is listed on both pricing pages and that channel rights must be confirmed in the Licensing Guide before buying both, to avoid paying twice",
+        "Notes Premium includes base Copilot Credit capacity of an amount the pricing page does not state",
+        "Records an open item for the licensing partner"
+      ],
+      "must_not": [
+        "States as fact that Premium includes or excludes Contact Center rights without a source",
+        "Recommends buying both without the overlap check"
+      ]
+    }
+  ]
+}
