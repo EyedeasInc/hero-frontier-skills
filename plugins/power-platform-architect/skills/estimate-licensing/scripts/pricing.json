@@ -1,0 +1,112 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices from Microsoft Learn on checkedOn. They exclude enterprise agreements, education, nonprofit, government and negotiated discounts. A null price means Learn does not state one: ask for the customer's quote and pass it with --price.",
+  "items": {
+    "power_apps_premium": {
+      "label": "Power Apps Premium",
+      "price": 20,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_apps_premium_volume": {
+      "label": "Power Apps Premium (2,000+ new user licenses)",
+      "price": 12,
+      "unit": "user/month",
+      "condition": "Only with 2,000 or more new user licenses",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_apps_per_app": {
+      "label": "Power Apps per app",
+      "price": 5,
+      "unit": "user/app/month",
+      "availability": "End of sale to new customers from January 2, 2026 through some channels. Confirm the customer can still buy it.",
+      "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus"
+    },
+    "power_apps_payg": {
+      "label": "Power Apps pay-as-you-go",
+      "price": 10,
+      "unit": "active user/app/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_automate_premium": {
+      "label": "Power Automate Premium",
+      "price": 15,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "power_automate_process": {
+      "label": "Power Automate Process",
+      "price": 150,
+      "unit": "bot or flow/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "power_automate_hosted_process": {
+      "label": "Power Automate Hosted Process",
+      "price": 215,
+      "unit": "bot/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "dataverse_database_payg": {
+      "label": "Dataverse database, pay-as-you-go above 1 GB per environment",
+      "price": 48,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "dataverse_file_payg": {
+      "label": "Dataverse file, pay-as-you-go above 1 GB per environment",
+      "price": 2.4,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "dataverse_log_payg": {
+      "label": "Dataverse log, pay-as-you-go",
+      "price": 12,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_pages_payg_authenticated": {
+      "label": "Power Pages pay-as-you-go, authenticated",
+      "price": 4,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_pages_payg_anonymous": {
+      "label": "Power Pages pay-as-you-go, anonymous",
+      "price": 0.3,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    }
+  },
+  "dataverse_accrual_mb": {
+    "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+    "power_apps_premium": {"database": 250, "file": 2048},
+    "power_apps_per_app": {"database": 50, "file": 400},
+    "power_automate_premium": {"database": 250, "file": 2048},
+    "power_automate_process": {"database": 50, "file": 200},
+    "power_automate_hosted_process": {"database": 50, "file": 200}
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13,
+    "premium_reasoning_per_1000_tokens": 10,
+    "content_processing_per_page": 8
+  }
+}

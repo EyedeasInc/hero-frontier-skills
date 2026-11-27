@@ -1,0 +1,164 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins and MCP servers this plugin hands build work to. testedVersion is the version read from each plugin's .claude-plugin/plugin.json (or npm) on checkedOn. When a newer version ships, re-run the evals before raising it.",
+  "plugins": [
+    {
+      "name": "canvas-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/canvas-apps",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Building and editing canvas apps through the canvas authoring MCP server (coauthoring in Power Apps Studio)"
+    },
+    {
+      "name": "code-apps-preview",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/code-apps",
+      "testedVersion": "1.4.0",
+      "license": "MIT",
+      "usedFor": "Scaffolding and deploying Power Apps code apps (React and Vite)"
+    },
+    {
+      "name": "mobile-app",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/mobile-apps",
+      "testedVersion": "0.7.2",
+      "license": "MIT",
+      "usedFor": "Native mobile apps with offline profiles"
+    },
+    {
+      "name": "power-apps-mobile-extension",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-apps-mobile-extension",
+      "testedVersion": "0.2.0",
+      "license": "MIT",
+      "usedFor": "Native device extensions for the Power Apps mobile app"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Model-driven apps and generative pages"
+    },
+    {
+      "name": "pcf",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/pcf",
+      "testedVersion": "1.0.1",
+      "license": "MIT",
+      "usedFor": "Power Apps component framework controls"
+    },
+    {
+      "name": "mcp-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/mcp-apps",
+      "testedVersion": "1.2.0",
+      "license": "MIT",
+      "usedFor": "MCP tools and MCP app UI"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "Building, debugging and managing cloud and desktop flows"
+    },
+    {
+      "name": "power-pages",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-pages",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Creating, securing and deploying Power Pages sites"
+    },
+    {
+      "name": "process-intelligence",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/process-intelligence",
+      "testedVersion": "0.7.0",
+      "license": "MIT",
+      "usedFor": "Process mining analysis before automating"
+    },
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Dataverse tables, columns, security, solutions and queries"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Standard harness Copilot Studio agents authored as YAML topics"
+    },
+    {
+      "name": "mcs-assistant",
+      "source": "microsoft/copilot-studio-plugin",
+      "path": ".",
+      "testedVersion": "1.0.2",
+      "license": "MIT",
+      "usedFor": "Microsoft Copilot harness agents, and migrating standard harness agents"
+    },
+    {
+      "name": "powercat-architecture-advisor",
+      "source": "microsoft/power-cat-skills",
+      "path": "plugins/powercat-architecture-advisor",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power CAT style architecture review and delivery pack (optional second opinion)"
+    },
+    {
+      "name": "powercat-governance",
+      "source": "microsoft/power-cat-skills",
+      "path": "plugins/powercat-governance",
+      "testedVersion": "1.0.0",
+      "license": "MIT",
+      "usedFor": "Governance reports such as the developer environment deprecation report"
+    },
+    {
+      "name": "powerpages-non-spa-site",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-pages-non-spa-site",
+      "testedVersion": "0.13.0",
+      "license": "MIT",
+      "usedFor": "Record-level work on non-SPA Power Pages sites (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding licensing, limits and guidance in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "copilot-studio-mcp",
+      "source": "npm:@microsoft/copilot-studio-mcp",
+      "testedVersion": "1.0.4",
+      "usedFor": "Microsoft Copilot harness agents, workflows and Copilot Credit consumption"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "power-platform-architect (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/power-platform-architect",
+      "author": "Tim Hanewich",
+      "license": "MIT"
+    },
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}
