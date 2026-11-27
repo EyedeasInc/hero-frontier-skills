@@ -1,0 +1,75 @@
+# Copilot agents architect
+
+AI skills that help you decide how to use Microsoft 365 Copilot and the agents built for it, before anyone opens Copilot Studio. The plugin runs a structured assessment, picks the lowest rung that meets each need (Copilot as is, a prebuilt agent, Agent Builder, a declarative agent, Copilot Studio, or a custom engine agent), designs the agent and its grounding with Work IQ, estimates Copilot Credits from Microsoft's published rates, plans ALM and adoption, records decisions, and then hands build work to Microsoft's official Copilot Studio, Work IQ and Agents Toolkit plugins.
+
+> Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
+
+## What makes it different
+
+- **Low code first, with reasons.** Every recommendation names the requirement that rules out the cheaper rung below it, and states why each other option was rejected.
+- **It refuses to invent answers or prices.** The assessment keeps a decision log with owners and dates. The calculator uses Microsoft Learn rates with the date checked, asks for quotes where Learn publishes no price, and labels estimates for usage-billed services.
+- **It knows who pays.** It separates interactive use by Microsoft 365 Copilot licensed users from autonomous runs, external channels, computer use and the Microsoft Copilot harness, and checks that every capability works for every user group.
+- **It decides; Microsoft builds.** Each design names the official Microsoft plugin and skill that builds it.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `/assessment-interview` | Discovery interview a few questions at a time, with a decision log kept across sessions. Never fills gaps with guesses. |
+| `/extend-or-build` | Decision tree from Copilot as is to custom engine agent, harness choice, multi-agent check, licensing sanity check. |
+| `/declarative-agent-design` | Agent Builder or pro-code declarative agent: instructions, starters, knowledge, actions, licensing fit per user group, distribution, evaluation set. |
+| `/copilot-studio-agent-design` | Harness, orchestration, topics including Fallback, tools, agent flows, prompts, computer use, triggers, multi-agent, channels, models and credit drivers. |
+| `/knowledge-and-grounding` | Work IQ, SharePoint, Dataverse, Copilot connectors and web: mechanism, owner, freshness, permission trimming, oversharing, cost. |
+| `/copilot-credits-estimate` | Credits and cost per agent, pay-as-you-go versus packs, owned capacity and enforcement, Cloud PCs, license break-even. |
+| `/adoption-plan` | Outcomes, readiness, sponsor and council, scenarios, pilot and champions, enablement, agent rollout, measurement, 30, 60, 90 days. |
+| `/agent-alm` | Environments, solutions, pipelines or code-first, settings that are not solution aware, harness rules, evaluation gates, model upgrades. |
+| `/architecture-decision-record` | Numbered ADRs with options, consequences, preview dependencies and Microsoft Learn sources. |
+| `/build-handoff` | Build order and briefs for Microsoft's official plugins, and hand offs by role. |
+
+Agents: `agent-design-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus rule checks).
+
+## Builds on
+
+Microsoft's official plugins and MCP servers, with tested versions, are listed in [upstream.json](upstream.json): `skills-for-copilot-studio` (copilot-studio), `copilot-studio-plugin` (mcs-assistant), the `work-iq` plugins (workiq, workiq-productivity, microsoft-365-agents-toolkit), `agent365-skills`, the Copilot Studio MCP server, the Work IQ MCP server and the Microsoft Learn MCP server.
+
+```text
+/plugin marketplace add microsoft/skills-for-copilot-studio
+/plugin marketplace add microsoft/copilot-studio-plugin
+/plugin marketplace add microsoft/work-iq
+```
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install copilot-agents-architect@hero-skills
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install copilot-agents-architect@hero-skills
+```
+
+## Try it
+
+- "Run an assessment: HR wants an agent that answers policy questions for 4,000 staff, 600 of whom have Microsoft 365 Copilot."
+- "Should this be Agent Builder, a declarative agent or Copilot Studio? It needs to create tickets in ServiceNow."
+- "Design a Copilot Studio agent for invoice intake that runs when an email arrives and enters data in a supplier portal with no API."
+- "Which knowledge sources should the sales agent use, and will Copilot Chat users be able to use it?"
+- "Estimate Copilot Credits: a website agent with 9,000 conversations a month and an autonomous agent with 1,500 runs."
+- "Standard harness or Microsoft Copilot harness for account planning across CRM, email and large spreadsheets?"
+- "Plan the rollout and adoption for Microsoft 365 Copilot and our first three agents."
+- "How do we move our Copilot Studio agent from development to production with tests?"
+- "Write an ADR for using pay-as-you-go instead of capacity packs."
+
+## Evals
+
+Graded test prompts for every skill are in [`evals/copilot-agents-architect/`](../../evals/copilot-agents-architect).
+
+## License
+
+MIT. Community authors keep the rights to their own published work; this plugin only paraphrases and links to it.
