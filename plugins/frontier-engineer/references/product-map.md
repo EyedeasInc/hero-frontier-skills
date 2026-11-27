@@ -5,7 +5,7 @@ The Frontier engineer stays at the level of the whole estate. When a recommendat
 | Product line | Hero architect (depth) | Microsoft official base (hands-on) |
 |---|---|---|
 | Power Platform (Power Apps, Power Pages, Power Automate, Dataverse, Copilot Studio) | `power-platform-architect` | `power-platform-skills` plugins, `dataverse`, `skills-for-copilot-studio`, `copilot-studio-plugin`, Copilot Studio MCP |
-| Power Pages non-SPA sites | `powerpages-non-spa-site` | `power-pages` |
+| Power Pages non-SPA sites | `power-pages-architect` | `power-pages` |
 | Fabric and Power BI | `fabric-powerbi-architect` | `skills-for-fabric` (fabric-skills, powerbi-authoring), Fabric Core MCP, Power BI Authoring MCP, Fabric IQ MCP |
 | Microsoft 365 Copilot and agents | none yet; use Microsoft Learn | `work-iq` (workiq, microsoft-365-agents-toolkit), `agent365-skills`, Work IQ MCP |
 | Azure and Microsoft Foundry | none yet; use Microsoft Learn | `azure-skills` (azure, azure-cost, foundry-iq-skills), Foundry MCP, Azure MCP |

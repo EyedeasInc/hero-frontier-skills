@@ -1,4 +1,4 @@
-# Power Pages non-SPA site toolkit (Claude Code & GitHub Copilot plugin)
+# Power Pages Architect (Claude Code and GitHub Copilot plugin)
 
 Skills for **provisioning**, building, integrating, and **securing** non-SPA **Power Pages** sites —
 the Dataverse-backed Studio/Liquid sites on the **enhanced data model** (`mspp_*` tables +
@@ -11,10 +11,11 @@ column permissions, page access rules, redirects and navigation that Microsoft's
 does not build. See [Using it with Microsoft's Power Pages plugin](#using-it-with-microsofts-power-pages-plugin)
 for which plugin to use for each task.
 
-> **Moved in 0.13.0.** This plugin now lives in the [hero-skills](https://github.com/EyedeasInc/hero-skills)
-> marketplace with the rest of the Zero to Hero plugin family. The plugin name is unchanged, but the
-> marketplace is new: remove the old `powerpages-non-spa-site` marketplace and install from `hero-skills`
-> (see Install). Earlier history: the plugin was `powerpages-traditional-site` until 0.10.0.
+> **Renamed in 1.0.0.** This plugin was `powerpages-non-spa-site` (and `powerpages-traditional-site`
+> before 0.10.0). It is now `power-pages-architect`, part of the [hero-skills](https://github.com/EyedeasInc/hero-skills)
+> marketplace. If you installed the old name, remove it and install `power-pages-architect@hero-skills`
+> (see Install). Skill names are unchanged; only the plugin prefix changes, for example
+> `power-pages-architect:pp-webpage`.
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft
 > product. Built on the documented Dataverse Web API + `pac` CLI surface for enhanced-data-model
@@ -138,7 +139,7 @@ The plugin is published in the `hero-skills` marketplace, which Claude Code and 
 
 ```text
 /plugin marketplace add EyedeasInc/hero-skills
-/plugin install powerpages-non-spa-site@hero-skills
+/plugin install power-pages-architect@hero-skills
 ```
 
 Or from a local clone: `/plugin marketplace add /path/to/hero-skills`.
@@ -147,7 +148,7 @@ Or from a local clone: `/plugin marketplace add /path/to/hero-skills`.
 
 ```bash
 copilot plugin marketplace add EyedeasInc/hero-skills
-copilot plugin install powerpages-non-spa-site@hero-skills
+copilot plugin install power-pages-architect@hero-skills
 ```
 
 After pulling changes, reinstall to refresh Copilot's plugin cache.
@@ -250,7 +251,7 @@ Clear config or Clear cache?
 ## Layout
 
 ```
-powerpages-non-spa-site/
+power-pages-architect/
 ├─ .claude-plugin/
 │  ├─ plugin.json                      # plugin manifest (Claude Code + Copilot)
 │  └─ marketplace.json                 # single-plugin marketplace
@@ -284,7 +285,7 @@ powerpages-non-spa-site/
 - **Agents** (`agents/`) — read-only specialists a skill can spawn for a focused, isolated job:
   `security-auditor` (deep security audit, from `pp-securityreview`) and `web-template-architect`
   (reusable-component / Liquid design, from `pp-webtemplate` / `pp-webpage` / `pp-pagetemplate`).
-  In Claude Code they appear as `powerpages-non-spa-site:security-auditor`; in Copilot, pick them
+  In Claude Code they appear as `power-pages-architect:security-auditor`; in Copilot, pick them
   from the agent list (`/agent`).
 - **Hooks** (`hooks/`) — a `PostToolUse` reminder (Claude-format hooks, also honored by Copilot) that, after a content-mutating `pp-*` skill,
   nudges you to flush the portal cache (`/pp-cache`) and confirm table permissions + web roles.

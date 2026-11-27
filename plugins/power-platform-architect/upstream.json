@@ -123,9 +123,9 @@
       "usedFor": "Governance reports such as the developer environment deprecation report"
     },
     {
-      "name": "powerpages-non-spa-site",
+      "name": "power-pages-architect",
       "source": "EyedeasInc/hero-skills",
-      "path": "plugins/power-pages-non-spa-site",
+      "path": "plugins/power-pages-architect",
       "testedVersion": "0.13.0",
       "license": "MIT",
       "usedFor": "Record-level work on non-SPA Power Pages sites (community companion in this marketplace)"

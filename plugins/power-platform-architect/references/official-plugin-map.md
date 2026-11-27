@@ -25,7 +25,7 @@ The Dataverse plugin is listed in the `power-platform-skills` marketplace and li
 | Cloud flow or desktop flow | `power-automate` | `/setup`, then `/build-flow` or `/create-flow`; `/debug-flow` when a run fails |
 | Find what to automate first | `process-intelligence` | `/setup`, `/investigate-process` |
 | Power Pages code site (SPA) or new non-SPA site | `power-pages` | `/create-site`, `/setup-datamodel`, `/setup-auth`, `/security-review`, `/deploy-site` |
-| Record-level edits on a live non-SPA site | `powerpages-non-spa-site` (this marketplace) | the matching `pp-*` skill |
+| Record-level edits on a live non-SPA site | `power-pages-architect` (this marketplace) | the matching `pp-*` skill |
 | Standard harness Copilot Studio agent (topics) | `copilot-studio` (skills-for-copilot-studio) | its author, manage, test and advisor sub-agents |
 | Microsoft Copilot harness agent, or migrating to it | `mcs-assistant` or the Copilot Studio MCP server | `/create-agent`; `@microsoft/copilot-studio-mcp` for agents, workflows and consumption |
 | MCP tool or MCP app UI for an agent | `mcp-apps` | `/generate-codeful-mcp-tool`, `/generate-mcp-app-ui` |

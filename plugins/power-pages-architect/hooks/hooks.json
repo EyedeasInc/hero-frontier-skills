@@ -1,5 +1,5 @@
 {
-  "description": "powerpages-non-spa-site: after a content skill, remind about cache flush and table permissions",
+  "description": "power-pages-architect: after a content skill, remind about cache flush and table permissions",
   "hooks": {
     "PostToolUse": [
       {

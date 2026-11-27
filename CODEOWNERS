@@ -2,7 +2,8 @@
 * @EyedeasInc
 
 # Each plugin and its knowledge folder can name its own community specialist here.
-/plugins/power-pages-non-spa-site/ @EyedeasInc
+/plugins/power-pages-architect/ @EyedeasInc
+/evals/power-pages-architect/ @EyedeasInc
 /plugins/power-platform-architect/ @EyedeasInc
 /evals/power-platform-architect/ @EyedeasInc
 /plugins/frontier-engineer/ @EyedeasInc

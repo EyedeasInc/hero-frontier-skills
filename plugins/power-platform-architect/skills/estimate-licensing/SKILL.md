@@ -14,7 +14,7 @@ Turn the solution design into a licensing estimate the customer can check. Two r
 1. **Never quote a price from memory.** Run `scripts/calc_licensing.py`. It reads `scripts/pricing.json`, which holds US list prices from Microsoft Learn with the date checked and a source URL for each. If the date is more than three months old, re-check the sources (use the Microsoft Learn MCP tools if available) and update the file first.
 2. **Never fill a price Learn does not publish.** The Copilot Studio capacity pack price, Dataverse capacity add-on prices and any negotiated price come from the customer's quote. Pass them with `--price key=value`. If you do not have them, the estimate says so.
 
-For Power Pages sites, use the `pp-licensing` skill in the `powerpages-non-spa-site` plugin, which has a dedicated calculator, and add its result as a line.
+For Power Pages sites, use the `pp-licensing` skill in the `power-pages-architect` plugin, which has a dedicated calculator, and add its result as a line.
 
 ## Steps
 

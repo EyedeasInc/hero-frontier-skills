@@ -179,5 +179,5 @@ comes from `--url` or the env var of the same name.
 ## Microsoft docs & shared references
 
 - Build reusable components with the official **`{% manifest %}`** tag (`type: "Functional"`, `params` as strings, no nesting, copy-to-extend); consume via `{% include 'Name' p:'v' %}`.
-- To design a component before implementing, use the **`powerpages-non-spa-site:web-template-architect`** agent.
+- To design a component before implementing, use the **`power-pages-architect:web-template-architect`** agent.
 - Full detail: `../../references/web-template-components.md`.

@@ -39,7 +39,7 @@ EXAMPLE = {
     ],
     "dataverse": {"database_gb": 8, "file_gb": 60, "log_gb": 2,
                   "tenant_default_database_gb": None, "tenant_default_file_gb": None},
-    "power_pages": {"note": "Use pp-licensing in the powerpages-non-spa-site plugin for sites."}
+    "power_pages": {"note": "Use pp-licensing in the power-pages-architect plugin for sites."}
 }
 
 

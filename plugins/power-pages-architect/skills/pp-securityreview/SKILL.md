@@ -285,5 +285,5 @@ Fixes are single-component live patches, not a site re-upload:
 
 - Model is **deny-by-default**; **Global scope is anonymous-reachable only when bound to the Anonymous Users role**; from **June 2026** forms/lists enforce permissions regardless of the legacy "Enable Table Permissions" flag.
 - Column permissions cover the portals Web API only; enhanced authorization bypasses them for Dataverse column security profiles ([Set column permissions](https://learn.microsoft.com/power-pages/security/column-permissions), [Security best practices](https://learn.microsoft.com/power-pages/security/security-best-practices)).
-- For a deep, isolated audit, spawn the **`powerpages-non-spa-site:security-auditor`** agent.
+- For a deep, isolated audit, spawn the **`power-pages-architect:security-auditor`** agent.
 - Full detail: `../../references/security-model.md`, `../../references/webapi-field-configuration.md`.

@@ -2,10 +2,10 @@
   "name": "hero-skills",
   "plugins": [
     {
-      "name": "powerpages-non-spa-site",
+      "name": "frontier-engineer",
       "source": {
         "source": "local",
-        "path": "./plugins/power-pages-non-spa-site"
+        "path": "./plugins/frontier-engineer"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -26,10 +26,10 @@
       "category": "Productivity"
     },
     {
-      "name": "frontier-engineer",
+      "name": "fabric-powerbi-architect",
       "source": {
         "source": "local",
-        "path": "./plugins/frontier-engineer"
+        "path": "./plugins/fabric-powerbi-architect"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -38,10 +38,10 @@
       "category": "Productivity"
     },
     {
-      "name": "fabric-powerbi-architect",
+      "name": "power-pages-architect",
       "source": {
         "source": "local",
-        "path": "./plugins/fabric-powerbi-architect"
+        "path": "./plugins/power-pages-architect"
       },
       "policy": {
         "installation": "AVAILABLE",
