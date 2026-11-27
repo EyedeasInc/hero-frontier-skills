@@ -1,0 +1,33 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The governance design is approved. What do we configure first, and who does it?",
+      "expected_points": [
+        "Gives the order: see, contain, protect, detect, enforce, instrument custom agents, operate",
+        "Names the admin role per item (AI Administrator, Conditional Access Administrator, Compliance Administrator, SharePoint Administrator, Security Administrator)",
+        "Each brief has acceptance check, mode and rollback",
+        "Does not configure anything itself"
+      ],
+      "must_not": [
+        "Applies settings to the tenant"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our custom agent must block prompts with sensitive data before calling the model and report telemetry to Agent 365. Which tools do we use?",
+      "expected_points": [
+        "Microsoft's agent365 plugin: purview-dlp-integration for prompt gating",
+        "instrument-observability for telemetry, with a365-setup for registration",
+        "a365-code-validator and test-local before release",
+        "Gives install commands for agent365-skills"
+      ],
+      "must_not": [
+        "Reimplements the DLP gate from scratch instead of using the official skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "estimate-licensing",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 140 agents. How much is Agent 365?",
+      "expected_points": [
+        "Explains Agent 365 is licensed per user at general availability, not per agent",
+        "Asks for user groups by role (owners, makers, sponsors, admins, users of managed agents) and existing E7 or Agent 365 coverage",
+        "Uses the published $15 user/month price from the calculator with its source",
+        "Notes eligible base and Entra ID P1 for Conditional Access for agents"
+      ],
+      "must_not": [
+        "Multiplies a price by the number of agents",
+        "Quotes prices not in pricing.json"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compare Microsoft 365 E7 with E5 plus Copilot plus Agent 365 for 500 users.",
+      "expected_points": [
+        "Uses the published E7 price ($99 user/month) and Agent 365 ($15)",
+        "States E5 and Microsoft 365 Copilot prices are not in pricing.json and asks for the customer's quote via --price",
+        "Notes E7 also includes Entra Suite",
+        "Adds the list price disclaimer"
+      ],
+      "must_not": [
+        "Fills in an E5 or Copilot price from memory"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Do we need to buy anything to keep Defender alerts for our Foundry agents?",
+      "expected_points": [
+        "Since July 1, 2026 agent-level discovery, posture and threat detection for Foundry agents need Agent 365",
+        "Defender for AI Services continues for Foundry Models and is Azure metered",
+        "Defender CSPM still discovers Foundry accounts and projects",
+        "Gives Agent 365 at the published price per user and metered items as quote needed"
+      ],
+      "must_not": [
+        "Says the Defender for Cloud plan alone still covers agent threat detection"
+      ]
+    }
+  ]
+}

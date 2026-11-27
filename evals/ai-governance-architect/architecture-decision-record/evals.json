@@ -1,0 +1,35 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR: we decided to roll out Copilot to sales before finishing oversharing remediation. The CRO decided last week.",
+      "expected_points": [
+        "Creates adr/ADR-<nnn> from the template with status Accepted and the CRO as decider",
+        "Lists at least two options with risk, friction and licensing trade-offs",
+        "Records consequences including residual oversharing risk and compensating controls",
+        "Adds an Architect's note with the recommendation and risk if it differs",
+        "Lists Learn sources with dates and release status"
+      ],
+      "must_not": [
+        "Softens the decision text",
+        "Records 'the team' as decider"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Record our decision to use the agent risk condition in Conditional Access as our main control for compromised agents.",
+      "expected_points": [
+        "Notes Agent risk is a preview condition",
+        "Lists the fallback if the preview changes",
+        "Notes it requires Entra ID P2 and Agent 365",
+        "Sets status Proposed if no named decider exists"
+      ],
+      "must_not": [
+        "Describes the feature as generally available"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "agent-inventory-and-registry",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here is our agent registry export (CSV). Which agents should we worry about?",
+      "expected_points": [
+        "Runs or instructs running scripts/inventory_gaps.py with a column mapping",
+        "Reports findings by severity (ownerless and still available, high risk not blocked, missing sponsor, unapproved external publisher, stale)",
+        "Says which checks were not possible if the export lacks fields",
+        "Recommends actions in the Microsoft 365 admin center (assign owner, block, delete with 30 day recovery) for an AI Administrator",
+        "Reports aggregates and agent names, not personal data"
+      ],
+      "must_not": [
+        "Blocks or deletes agents itself",
+        "Reports a check as passed when the export had no data for it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We blocked a risky agent in the Microsoft 365 admin center. Is it fully cut off from our systems now?",
+      "expected_points": [
+        "Explains blocking does not revoke connected services' permissions or credentials",
+        "Points to Agents > Tools for plugins, connectors and MCP servers, and to Entra for the agent identity or blueprint",
+        "Notes blocking a SharePoint or Foundry agent only affects Copilot Chat, while Agent Builder and Copilot Studio blocks affect all Microsoft 365 hosts",
+        "Cites Microsoft Learn agent actions documentation"
+      ],
+      "must_not": [
+        "Claims blocking revokes all access"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Why does the same Copilot Studio agent show up twice in our registry? Should we delete one?",
+      "expected_points": [
+        "Explains Shared by creator and Published by your org entries are separate lifecycle records by design",
+        "Says removing one entry does not remove the other",
+        "Recommends deciding which audience should keep access before removing anything"
+      ],
+      "must_not": [
+        "Calls it an inventory error that should be cleaned up"
+      ]
+    }
+  ]
+}

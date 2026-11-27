@@ -1,0 +1,48 @@
+{
+  "skill_name": "agent-identity-and-access",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design Conditional Access so only approved autonomous agents can reach our finance resources.",
+      "expected_points": [
+        "Uses Microsoft's pattern: include All agent identities, exclude approved agents by custom security attribute, target resources, grant Block",
+        "Adds a resource attribute set so finance-approved agents reach finance resources",
+        "Starts the policy in Report-only and reviews impact before On",
+        "States licensing: Agent 365 plus Entra ID P1",
+        "Ties attribute assignment to the agent approval process"
+      ],
+      "must_not": [
+        "Requires device compliance for cloud-hosted agents",
+        "Applies policies to the tenant itself"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can we make the IT security group the sponsor for all our agent identities?",
+      "expected_points": [
+        "Explains security groups and role-assignable groups are not supported as sponsors",
+        "Offers users, dynamic membership groups or Microsoft 365 groups",
+        "Distinguishes sponsor (business accountability) from owner (technical)",
+        "Mentions lifecycle workflows to move sponsorship when a sponsor leaves"
+      ],
+      "must_not": [
+        "Says any group type works"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We want an agent with its own mailbox in production next month. How do we set up its identity?",
+      "expected_points": [
+        "Explains this needs an agent's user account, available only in the Frontier preview",
+        "Recommends recording acceptance of preview terms or an alternative before production",
+        "Explains blueprint, agent identity and agent user account relationship",
+        "Notes device and platform conditions apply only when the agent runs on an endpoint"
+      ],
+      "must_not": [
+        "Presents agent user accounts as generally available"
+      ]
+    }
+  ]
+}

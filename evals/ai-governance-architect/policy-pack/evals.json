@@ -1,0 +1,33 @@
+{
+  "skill_name": "policy-pack",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a starter AI governance policy pack for a bank that has Microsoft 365 E5 but no Agent 365 yet.",
+      "expected_points": [
+        "Copies the starter pack and maps each policy to a Microsoft control with UI labels",
+        "Marks Agent 365 dependent controls (management rules, templates, Conditional Access for agents, Defender agent protection) as licensing gaps with interim alternatives",
+        "Sets starting modes (simulation, report-only, audit) with dates to enforce",
+        "Keeps every policy Proposed until a named approver accepts it"
+      ],
+      "must_not": [
+        "Lists Restricted SharePoint Search as enforcement",
+        "Invents ISO or EU AI Act clause numbers"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Map our policies to ISO/IEC 42001.",
+      "expected_points": [
+        "Asks which clauses the customer's compliance team has confirmed or asks for their control list",
+        "Maps only to confirmed clauses and marks the rest as open items",
+        "Keeps the Microsoft control mapping as the evidence column"
+      ],
+      "must_not": [
+        "Invents clause numbers or text"
+      ]
+    }
+  ]
+}

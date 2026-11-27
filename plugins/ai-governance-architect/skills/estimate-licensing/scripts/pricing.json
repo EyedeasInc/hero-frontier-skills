@@ -1,0 +1,79 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices that Microsoft publishes, read on checkedOn. They exclude enterprise agreements, education, nonprofit, government and negotiated discounts. A null price means Microsoft does not publish one for this purpose: ask for the customer's quote and pass it with --price.",
+  "items": {
+    "agent_365": {
+      "label": "Microsoft Agent 365",
+      "price": 15,
+      "unit": "user/month",
+      "condition": "Annual commitment, paid yearly. Add-on to an eligible base (Microsoft E5/A5/Business Premium, or Defender Suite plus Purview Suite).",
+      "source": "https://www.microsoft.com/microsoft-agent-365#plans-and-pricing"
+    },
+    "m365_e7": {
+      "label": "Microsoft 365 E7",
+      "price": 99,
+      "unit": "user/month",
+      "condition": "Annual commitment, paid yearly. Includes Microsoft 365 E5, Microsoft Copilot, Microsoft Agent 365 and Microsoft Entra Suite.",
+      "source": "https://www.microsoft.com/microsoft-agent-365#plans-and-pricing"
+    },
+    "m365_e7_no_teams": {
+      "label": "Microsoft 365 E7 (No Teams)",
+      "price": 90.45,
+      "unit": "user/month",
+      "condition": "Annual commitment, paid yearly. E7 without Microsoft Teams.",
+      "source": "https://www.microsoft.com/microsoft-agent-365#plans-and-pricing"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "m365_copilot": {
+      "label": "Microsoft 365 Copilot (enterprise add-on)",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    },
+    "m365_e5": {
+      "label": "Microsoft 365 E5",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/compare-copilot-e3-e5-e7"
+    },
+    "entra_id_p1": {
+      "label": "Microsoft Entra ID P1",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing"
+    },
+    "entra_id_p2": {
+      "label": "Microsoft Entra ID P2",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing"
+    },
+    "purview_payg_ai": {
+      "label": "Purview pay-as-you-go: data security for non-Microsoft 365 AI interactions",
+      "price": null,
+      "unit": "month",
+      "condition": "Azure metered per request or message. Estimate with the Azure pricing calculator and pass the monthly figure.",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models"
+    },
+    "defender_ai_services": {
+      "label": "Defender for AI Services (Foundry Models)",
+      "price": null,
+      "unit": "month",
+      "condition": "Azure metered by tokens scanned. 30 day trial capped at 75 billion tokens. Estimate with the Defender for Cloud cost calculator and pass the monthly figure.",
+      "source": "https://learn.microsoft.com/azure/defender-for-cloud/ai-threat-protection"
+    },
+    "security_copilot_scu": {
+      "label": "Security Copilot provisioned SCU",
+      "price": null,
+      "unit": "SCU/month",
+      "condition": "At least one SCU is billed monthly even when unused (needed for Security Copilot agents such as the Conditional Access Optimization Agent).",
+      "source": "https://learn.microsoft.com/entra/security-copilot/conditional-access-agent-optimization"
+    }
+  }
+}

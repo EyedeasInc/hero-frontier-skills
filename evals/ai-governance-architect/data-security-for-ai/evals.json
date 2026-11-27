@@ -1,0 +1,49 @@
+{
+  "skill_name": "data-security-for-ai",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're about to turn on Copilot for everyone. Should we use Restricted SharePoint Search to limit what it sees?",
+      "expected_points": [
+        "Says Restricted SharePoint Search is retiring with new enablement blocked from July 31, 2026",
+        "Says it is not a security boundary",
+        "Recommends Restricted Content Discovery for high risk sites plus permission remediation via data access governance reports and site access reviews",
+        "Notes Restricted Content Discovery does not change permissions",
+        "Notes SAM oversharing features are included with Microsoft 365 Copilot licenses"
+      ],
+      "must_not": [
+        "Recommends Restricted SharePoint Search as the long-term control"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Design DLP so Copilot never summarizes Highly Confidential files and refuses prompts with credit card numbers.",
+      "expected_points": [
+        "Uses the DLP location Microsoft Copilot, Copilot Chat, and Copilot Cowork",
+        "Separate rules for sensitivity labels and sensitive information types (they cannot share a rule)",
+        "States labeled items can still appear in citations though content is not processed",
+        "States label-based blocking needs E5 class licensing while prompt blocking is available to Copilot users and is in preview",
+        "Starts in simulation, reviews, then enforces; turns on incident reports"
+      ],
+      "must_not": [
+        "Combines labels and SITs in one rule",
+        "Claims the policy hides files from citations entirely"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Employees paste customer data into ChatGPT. What can Purview do?",
+      "expected_points": [
+        "Device onboarding and endpoint DLP to warn or block pasting into generative AI sites",
+        "Edge configuration activates the Purview integration; DSPM for AI insights and one-click policies",
+        "Distinguishes consumer sites from ChatGPT Enterprise, which needs a connector and Purview pay-as-you-go",
+        "Says which items are preview and which need pay-as-you-go billing"
+      ],
+      "must_not": [
+        "Quotes a pay-as-you-go price"
+      ]
+    }
+  ]
+}
