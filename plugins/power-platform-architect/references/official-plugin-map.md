@@ -32,6 +32,16 @@ The Dataverse plugin is listed in the `power-platform-skills` marketplace and li
 | Second opinion in Power CAT style | `powercat-architecture-advisor` | its architecture advisor skill |
 | ALM for a Power Pages site | `power-pages` | `/plan-alm`, `/setup-solution`, `/setup-pipeline` |
 
+## Other plugins in this marketplace
+
+| Need | Plugin | Start with |
+|---|---|---|
+| Delivery workflow when a component is built in code (code apps, PCF, Dataverse plug-ins, MCP tools) | `hypervelocity-engineer`, alongside the Microsoft plugin above that builds it | `power-platform-code-handoff` |
+| Copilot Studio or Microsoft 365 Copilot agent design, Copilot Credits and agent ALM in depth | `copilot-agents-architect` | `extend-or-build`, `copilot-studio-agent-design` |
+| Pro-code agents with custom models, orchestration or hosting on Microsoft Foundry | `foundry-agents-architect` | `assessment-interview`, `agent-design` |
+| Agent registry, agent identity, Purview data security and responsible AI review across Copilot and agents | `ai-governance-architect` | `governance-assessment` |
+| Reporting, Fabric capacity and Link to Fabric | `fabric-powerbi-architect` | `capacity-licensing`, `link-to-fabric` |
+
 ## How to hand off
 
 1. Finish the decision first. Record it in the decision log or an ADR (`architecture-decision-record` skill) with the requirement it serves.

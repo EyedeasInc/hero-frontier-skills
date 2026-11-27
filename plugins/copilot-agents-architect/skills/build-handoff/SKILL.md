@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Copilot or agent design into build briefs for Microsoft's official plugins: copilot-studio (skills-for-copilot-studio) for standard harness agents, mcs-assistant or the Copilot Studio MCP server for Microsoft Copilot harness agents, Work IQ Dev Tools or microsoft-365-agents-toolkit for pro-code declarative agents and plugins, workiq for Work IQ context, agent365 for agents with their own identity and observability, and the business owner for Agent Builder. Sets the build order, what each brief must contain, install commands, and the hand offs by role (AI governance architect, Microsoft Foundry specialist, power-platform-architect). Does not build anything itself. WHEN: hand off to build, which Microsoft plugin builds this agent, start building the agent, build plan for Copilot Studio, create build briefs, what do I run next, install the Copilot Studio plugins."
+description: "Turn an agreed Copilot or agent design into build briefs for Microsoft's official plugins: copilot-studio (skills-for-copilot-studio) for standard harness agents, mcs-assistant or the Copilot Studio MCP server for Microsoft Copilot harness agents, Work IQ Dev Tools or microsoft-365-agents-toolkit for pro-code declarative agents and plugins, workiq for Work IQ context, agent365 for agents with their own identity and observability, and the business owner for Agent Builder. Sets the build order, what each brief must contain, install commands, and the hand offs to other plugins (ai-governance-architect, foundry-agents-architect, power-platform-architect, and hypervelocity-engineer for the delivery workflow when the build is in code). Does not build anything itself. WHEN: hand off to build, which Microsoft plugin builds this agent, start building the agent, build plan for Copilot Studio, create build briefs, what do I run next, install the Copilot Studio plugins."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -21,7 +21,7 @@ Stop and say what is missing if any answer is no:
 4. The credit estimate is accepted by the budget owner, or the gap is recorded (`copilot-credits-estimate`).
 5. Environments, solution and publisher prefix exist or are decided (`agent-alm`; platform questions to `power-platform-architect`).
 6. Connectors and knowledge source types are allowed in the target environment's policies.
-7. Governance and security review is booked with an AI governance architect for anything autonomous, external, or touching sensitive data.
+7. Governance and security review is booked with `ai-governance-architect` for anything autonomous, external, or touching sensitive data.
 
 ## Build order
 
@@ -43,8 +43,9 @@ Stop and say what is missing if any answer is no:
 | Work IQ context in a coding agent | `workiq` `/workiq` | Usage billed |
 | Agent with Entra agent identity, observability, Purview DLP | `agent365` `/make-a365-agent`, `/add-workiq-tools`, `/instrument-observability`, `/purview-dlp-integration` | Pair with the governance review |
 | Agent Builder agent | The business owner in Microsoft 365 Copilot | Give them the design card; admin approves org catalog submission |
-| Custom engine agent with own models | A Microsoft Foundry specialist | Hand over the design card, ADR and credit estimate |
+| Custom engine agent with own models | `foundry-agents-architect` | Hand over the design card, ADR and credit estimate |
 | Environments, data policies, Dataverse, Power Automate | `power-platform-architect` | |
+| Any part built in code (pro-code declarative agent or API plugin project, MCP server, custom connector code, Azure code) | Microsoft's plugin above for the build, with `hypervelocity-engineer` for the delivery workflow (repository context, Research, Plan, Implement, Review with human gates, quality gates) | Hand over the brief; it turns it into agent ready issues |
 
 ## What each brief contains
 

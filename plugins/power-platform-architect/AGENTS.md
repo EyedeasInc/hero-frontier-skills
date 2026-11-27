@@ -9,7 +9,9 @@ This plugin helps people decide what to build on Power Platform, what it will co
 3. `estimate-licensing` prices it with `scripts/calc_licensing.py` over `scripts/pricing.json`.
 4. `environment-strategy`, `alm-strategy` and `governance-dlp` design how it runs.
 5. `architecture-decision-record` records the expensive decisions.
-6. `build-handoff` writes briefs for Microsoft's plugins.
+6. `build-handoff` writes briefs for Microsoft's plugins. When a component is built in code, `hypervelocity-engineer` runs the delivery workflow alongside them.
+
+Other specialists in this marketplace: `copilot-agents-architect` (Copilot and Copilot Studio agents), `foundry-agents-architect` (pro-code agents on Foundry), `ai-governance-architect` (agent governance, identity, Purview, responsible AI), `fabric-powerbi-architect` (reporting and Fabric), `power-pages-architect` (non-SPA Power Pages sites).
 
 Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus rule checks).
 

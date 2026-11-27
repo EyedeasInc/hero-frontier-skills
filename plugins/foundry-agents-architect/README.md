@@ -26,7 +26,7 @@ AI skills that help you decide how to build pro-code AI apps and agents on Micro
 | `/responsible-ai-controls` | Guardrails at four intervention points, Prompt Shields, indirect prompt injection defenses, egress controls, data protection, evidence for governance. |
 | `/cost-estimate` | Script-backed cost structure with token volumes, quote-needed lines and the levers that reduce cost. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences, preview and lifecycle risk, and Learn sources. |
-| `/build-handoff` | Build order and briefs for Microsoft's `azure-skills` plugins. |
+| `/build-handoff` | Build order and briefs for Microsoft's `azure-skills` plugins, with `hypervelocity-engineer` for the delivery workflow of code the team writes, and hand offs to `copilot-agents-architect`, `ai-governance-architect` and `fabric-powerbi-architect`. |
 
 Agents: `architecture-reviewer` (read-only second opinion on a design) and `evaluation-analyst` (judges evaluation and red teaming results against the plan).
 

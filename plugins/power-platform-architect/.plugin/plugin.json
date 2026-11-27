@@ -1,6 +1,6 @@
 {
   "name": "power-platform-architect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Power Platform solution architect: a structured assessment interview with a decision log that never invents answers, component selection across Power Apps (canvas, model-driven, code, native mobile), Power Pages, Power Automate, Dataverse, Copilot Studio and prompts, licensing and capacity estimates from Microsoft list prices, environment strategy, ALM, DLP and governance, and architecture decision records. Hands build work to Microsoft's official Power Platform plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

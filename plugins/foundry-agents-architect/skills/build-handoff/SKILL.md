@@ -53,4 +53,5 @@ One brief per component, in the architecture file or `build/<component>.md`:
 - Do not reimplement what an official skill does. If no official skill covers a need, say so and record an open item.
 - Respect each skill's workflow: the `microsoft-foundry` skill runs a dependency check first and reads its own sub-skill documents before acting.
 - After each component is built, record what was built and any deviation; raise a superseding ADR if a deviation changes a decision.
-- Low-code agents go to a Copilot Studio specialist by role (in this marketplace, `power-platform-architect`); Fabric data goes to `fabric-powerbi-architect`; AI governance policy goes to an AI governance architect by role.
+- Low-code agents go to `copilot-agents-architect`; Fabric data goes to `fabric-powerbi-architect`; AI governance policy goes to `ai-governance-architect`.
+- When the build is in code (hosted agents, the app around the agent, Functions, infrastructure as code), point the team to `hypervelocity-engineer` for the delivery workflow (repository context, Research, Plan, Implement, Review with human gates, quality gates, cloud agent guardrails) alongside the azure-skills that build each part.

@@ -130,7 +130,7 @@ Pick three to five questions per section. Each row gives the question, the probe
 
 | Ask | Probe | Decides |
 |---|---|---|
-| Who owns AI policy and risk acceptance? | Is there an AI governance board or architect? | Handoff to an AI governance architect by role |
+| Who owns AI policy and risk acceptance? | Is there an AI governance board or architect? | Handoff to `ai-governance-architect` |
 | Are agents registered in an inventory? | Entra Agent Registry, Foundry Control Plane? | Fleet governance |
 
 ## E1. Team, skills and frameworks

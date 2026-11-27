@@ -54,9 +54,89 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.1.1",
       "license": "MIT",
       "usedFor": "Power Platform platform decisions: environments, data policies, Dataverse capacity, Power Apps and Power Automate licensing"
+    },
+    {
+      "name": "ai-governance-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/ai-governance-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Governance, security, Responsible AI, Agent 365, Purview and audit depth for agents this plugin designs (community companion in this marketplace)"
+    },
+    {
+      "name": "foundry-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/foundry-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Pro-code and custom engine agents on Microsoft Foundry when low code cannot meet a named need (community companion in this marketplace)"
+    },
+    {
+      "name": "hypervelocity-engineer",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/hypervelocity-engineer",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Delivery workflow with GitHub Copilot when an agent component is built in code (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-sales-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-sales-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Copilot in Dynamics 365 Sales and the sales agents (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-customer-service-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-customer-service-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Copilot in Dynamics 365 Customer Service and the service agents (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-field-service-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-field-service-architect",
+      "testedVersion": "0.1.2",
+      "license": "MIT",
+      "usedFor": "Copilot in Dynamics 365 Field Service and its agents (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-project-operations-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-project-operations-architect",
+      "testedVersion": "0.1.2",
+      "license": "MIT",
+      "usedFor": "Copilot in Dynamics 365 Project Operations and its agents (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-finance-operations-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-finance-operations-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Copilot and ERP agents in Dynamics 365 finance and operations apps (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-human-resources-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-human-resources-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Copilot and agents in Dynamics 365 Human Resources (community companion in this marketplace)"
+    },
+    {
+      "name": "d365-business-central-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/d365-business-central-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Copilot and agents in Business Central (community companion in this marketplace)"
     }
   ],
   "mcpServers": [

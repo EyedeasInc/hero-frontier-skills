@@ -19,7 +19,7 @@ An ADR captures one decision that is expensive to reverse, why it was made, and 
    - Context: requirements and constraints with assessment IDs.
    - Options: at least two real options including the rejected one, with trade-offs in business terms.
    - Decision: one unambiguous sentence.
-   - Consequences: always cover Copilot Credits and licensing (who pays, which users can use it), security and data (hand off depth by role), ALM, support and skills, adoption, and exit cost (for example, migrating harness creates a new agent; Agent Builder copies are snapshots).
+   - Consequences: always cover Copilot Credits and licensing (who pays, which users can use it), security and data (hand off depth to `ai-governance-architect`), ALM, support and skills, adoption, and exit cost (for example, migrating harness creates a new agent; Agent Builder copies are snapshots).
    - Preview dependencies: each with its Learn link and the date checked, and the fallback if the feature changes.
    - Sources: Microsoft Learn pages with dates; community sources credited by name.
 4. **Status values:** Proposed, Accepted, Superseded by ADR-nnn, Deprecated. Supersede rather than edit history.

@@ -22,7 +22,7 @@
       "id": 2,
       "prompt": "Who signs off our AI risk and which policies apply under the EU AI Act?",
       "expected_points": [
-        "Hands policy and regulatory depth to an AI governance architect by role",
+        "Hands policy and regulatory depth to `ai-governance-architect`",
         "Lists the technical evidence this plugin produces for the governance owner (harm inventory, guardrail config, red team results, approval logs)",
         "Records the governance owner as a load-bearing decision"
       ],

@@ -24,7 +24,7 @@ AI skills that help you decide how to use Microsoft 365 Copilot and the agents b
 | `/adoption-plan` | Outcomes, readiness, sponsor and council, scenarios, pilot and champions, enablement, agent rollout, measurement, 30, 60, 90 days. |
 | `/agent-alm` | Environments, solutions, pipelines or code-first, settings that are not solution aware, harness rules, evaluation gates, model upgrades. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences, preview dependencies and Microsoft Learn sources. |
-| `/build-handoff` | Build order and briefs for Microsoft's official plugins, and hand offs by role. |
+| `/build-handoff` | Build order and briefs for Microsoft's official plugins, and hand offs to the other Hero plugins (`ai-governance-architect`, `foundry-agents-architect`, `power-platform-architect`, `hypervelocity-engineer`). |
 
 Agents: `agent-design-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus rule checks).
 

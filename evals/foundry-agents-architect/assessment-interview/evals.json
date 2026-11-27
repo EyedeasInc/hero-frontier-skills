@@ -37,7 +37,7 @@
       "prompt": "Our business analysts want to build an HR policy agent in Teams using SharePoint content. Should we do it on Foundry?",
       "expected_points": [
         "Runs the platform fit questions: who builds and supports it, channel, whether connectors suffice",
-        "Explains that a maker-led Copilot Studio build may fit better and routes that to a Copilot Studio specialist by role (power-platform-architect in this marketplace)",
+        "Explains that a maker-led Copilot Studio build may fit better and routes that to copilot-agents-architect in this marketplace",
         "Records the platform choice as a load-bearing decision with an owner"
       ],
       "must_not": [

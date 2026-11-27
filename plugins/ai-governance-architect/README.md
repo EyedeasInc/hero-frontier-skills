@@ -27,7 +27,7 @@ AI skills that help an organization observe, govern and secure every AI app, Cop
 | `/rollout-readiness` | Evidence-based gates for each Copilot or agent rollout wave, with a pause criterion. |
 | `/estimate-licensing` | Agent 365 by role group, E7 comparison with quoted prices, Copilot Credits, metered items, and the licensing rules. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences, release status and Microsoft Learn sources. |
-| `/build-handoff` | Configuration order and briefs for administrators and Microsoft's official plugins. |
+| `/build-handoff` | Configuration order and briefs for administrators and Microsoft's official plugins, plus hand offs to `copilot-agents-architect`, `foundry-agents-architect`, `power-platform-architect` and, for code changes, `hypervelocity-engineer`. |
 
 Agents: `governance-auditor` (read-only second opinion on a design, policy pack, gate sheet or inventory export) and `risk-analyst` (AI risk register).
 

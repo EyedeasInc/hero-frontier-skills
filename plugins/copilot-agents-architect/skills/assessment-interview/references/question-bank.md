@@ -143,6 +143,6 @@ Pick three to five questions per section. Each row gives the question, the probe
 
 | Ask | Probe | Decides |
 |---|---|---|
-| Are there regulatory, residency or audit requirements for AI? | Who signs off Responsible AI review? | AI governance architect hand off |
+| Are there regulatory, residency or audit requirements for AI? | Who signs off Responsible AI review? | `ai-governance-architect` hand off |
 | Who may publish agents, and who approves them? | | Admin approval flow |
 | What data must the agent never use or reveal? | | Knowledge scoping, governance review |

@@ -30,7 +30,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.1.1",
       "license": "MIT",
       "usedFor": "Power Platform environment strategy, data policies and managed environments in depth (community companion in this marketplace)"
     },
@@ -38,9 +38,33 @@
       "name": "frontier-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/frontier-engineer",
-      "testedVersion": "0.1.0",
+      "testedVersion": "0.2.1",
       "license": "MIT",
       "usedFor": "Executive framing, solution selection and the board brief that an AI governance program sits inside (community companion in this marketplace)"
+    },
+    {
+      "name": "copilot-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/copilot-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Redesign of Copilot Studio and Microsoft 365 Copilot agents that a governance review flags (community companion in this marketplace)"
+    },
+    {
+      "name": "foundry-agents-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/foundry-agents-architect",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Guardrails, evaluation gates, network isolation and identity for Microsoft Foundry apps and agents (community companion in this marketplace)"
+    },
+    {
+      "name": "hypervelocity-engineer",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/hypervelocity-engineer",
+      "testedVersion": "0.1.1",
+      "license": "MIT",
+      "usedFor": "Delivery workflow with GitHub Copilot for code changes in custom agents (community companion in this marketplace)"
     }
   ],
   "mcpServers": [

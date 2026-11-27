@@ -19,7 +19,7 @@ Copy `assets/adoption-plan-template.md` to `<customer>-adoption-plan.md` and fil
 
 1. **Outcomes first.** From assessment A1 and E3, write two or three business outcomes with a baseline and a target (for example, hours to answer an HR case, days to close a month, first-contact resolution). The maturity model's strongest warning: measuring licenses assigned or prompts sent tells you nothing about value.
 2. **Readiness.**
-   - Data: Microsoft recommends the Copilot Optimization Assessment and a secure, governed data foundation before deployment; oversharing remediation with SharePoint Advanced Management and Microsoft Purview. Record findings and hand the governance depth to an AI governance architect.
+   - Data: Microsoft recommends the Copilot Optimization Assessment and a secure, governed data foundation before deployment; oversharing remediation with SharePoint Advanced Management and Microsoft Purview. Record findings and hand the governance depth to `ai-governance-architect`.
    - Licenses: who gets Microsoft 365 Copilot, who stays on Copilot Chat, whether usage-based billing is enabled for grounded agents (off by default for Basic users).
    - Admin settings: agent availability, who may build and share agents, org catalog approval.
 3. **Sponsor and AI council.** An executive sponsor and a council with IT, the business, change management and risk. Name them.

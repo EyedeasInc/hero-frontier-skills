@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-governance-architect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AI governance architect: observe, govern and secure every AI app, Copilot and agent in an organization, whatever it was built with (Microsoft 365 Copilot, Copilot Studio, Microsoft Foundry, Power Platform or a third party). Governance assessment with a decision log that never guesses, agent inventory and registry design on Microsoft Agent 365, agent identity and access with Microsoft Entra Agent ID, data security for AI with Microsoft Purview, threat protection with Microsoft Defender, observability and audit, a starter policy pack mapped to Microsoft controls, responsible AI review, Copilot and agent rollout gates, licensing from Microsoft published prices, ADRs and build handoff to Microsoft's official plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

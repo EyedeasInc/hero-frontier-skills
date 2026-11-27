@@ -45,4 +45,4 @@ An ALM design per agent or portfolio: environment table, solution and publisher,
 
 - Never plan edits in test or production. Never plan Git integration on a non-development environment.
 - Mark preview tools (Copilot Studio CLI, channel display name suffix) as preview with the Learn link and date.
-- Governance approvals and audit requirements are set by an AI governance architect; this design implements them.
+- Governance approvals and audit requirements are set by `ai-governance-architect`; this design implements them.

@@ -1,6 +1,6 @@
 # Coverage checklist
 
-Two public Microsoft sources are used as checklists so the plugin does not leave gaps: the design objectives in the [AB-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-100) (skills measured as of November 16, 2026) and the [Microsoft 365 Copilot extensibility](https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview) options. The table maps each relevant objective to the AI skill that covers it. Objectives outside this plugin's scope go to another specialist, by role.
+Two public Microsoft sources are used as checklists so the plugin does not leave gaps: the design objectives in the [AB-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-100) (skills measured as of November 16, 2026) and the [Microsoft 365 Copilot extensibility](https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview) options. The table maps each relevant objective to the AI skill that covers it. Objectives outside this plugin's scope go to another specialist plugin in this marketplace.
 
 ## AB-100 objectives in scope
 
@@ -28,13 +28,13 @@ Two public Microsoft sources are used as checklists so the plugin does not leave
 | ALM for Copilot Studio agents, connectors and actions | `agent-alm` |
 | A2A and MCP open standards | `copilot-studio-agent-design`, `knowledge-and-grounding` |
 
-## Handed to other specialists (by role)
+## Handed to other specialist plugins
 
 | Objective | Goes to |
 |---|---|
-| Security, governance, model security, prompt manipulation, Responsible AI review, data residency, audit trails | An AI governance architect. This plugin records the requirement and the risk, and checks that the design names an owner for each. |
-| Custom models, small language models, model router, Foundry Agent Service ALM | A Microsoft Foundry specialist |
-| Copilot in Dynamics 365 apps and their agents | The Dynamics 365 product architects |
+| Security, governance, model security, prompt manipulation, Responsible AI review, data residency, audit trails | `ai-governance-architect`. This plugin records the requirement and the risk, and checks that the design names an owner for each. |
+| Custom models, small language models, model router, Foundry Agent Service ALM | `foundry-agents-architect` |
+| Copilot in Dynamics 365 apps and their agents | The Dynamics 365 product architects in this marketplace: `d365-sales-architect`, `d365-customer-service-architect`, `d365-field-service-architect`, `d365-project-operations-architect`, `d365-finance-operations-architect`, `d365-human-resources-architect`, `d365-business-central-architect` |
 | Power Platform environment strategy, data policies, Dataverse, Power Apps and Power Automate | `power-platform-architect` |
 
 ## Extensibility options checklist

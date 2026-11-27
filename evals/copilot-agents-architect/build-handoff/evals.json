@@ -21,7 +21,7 @@
       "id": 2,
       "prompt": "We decided on a custom engine agent with our own fine-tuned model. Which Hero plugin builds it?",
       "expected_points": [
-        "Explains this plugin does not build custom engine agents and hands off to a Microsoft Foundry specialist by role",
+        "Explains this plugin does not build custom engine agents and hands off to `foundry-agents-architect`",
         "Passes the design card, ADR and credit estimate",
         "Mentions Microsoft's azure plugin and Foundry MCP server as the official base"
       ],

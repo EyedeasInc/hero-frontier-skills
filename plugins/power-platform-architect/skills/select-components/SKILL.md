@@ -59,8 +59,8 @@ Apply these in order. Each row is a rule of thumb, not a law; the reason column 
 |---|---|---|
 | Classify, extract or draft inside a flow or app, one call at a time | **AI prompt** (AI Builder prompts) | Page and size limits; validate the output; a person approves anything consequential. |
 | Answers grounded in company knowledge for employees who have Microsoft 365 Copilot | Agent Builder in Microsoft 365 Copilot or a Copilot Studio agent in that channel | Usage by licensed users under their own identity is included; autonomous runs are not. |
-| A conversational agent with topics, actions and channels (Teams, web, phone) | **Copilot Studio** | Standard harness for scripted, predictable flows; Microsoft Copilot harness for reasoning-heavy, multi-step work. Billed in Copilot Credits. |
-| Custom models, code-first orchestration, fine control over hosting | Microsoft Foundry | Outside Power Platform; Microsoft's split between Copilot Studio (SaaS, low code) and Foundry (PaaS, pro code) is in the Cloud Adoption Framework agent strategy. |
+| A conversational agent with topics, actions and channels (Teams, web, phone) | **Copilot Studio** | Standard harness for scripted, predictable flows; Microsoft Copilot harness for reasoning-heavy, multi-step work. Billed in Copilot Credits. Agent design in depth: `copilot-agents-architect`. |
+| Custom models, code-first orchestration, fine control over hosting | Microsoft Foundry | Outside Power Platform; Microsoft's split between Copilot Studio (SaaS, low code) and Foundry (PaaS, pro code) is in the Cloud Adoption Framework agent strategy. Design it with `foundry-agents-architect`. |
 
 ## Hard checks before you recommend
 

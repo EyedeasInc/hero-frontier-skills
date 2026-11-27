@@ -21,7 +21,7 @@ AI skills that help you decide what to build on Power Platform, what it will cos
 | `/alm-strategy` | Solutions and publishers, managed downstream, connection references and environment variables, Git integration, pipelines versus Azure DevOps versus GitHub Actions, quality gates. |
 | `/governance-dlp` | Data policies, advanced connector policies, default environment policy, managed environment controls, AI switches, and the admin center operating model that replaces the CoE Starter Kit. |
 | `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
-| `/build-handoff` | Build order and briefs for Microsoft's official plugins. |
+| `/build-handoff` | Build order and briefs for Microsoft's official plugins, with `hypervelocity-engineer` for the delivery workflow when a component is built in code (code apps, PCF, Dataverse plug-ins). |
 
 Agents: `architecture-reviewer` (read-only second opinion on a design) and `licensing-analyst` (calculator plus licensing rule checks).
 

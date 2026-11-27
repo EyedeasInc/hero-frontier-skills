@@ -63,4 +63,4 @@ Open items: <O-n>
 - Never promise a capability to a user group that the licensing table says they cannot use.
 - Do not place sensitive libraries behind an agent until oversharing is checked; the agent respects permissions, so overshared content will surface.
 - Mark preview features as preview with the Learn link and date.
-- Security, compliance and Responsible AI sign-off go to an AI governance architect.
+- Security, compliance and Responsible AI sign-off go to `ai-governance-architect`.

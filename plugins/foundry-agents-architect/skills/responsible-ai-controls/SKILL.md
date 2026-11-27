@@ -1,6 +1,6 @@
 ---
 name: responsible-ai-controls
-description: "Design responsible AI and security controls for a Foundry app or agent: guardrails and controls at the four intervention points (user input, tool call, tool response, output), content safety severity levels, Prompt Shields for user prompt and indirect (document) attacks, Spotlighting, PII and protected material controls, task adherence, network egress controls for hosted agents, prompt injection defenses for MCP and retrieved content including text embedded in images, tool access limits and approvals, and the evidence a governance owner needs. Hands policy depth to an AI governance architect by role. WHEN: guardrails, content filters, content safety, prompt injection, jailbreak, indirect prompt injection, XPIA, Prompt Shields, spotlighting, PII redaction, protected material, responsible AI, safety controls for agents, egress control, AI security."
+description: "Design responsible AI and security controls for a Foundry app or agent: guardrails and controls at the four intervention points (user input, tool call, tool response, output), content safety severity levels, Prompt Shields for user prompt and indirect (document) attacks, Spotlighting, PII and protected material controls, task adherence, network egress controls for hosted agents, prompt injection defenses for MCP and retrieved content including text embedded in images, tool access limits and approvals, and the evidence a governance owner needs. Hands policy depth to `ai-governance-architect`. WHEN: guardrails, content filters, content safety, prompt injection, jailbreak, indirect prompt injection, XPIA, Prompt Shields, spotlighting, PII redaction, protected material, responsible AI, safety controls for agents, egress control, AI security."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -9,7 +9,7 @@ metadata:
 
 # Responsible AI controls
 
-Design the controls that keep the solution within its intended use. Read D1 (risks and harms), B3 and B4 (actions and autonomy) first. This skill designs technical controls; AI policy, risk acceptance and regulatory mapping go to an AI governance architect by role. Record who that is in the assessment.
+Design the controls that keep the solution within its intended use. Read D1 (risks and harms), B3 and B4 (actions and autonomy) first. This skill designs technical controls; AI policy, risk acceptance and regulatory mapping go to `ai-governance-architect`. Record who that is in the assessment.
 
 Agent guardrails are preview. Check status on https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview before you commit a control.
 

@@ -26,7 +26,7 @@ Define alerts with owners for: run success rate below target, latency above targ
 
 ## 3. Audit
 
-For each tool call and approval, log who or what acted (user, agent identity), the tool, arguments, result status and the approver. Keep provenance for retrieved content (source and citation) with the response. Agree retention with the governance owner; depth on AI governance policy goes to an AI governance architect by role.
+For each tool call and approval, log who or what acted (user, agent identity), the tool, arguments, result status and the approver. Keep provenance for retrieved content (source and citation) with the response. Agree retention with the governance owner; depth on AI governance policy goes to `ai-governance-architect`.
 
 ## 4. Cost operations
 

@@ -4,7 +4,7 @@ Practical lessons that shape the designs in this plugin. Each note says where it
 
 ## Platform choice
 
-- **Do not start in Foundry when a maker-led agent would do.** If Copilot Studio can meet the need with its connectors, it is usually cheaper to build and run; reach for Foundry when professional developers own the agent and need control of models, grounding, evaluation and deployment. (Elliot Margot, PnP community blog.) Route such cases to a Copilot Studio specialist by role; in this marketplace `power-platform-architect` covers Copilot Studio design.
+- **Do not start in Foundry when a maker-led agent would do.** If Copilot Studio can meet the need with its connectors, it is usually cheaper to build and run; reach for Foundry when professional developers own the agent and need control of models, grounding, evaluation and deployment. (Elliot Margot, PnP community blog.) Route such cases to `copilot-agents-architect`, which covers Copilot Studio agent design in this marketplace.
 - **Start with a prompt agent; move to a hosted agent only for a reason.** Learn lists the reasons: your own framework or orchestration code, custom protocols, compute control, stateful files, long-running resilient work. https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents
 
 ## Agents and orchestration

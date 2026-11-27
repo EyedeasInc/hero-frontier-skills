@@ -47,7 +47,7 @@ Why this option beat the others, in business terms.
 | Area | Consequence |
 |---|---|
 | Copilot Credits and licensing | |
-| Security and data (depth handed to an AI governance architect) | |
+| Security and data (depth handed to `ai-governance-architect`) | |
 | ALM and environments | |
 | Support and skills | |
 | Adoption | |

@@ -28,6 +28,9 @@ It runs with the signed-in user's own Entra roles, needs admin consent for `MCP.
 | Block sensitive prompts before the model in custom agent code | `agent365` plugin | `purview-dlp-integration` |
 | Test a custom agent locally before release | `agent365` plugin | `test-local` |
 | Change a Copilot Studio agent (authentication, knowledge, actions) or run evaluations | `copilot-studio` plugin | its author and test sub-agents |
+| Redesign a Copilot Studio or Microsoft 365 Copilot agent a review flagged (rung, harness, grounding, credentials) | `copilot-agents-architect` (this marketplace), then the `copilot-studio` plugin | `extend-or-build`, `copilot-studio-agent-design`, `knowledge-and-grounding` |
+| Guardrails, evaluation gates, network isolation and identity for a Microsoft Foundry app or agent | `foundry-agents-architect` (this marketplace), then Microsoft's `azure` plugin | `responsible-ai-controls`, `evaluation-plan`, `foundry-infrastructure` |
+| Delivery workflow for code changes in a custom agent (Agent 365 instrumentation, Purview DLP calls, fixes from a review) | `hypervelocity-engineer` (this marketplace), alongside the `agent365` plugin that builds it | `research-plan-implement`, `quality-gates` |
 | Power Platform environment groups, data policies, managed environments | `power-platform-architect` (this marketplace), then a Power Platform admin | `environment-strategy`, `governance-dlp` |
 | Power Platform governance reports | `powercat-governance` | its report skills |
 | Agent settings, approvals, management rules, templates, tools allowlist | AI Administrator | Microsoft 365 admin center > **Agents** |

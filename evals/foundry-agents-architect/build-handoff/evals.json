@@ -22,7 +22,7 @@
       "id": 2,
       "prompt": "Part of the design is a Copilot Studio agent for HR and a Fabric lakehouse. Who builds those?",
       "expected_points": [
-        "Routes the Copilot Studio agent to a Copilot Studio specialist by role, naming power-platform-architect in this marketplace",
+        "Routes the Copilot Studio agent to copilot-agents-architect in this marketplace",
         "Routes Fabric data to fabric-powerbi-architect",
         "Keeps Foundry parts with azure-skills"
       ],

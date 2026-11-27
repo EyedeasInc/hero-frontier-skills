@@ -17,7 +17,7 @@ If reachable, read `references/platform-facts.md`, `references/licensing-facts.m
 4. **Credits.** The estimate separates interactive licensed use from autonomous runs, external channels, computer use and the Microsoft Copilot harness, none of which the license covers. Unpublished prices come from quotes, not memory. Microsoft Copilot harness and Work IQ figures are labelled estimates. Overflow and monthly limits are decided.
 5. **Grounding.** Each source has an owner, freshness requirement and permission model. Uploaded files are not used for content only some users may see. Oversharing has been checked. Sync delays and indexing limits are acknowledged.
 6. **Orchestration and topics.** Descriptions are distinct and specific. Fallback, escalation and Conversation Start are designed. Generative answers nodes do not duplicate the orchestrator's knowledge search.
-7. **Autonomy and identity.** Triggers, credentials (user, maker, agent account) and approval steps are explicit, and the governance review is booked with an AI governance architect.
+7. **Autonomy and identity.** Triggers, credentials (user, maker, agent account) and approval steps are explicit, and the governance review is booked with `ai-governance-architect`.
 8. **Previews.** Every preview feature is flagged with a Learn link and date, and production use is covered by an ADR with a fallback.
 9. **ALM.** Solutions with a custom publisher, managed downstream, environment variables and connection references, the post-deployment checklist for settings that are not solution aware, an evaluation gate, and model upgrades treated as releases.
 10. **Adoption.** Outcomes have baselines; success is not measured by license counts.

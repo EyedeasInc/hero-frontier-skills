@@ -20,7 +20,7 @@ Agents: `architecture-reviewer` (read-only second opinion) and `evaluation-analy
 - **Never invent the customer's answers.** Unknowns become open items with an owner and date. Assumptions are labelled.
 - **Never quote a rate from memory.** Foundry rates vary by region, currency, deployment type and agreement. Use the script; rates come from the Azure pricing calculator or a quote.
 - **Microsoft Learn wins, and it changes monthly.** Check status (GA or preview), limits, regions and dates on Learn (Microsoft Learn MCP server when available) and cite the URL and date. `references/foundry-facts.md` is a dated starting point, not a substitute.
-- **Hand off by role where no plugin exists.** AI governance depth goes to an AI governance architect; low-code agents to a Copilot Studio specialist (in this marketplace, `power-platform-architect`); Fabric data to `fabric-powerbi-architect`.
+- **Hand off to the specialist plugins in this marketplace.** AI governance depth (Agent 365, Entra Agent ID, Purview, responsible AI policy) goes to `ai-governance-architect`; low-code agents to `copilot-agents-architect`; Fabric data to `fabric-powerbi-architect`; the delivery workflow for code the team writes (hosted agents, apps, Functions, infrastructure as code) to `hypervelocity-engineer`, alongside Microsoft's azure-skills that build it.
 - **Paraphrase and credit.** Community material is summarized in our own words and credited in `references/community-credits.md`.
 - **Placeholders only.** Contoso, `<subscriptionId>`, `<tenantId>`, `https://contoso.services.ai.azure.com`; never real identifiers.
 - **Style.** Plain direct sentences, no emoji, no em or en dashes, Microsoft UI labels verbatim, say "AI skills" when describing skills to people.

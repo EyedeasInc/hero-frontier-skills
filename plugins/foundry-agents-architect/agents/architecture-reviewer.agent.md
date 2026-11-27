@@ -21,7 +21,7 @@ If reachable, read `references/foundry-facts.md`, `references/field-notes.md` an
 8. **Evaluation and safety.** Thresholds have owners. A CI gate exists. Red teaming scope respects supported targets. Document attack detection is on where the agent reads untrusted content; tool call and tool response controls are not assumed for tools that lack moderation support. Preview controls are labelled preview.
 9. **Operations.** Tracing connected, content retention agreed, alerts with owners, audit of tool calls and approvals, runbook with rollback.
 10. **Cost.** No rate quoted from memory; quote-needed lines listed; hosted agent idle time, judge tokens, dependent resources and routing fees included.
-11. **Handoff.** Each component names the Microsoft skill that builds it. Governance depth goes to an AI governance architect by role; Fabric data to `fabric-powerbi-architect`.
+11. **Handoff.** Each component names the Microsoft skill that builds it. Governance depth goes to `ai-governance-architect`; Fabric data to `fabric-powerbi-architect`.
 
 ## How to report
 

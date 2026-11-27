@@ -1,6 +1,6 @@
 ---
 name: build-handoff
-description: "Turn an agreed Power Platform architecture into build briefs for Microsoft's official plugins: which plugin and skill builds each component (dataverse, model-apps, canvas-apps, code-apps-preview, mobile-app, power-automate, power-pages, copilot-studio, mcs-assistant, pcf, mcp-apps, process-intelligence), the order to build in, what each brief must contain, and the install commands. Does not build anything itself. WHEN: hand off to build, which Microsoft plugin should build this, start building the design, build plan, implementation order, create build briefs, what do I run next, install the Power Platform plugins."
+description: "Turn an agreed Power Platform architecture into build briefs for Microsoft's official plugins: which plugin and skill builds each component (dataverse, model-apps, canvas-apps, code-apps-preview, mobile-app, power-automate, power-pages, copilot-studio, mcs-assistant, pcf, mcp-apps, process-intelligence), hypervelocity-engineer for the delivery workflow when a component is built in code, the order to build in, what each brief must contain, and the install commands. Does not build anything itself. WHEN: hand off to build, which Microsoft plugin should build this, start building the design, build plan, implementation order, create build briefs, what do I run next, install the Power Platform plugins."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -31,6 +31,16 @@ Build in dependency order so each step has what it needs:
 4. **Agents**: Copilot Studio (`copilot-studio` for the standard harness, `mcs-assistant` or the Copilot Studio MCP server for the Microsoft Copilot harness).
 5. **Pipelines and gates** (`alm-strategy` decisions; `power-pages` `/setup-pipeline` for sites).
 6. **Reporting**: hand to the `fabric-powerbi-architect` plugin.
+
+## Builds in code
+
+When a component is built in code (code apps, PCF code components, Dataverse plug-ins, MCP tools), Microsoft's plugin still builds it, and `hypervelocity-engineer` runs the delivery workflow around it: `power-platform-code-handoff` turns each brief into agent ready issues and a Research, Plan, Implement, Review task with human gates and quality gates. Give it the same brief.
+
+## Other specialists
+
+- Agent design beyond a simple Copilot Studio agent (rung, harness, grounding, Copilot Credits, agent ALM): `copilot-agents-architect`.
+- Pro-code agents on Microsoft Foundry: `foundry-agents-architect`.
+- Agent registry, agent identity, Purview and responsible AI review: `ai-governance-architect`.
 
 ## What each build brief contains
 

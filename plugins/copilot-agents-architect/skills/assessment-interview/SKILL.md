@@ -34,7 +34,7 @@ Run Track A first: users and licenses cascade into every later choice. The quest
 | B. Agent shape | B1 What the agent must do (answer, act, run on its own); B2 Where people meet it (Copilot Chat, Teams, SharePoint, Word, a website, phone); B3 Systems it must act on; B4 Autonomy, triggers and human approval | `extend-or-build`, design skills |
 | C. Data and grounding | C1 Knowledge sources, owners, freshness, quality; C2 Permissions and oversharing risk; C3 Work IQ and Copilot connectors | `knowledge-and-grounding` |
 | D. Cost and scale | D1 Volumes (conversations, autonomous runs, steps per run); D2 Existing capacity and billing (packs, pay-as-you-go, prepurchase plan); D3 Budget owner and cost controls | `copilot-credits-estimate` |
-| E. Run and adopt | E1 Builders and support owners; E2 Environments and release process; E3 Adoption, training and success measures; E4 Governance and security requirements (recorded, then handed to an AI governance architect) | `agent-alm`, `adoption-plan`, `architecture-decision-record` |
+| E. Run and adopt | E1 Builders and support owners; E2 Environments and release process; E3 Adoption, training and success measures; E4 Governance and security requirements (recorded, then handed to `ai-governance-architect`) | `agent-alm`, `adoption-plan`, `architecture-decision-record` |
 
 ## Five beats per section
 
@@ -78,7 +78,7 @@ Before you state what a product supports, what a license includes, or what a fea
 
 - Save the file and list decisions made, new open items, and the next section.
 - When Tracks A to C are complete, offer `extend-or-build`. When D is complete, offer `copilot-credits-estimate`. When E is complete, offer `adoption-plan`, `agent-alm` and `architecture-decision-record`.
-- Security, Responsible AI and governance requirements from E4 are recorded here and handed to an AI governance architect; this plugin does not sign them off.
+- Security, Responsible AI and governance requirements from E4 are recorded here and handed to `ai-governance-architect`; this plugin does not sign them off.
 - Recommend an independent review at the end: the `agent-design-reviewer` agent can do a first pass, and a person who did not write the assessment should do a second.
 
 ## Tone

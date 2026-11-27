@@ -56,7 +56,7 @@ For each tool, write its description, inputs and outputs, authentication (user o
 ## 5. Autonomy and triggers
 
 - Event triggers (record created, email received, schedule) make the agent autonomous. Autonomous runs are billed even for Microsoft 365 Copilot licensed users, and each trigger execution counts as a flow action.
-- Decide whose credentials the agent uses. Maker credentials on an autonomous agent act for everyone; record this as a risk for the AI governance architect. On the Microsoft Copilot harness, shared autonomous agents (preview) run with each user's own credentials.
+- Decide whose credentials the agent uses. Maker credentials on an autonomous agent act for everyone; record this as a risk for `ai-governance-architect`. On the Microsoft Copilot harness, shared autonomous agents (preview) run with each user's own credentials.
 - Add human approval before any action that is costly or irreversible.
 - Set a monthly consumption limit for the agent and a pay-as-you-go overflow decision.
 
@@ -90,4 +90,4 @@ The filled design template, a credit driver list for `copilot-credits-estimate` 
 
 - Mark every preview feature, with Learn link and date. Do not design production on a preview without an ADR.
 - Every tool and agent has a named owner.
-- Security, Responsible AI and governance depth go to an AI governance architect; environment and data policy design goes to `power-platform-architect`; pro-code agents with custom models go to a Microsoft Foundry specialist.
+- Security, Responsible AI and governance depth go to `ai-governance-architect`; environment and data policy design goes to `power-platform-architect`; pro-code agents with custom models go to `foundry-agents-architect`.

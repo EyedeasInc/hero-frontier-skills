@@ -36,7 +36,9 @@ The `azure` plugin starts the Azure MCP Server itself. To give an assistant read
 | Entra Agent ID blueprints and OBO token exchange for custom agents | `azure` / `entra-agent-id` | the skill's provisioning steps |
 | Application Insights instrumentation for a custom app | `azure` / `appinsights-instrumentation`; `azure-observability` | `connect-observability`, `assess-observability-health` |
 | Retail prices and forecasts for quote-needed lines | `azure-cost` / `cost-estimation` | the skill's retail price lookup |
-| Low-code agent in Copilot Studio | `power-platform-architect` (this marketplace) and Microsoft's Copilot Studio plugins | `select-components` |
+| Low-code agent in Copilot Studio or Microsoft 365 Copilot | `copilot-agents-architect` (this marketplace) and Microsoft's Copilot Studio plugins | `extend-or-build`, `copilot-studio-agent-design` |
+| AI governance policy, Agent 365 registry, Entra Agent ID policy, Purview data security, responsible AI review | `ai-governance-architect` (this marketplace) | `governance-assessment`, `responsible-ai-review` |
+| Delivery workflow for code the team writes (hosted agents, apps, Functions, infrastructure as code) | `hypervelocity-engineer` (this marketplace), alongside the azure-skills above | `research-plan-implement`, `quality-gates` |
 | Fabric data, Fabric IQ, Power BI semantic models | `fabric-powerbi-architect` (this marketplace) | its capacity and model skills |
 
 ## How to hand off

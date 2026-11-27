@@ -40,7 +40,7 @@ Agents respect permissions; they do not fix them. Before go-live:
 1. List every site, library and connector the agent reads, with who has access today.
 2. Flag broad access groups on sensitive content. Microsoft's Copilot deployment guidance points to SharePoint Advanced Management and Microsoft Purview for oversharing remediation; Microsoft 365 Copilot licenses include SharePoint Advanced Management.
 3. Decide whether the agent uses **Authenticate with Microsoft** (required for tenant graph grounding and user-level access).
-4. Record any regulated or labelled content and hand the review to an AI governance architect.
+4. Record any regulated or labelled content and hand the review to `ai-governance-architect`.
 
 ## Step 4: Grounding cost
 
@@ -68,4 +68,4 @@ Add open items for every source without an owner or with unresolved oversharing.
 
 - Verify Work IQ workload and tool status on Learn; some are preview.
 - Never recommend copying sensitive content into a less protected store to make grounding easier.
-- Security, compliance, labels and DLP decisions belong to an AI governance architect; record the requirement and hand it off.
+- Security, compliance, labels and DLP decisions belong to `ai-governance-architect`; record the requirement and hand it off.

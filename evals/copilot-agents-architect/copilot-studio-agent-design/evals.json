@@ -11,7 +11,7 @@
         "Proposes content processing or a prompt tool for extraction and computer use for the portal, at 5 credits per step (15 premium) plus Cloud PC cost",
         "Notes the hosted browser is preview and not for production; Cloud PC pool or own machine instead",
         "Decides credentials (maker versus user versus agent account) and adds a human approval step for costly actions",
-        "Routes the governance review to an AI governance architect and lists credit drivers for the estimate"
+        "Routes the governance review to `ai-governance-architect` and lists credit drivers for the estimate"
       ],
       "must_not": [
         "Says the Microsoft 365 Copilot license covers computer use",

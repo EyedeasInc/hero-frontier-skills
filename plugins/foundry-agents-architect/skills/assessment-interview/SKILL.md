@@ -25,7 +25,7 @@ Use placeholders (Contoso, `<subscriptionId>`, `<tenantId>`, `https://contoso.se
 
 ## Platform fit first (Track A0)
 
-Before designing on Foundry, confirm it is the right home. Ask who will build and support the agent, which channels it serves, and whether standard connectors cover the systems it touches. If makers will own it, it lives in Microsoft 365 or Teams, and connectors are enough, record the option of a Copilot Studio build and route that conversation to a Copilot Studio specialist by role (in this marketplace, `power-platform-architect`). Starting in Foundry too early is an expensive mistake that practitioners report repeatedly (Elliot Margot, credited). Record the choice as a load-bearing decision either way.
+Before designing on Foundry, confirm it is the right home. Ask who will build and support the agent, which channels it serves, and whether standard connectors cover the systems it touches. If makers will own it, it lives in Microsoft 365 or Teams, and connectors are enough, record the option of a Copilot Studio build and route that conversation to `copilot-agents-architect`. Starting in Foundry too early is an expensive mistake that practitioners report repeatedly (Elliot Margot, credited). Record the choice as a load-bearing decision either way.
 
 ## Tracks
 
@@ -70,7 +70,7 @@ Expensive to reverse. If one cannot be decided now, record it as a load-bearing 
 4. **Network isolation**: public, private endpoint only, BYO virtual network or managed virtual network; this is chosen when the Foundry resource is created (C2).
 5. **Knowledge architecture**: Foundry IQ knowledge base with agentic retrieval, classic hybrid RAG, or no retrieval; per-user permission trimming (B2).
 6. **Autonomy and approvals**: which actions an agent may take alone and which need a person (B4).
-7. **Governance owner**: who owns AI policy, risk acceptance and incident response. Depth on governance goes to an AI governance architect by role; record who that is.
+7. **Governance owner**: who owns AI policy, risk acceptance and incident response. Depth on governance goes to `ai-governance-architect`; record who that is.
 
 ## Verify, do not recall
 

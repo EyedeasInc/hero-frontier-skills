@@ -16,11 +16,12 @@ This plugin helps people decide how to use Microsoft 365 Copilot and the agents 
 
 Agents: `agent-design-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus rule checks).
 
-## Hand offs by role
+## Hand offs to other plugins
 
-- Governance, security, Responsible AI, data residency and audit depth: an AI governance architect. Record the requirement and the risk; do not sign it off here.
-- Pro-code agents with custom models, orchestration or hosting: a Microsoft Foundry specialist.
+- Governance, security, Responsible AI, data residency and audit depth: `ai-governance-architect`. Record the requirement and the risk; do not sign it off here.
+- Pro-code agents with custom models, orchestration or hosting: `foundry-agents-architect`.
 - Power Platform environments, data policies, Dataverse capacity, Power Apps and Power Automate licensing: `power-platform-architect`.
+- Delivery workflow when the build is in code (pro-code agent projects, MCP servers, custom connectors, Azure code): `hypervelocity-engineer`, alongside the Microsoft plugin that builds it.
 
 ## Rules for this plugin
 

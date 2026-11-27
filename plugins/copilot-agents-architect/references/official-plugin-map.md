@@ -21,8 +21,9 @@ Install the marketplaces once, then the plugins you need:
 | Agent Builder agent | No plugin: built in Microsoft 365 Copilot by the business owner | Hand the agent design card to the owner |
 | Copilot connector (synced or federated) | Microsoft 365 admin center or pro-code connector project | Follow Learn's connector guidance; record owner and permissions |
 | Environments, data policies, Dataverse capacity, Power Apps or Power Automate | `power-platform-architect` (this marketplace) | `environment-strategy`, `governance-dlp`, `estimate-licensing` |
-| Pro-code agent with your own models and hosting | A Microsoft Foundry specialist, with Microsoft's `azure` plugin and the Foundry MCP server | Hand over the agent design card and the ADR |
-| Governance, security, Responsible AI review depth | An AI governance architect | Hand over the design, data map and risk list |
+| Pro-code agent with your own models and hosting | `foundry-agents-architect`, with Microsoft's `azure` plugin and the Foundry MCP server | Hand over the agent design card and the ADR |
+| Governance, security, Responsible AI review depth | `ai-governance-architect` | Hand over the design, data map and risk list |
+| Delivery workflow for any part built in code | `hypervelocity-engineer` (this marketplace), alongside the Microsoft plugin that builds it | Hand over the build brief |
 
 ## How to hand off
 

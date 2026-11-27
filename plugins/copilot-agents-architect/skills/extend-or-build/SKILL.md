@@ -1,6 +1,6 @@
 ---
 name: extend-or-build
-description: "Decide, per use case, the lowest rung that meets the need: Microsoft 365 Copilot as is, a prebuilt Microsoft or partner agent, Agent Builder, a declarative agent with Copilot connectors, API or MCP actions, a Copilot Studio agent (standard, Microsoft Copilot or Customer Conversation harness), or a custom engine agent handed to a Microsoft Foundry specialist. Walks a decision tree grounded in Microsoft Learn's published criteria, states for every option why it was chosen or rejected, and records the result for ADRs, cost estimates and build briefs. WHEN: should we build an agent, declarative agent or Copilot Studio, Agent Builder or Copilot Studio, extend Microsoft 365 Copilot, custom engine agent, which agent platform, buy build or extend, prebuilt agents, multi-agent design, which Copilot Studio harness, do we need Foundry."
+description: "Decide, per use case, the lowest rung that meets the need: Microsoft 365 Copilot as is, a prebuilt Microsoft or partner agent, Agent Builder, a declarative agent with Copilot connectors, API or MCP actions, a Copilot Studio agent (standard, Microsoft Copilot or Customer Conversation harness), or a custom engine agent handed to `foundry-agents-architect`. Walks a decision tree grounded in Microsoft Learn's published criteria, states for every option why it was chosen or rejected, and records the result for ADRs, cost estimates and build briefs. WHEN: should we build an agent, declarative agent or Copilot Studio, Agent Builder or Copilot Studio, extend Microsoft 365 Copilot, custom engine agent, which agent platform, buy build or extend, prebuilt agents, multi-agent design, which Copilot Studio harness, do we need Foundry."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -35,7 +35,7 @@ Walk in order. Stop at the first rung that meets every requirement, then check t
    - **Microsoft Copilot harness** for long-running, reasoning-heavy work across tools and large files, with skills and memory. Usage billed from the first build, no license inclusion. Justify it with a business case; do not pick it because it is newer.
    - **Customer Conversation harness** for customer-facing voice and chat with escalation to people.
    Use `copilot-studio-agent-design`.
-6. **Custom engine agent.** Needs your own models or orchestration, group productivity in a Teams channel or meeting, an existing assistant outside Copilot, reach outside Microsoft 365, or proactive messaging that low-code cannot meet? Hand to a Microsoft Foundry specialist by role, with the reasons recorded. Low-code first means this rung needs a named gap, not a preference.
+6. **Custom engine agent.** Needs your own models or orchestration, group productivity in a Teams channel or meeting, an existing assistant outside Copilot, reach outside Microsoft 365, or proactive messaging that low-code cannot meet? Hand to `foundry-agents-architect`, with the reasons recorded. Low-code first means this rung needs a named gap, not a preference.
 7. **Copilot in your own app.** If people work in an application you host, the path is Work IQ APIs (MCP, A2A, REST), Microsoft 365 Copilot APIs or Microsoft Graph from that app, which is a developer decision. Record it and hand to the developer team.
 
 Combine rungs when it helps: a declarative agent for employees and a Copilot Studio agent for the same knowledge on the website; a standard harness agent as the responsive front door and a Microsoft Copilot harness agent that curates content behind it (a pattern Microsoft documents).
@@ -62,12 +62,12 @@ For each use case:
 3. **Requirements that drove it**, quoting assessment IDs.
 4. **Licensing implications** for the target users.
 5. **Risks and preview dependencies**, each with the Learn link and date checked.
-6. **Next skill**: `declarative-agent-design`, `copilot-studio-agent-design`, `knowledge-and-grounding`, `copilot-credits-estimate`, or a hand off by role.
+6. **Next skill**: `declarative-agent-design`, `copilot-studio-agent-design`, `knowledge-and-grounding`, `copilot-credits-estimate`, or a hand off to another plugin (`foundry-agents-architect`, `ai-governance-architect`, `power-platform-architect`).
 
 Write the decision into the assessment decision log as **Proposed** unless a named person accepted it, and offer `architecture-decision-record` for the rung and harness choice.
 
 ## Rules
 
 - Never recommend a rung because it is the one you know best or the newest. Name the requirement that rules out the rung below.
-- Governance, security and Responsible AI depth go to an AI governance architect; Power Platform environment and data policy decisions go to `power-platform-architect`.
+- Governance, security and Responsible AI depth go to `ai-governance-architect`; Power Platform environment and data policy decisions go to `power-platform-architect`.
 - When community advice and Learn differ, follow Learn and say so.
