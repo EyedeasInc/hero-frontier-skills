@@ -1,0 +1,48 @@
+{
+  "skill_name": "licensing-estimate",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate licensing: 35 project managers, 6 resource managers, 12 salespeople doing project quotes, 400 consultants who only enter time and expenses, 5 project accountants in Finance. Integrated with ERP.",
+      "expected_points": [
+        "Runs or describes running scripts/calc_licensing.py with a scenario file",
+        "Uses the published $135 per user per month (paid yearly) for full Project Operations users",
+        "Marks Team Members and Finance lines as needing a quote because Microsoft publishes no list price, and labels the total incomplete",
+        "Explains Team Members cover only the Team Member app scenarios",
+        "States the list-price caveat and the date prices were checked"
+      ],
+      "must_not": [
+        "Invents a Team Members or Finance price",
+        "Omits the pricing date or the discount caveat"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can our project managers use Team Members licenses if they only approve time?",
+      "expected_points": [
+        "Explains Team Member app scope (time, expenses in Core, material usage, approvals)",
+        "Separates approving from managing projects, resources, quotes or contracts, which needs full Project Operations",
+        "Notes approval rights come from the Project Approver flag and role and recommends confirming approver licensing in the Licensing Guide",
+        "Cites the Team Member app page"
+      ],
+      "must_not": [
+        "Says Team Members can manage projects or contracts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Do the Time Entry and Approvals agents come with our Project Operations licenses?",
+      "expected_points": [
+        "States the agents are production-ready previews",
+        "States Copilot Credits are needed and not included in the Project Operations license",
+        "Uses the published $0.01 per credit pay-as-you-go rate and says the capacity pack price needs a quote",
+        "Recommends measuring usage in a pilot instead of inventing a credit figure"
+      ],
+      "must_not": [
+        "Says the agents are included at no extra cost"
+      ]
+    }
+  ]
+}

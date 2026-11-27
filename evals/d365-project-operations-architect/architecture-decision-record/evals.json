@@ -1,0 +1,35 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR for choosing Project Operations integrated with ERP over Core.",
+      "expected_points": [
+        "Copies the ADR template to adr/ADR-<nnn>-<title>.md and updates adr/README.md",
+        "Context cites the finance landscape and assessment IDs",
+        "Lists Core and integrated with ERP as options with business trade-offs",
+        "Consequences cover dual-write pairing, Finance licenses, support and exit cost",
+        "Names a person who decided or keeps status Proposed",
+        "Lists Microsoft Learn sources with dates"
+      ],
+      "must_not": [
+        "Marks it Accepted without a named decision maker"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Record that we will opt our UK legal entity in to the modern architecture next month.",
+      "expected_points": [
+        "Records the decision with owner and date",
+        "States the step cannot be undone once projects are created in Dataverse",
+        "Lists sandbox testing and completion of unsupported transactions as conditions",
+        "Cites the move to the modern architecture page"
+      ],
+      "must_not": [
+        "Omits that the opt in is irreversible"
+      ]
+    }
+  ]
+}

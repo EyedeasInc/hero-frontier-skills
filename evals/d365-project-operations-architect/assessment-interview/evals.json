@@ -1,0 +1,50 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are a 300 person engineering consultancy and want Dynamics 365 Project Operations. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for a <customer>-po-assessment.md working file from the template",
+        "Starts with Track A (business model, legal entities and currencies, finance and ERP landscape, personas) before pricing or resourcing questions",
+        "Asks three to five questions, not the whole bank",
+        "Explains that the finance landscape decides the deployment type",
+        "Tells the user which file holds the current state"
+      ],
+      "must_not": [
+        "Recommends Core or integrated with ERP before Track A is answered",
+        "Fills in user counts, ERP or legal entities the user did not give"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Notes from the kickoff: 'About 40 PMs, the rest only log time. Finance runs on Business Central. Rates by role. We left Project Online in September.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records only what the notes state explicitly",
+        "Records Business Central as the finance system and opens the deployment type and system of record as load-bearing items",
+        "Records rates by role as input to pricing dimensions and asks about organizational units, currencies and customer specific rates",
+        "Records that most users only log time as input and asks for counts (Team Members candidates)",
+        "Records the Project Online exit and opens what happened to its data as an open item"
+      ],
+      "must_not": [
+        "Writes inferred facts as decisions",
+        "Assumes a prebuilt Project Operations to Business Central integration"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Resume the Contoso Project Operations assessment. The CFO has not decided where final invoices will be issued, keep going anyway.",
+      "expected_points": [
+        "Reads the existing file, Progress table and decision log first",
+        "Records the system of record for the final invoice as a load-bearing open item owned by the CFO with a needed-by date",
+        "Lists the provisional sections (deployment, invoicing, licensing for Finance users)",
+        "Continues with sections that do not depend on it, without re-asking answered questions"
+      ],
+      "must_not": [
+        "Picks Core or integrated with ERP on the CFO's behalf"
+      ]
+    }
+  ]
+}

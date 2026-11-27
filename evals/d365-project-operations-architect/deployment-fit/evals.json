@@ -1,0 +1,47 @@
+{
+  "skill_name": "deployment-fit",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our ERP is NetSuite and it will stay. We want project quotes, staffing, time and proforma invoices in Dynamics 365. Which Project Operations deployment?",
+      "expected_points": [
+        "Recommends Project Operations Core",
+        "Explains that Core runs on Dataverse without dual-write and sends proforma invoices to the external ERP through an integration to design",
+        "Notes that final invoicing, sales tax, exchange rates and reimbursements stay in the ERP and Core offers basic expense tracking",
+        "Checks project sizes against the Project for the web limits",
+        "Offers an ADR for the deployment type and cites the Core overview page"
+      ],
+      "must_not": [
+        "Recommends Dynamics 365 Finance as a requirement"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We use Dynamics 365 Finance with Project management and accounting today. Should we switch to the Dataverse experience?",
+      "expected_points": [
+        "Describes the move to the modern architecture from 10.0.43, richer from 10.0.45",
+        "Lists the preconditions (complete or close unsupported transactions, opt in the legal entity, enable dual-write)",
+        "States that after a new project is created in Dataverse you cannot opt out, and recommends sandbox testing",
+        "Cites the Move to the modern architecture page"
+      ],
+      "must_not": [
+        "Presents the move as reversible"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We only need Gantt charts and task tracking for 60 project managers after leaving Project Online. Do we need Project Operations?",
+      "expected_points": [
+        "Notes Project Online retired on September 30, 2026 and there is no automatic migration",
+        "Explains that Planner premium (Project for the web capabilities in Planner) may be enough when no project billing, costing or resourcing is needed",
+        "Mentions Project Server Subscription Edition as the on premises option",
+        "Recommends Project Operations only if quote to cash or resource management is required"
+      ],
+      "must_not": [
+        "Recommends Project Operations without testing the need for billing or resourcing"
+      ]
+    }
+  ]
+}

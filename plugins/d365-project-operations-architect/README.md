@@ -1,0 +1,71 @@
+# Dynamics 365 Project Operations architect
+
+AI skills that help project-based businesses decide how to deploy Dynamics 365 Project Operations, what it will cost, and how selling, staffing, delivering and billing projects should work, before anyone configures a price list. The plugin runs a structured assessment, chooses the deployment type (Core, integrated with ERP, manufacturing scenarios or the move to the modern architecture, or a lighter product), estimates licensing from Microsoft published prices, designs quote to cash and resource management, records decisions, and hands build work to the product and to Microsoft's official plugins.
+
+> Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
+
+## What makes it different
+
+- **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date.
+- **It never guesses a price.** The calculator uses only prices Microsoft publishes (Project Operations, Copilot Credits) with the date checked, and marks Team Members, Finance, Business Central and attach lines as needing the customer's quote.
+- **It decides the deployment first.** Where the ledger, tax and final invoice live drives everything else, so the plugin makes that an explicit, recorded decision and calls out irreversible steps.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `/assessment-interview` | Structured discovery for business model, legal entities and ERP, contracts and billing, pricing, planning, resourcing, time and expense, invoicing and AI, a few questions at a time, with a decision log kept across sessions. |
+| `/deployment-fit` | Core versus integrated with ERP versus manufacturing scenarios, the move to the modern architecture, Business Central options, and when Planner premium is enough; scheduling engine limits and environment checks. |
+| `/licensing-estimate` | Full Project Operations, Team Members and attach per group, Finance and Business Central users, Copilot Credits for agents, and a license-only custom build comparison. |
+| `/quote-to-cash-design` | Quotes, contracts, billing methods, not-to-exceed, pricing dimensions and price lists, time, expense and material capture, approvals and the Approvals Agent, proforma invoicing and what happens after it per deployment. |
+| `/resource-management` | Central or hybrid mode, generic resources, requests and proposals, booking statuses, skills, shared resources with Field Service. |
+| `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
+| `/build-handoff` | Provisioning, dual-write, configuration and build order, briefs, data migration, and which product area or Microsoft plugin builds each part. |
+
+Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus licensing rule checks).
+
+## Builds on
+
+Microsoft's official plugins, MCP servers and services, with tested versions, are listed in [upstream.json](upstream.json): the `dataverse` plugin, `model-apps` and `power-automate` from `power-platform-skills`, `skills-for-copilot-studio`, the Microsoft Learn, Dataverse and Dynamics 365 ERP MCP servers, Copilot in Project Operations and the Time Entry, Approvals and Expense agents. It pairs with `power-platform-architect`, `fabric-powerbi-architect` and `d365-field-service-architect` in this marketplace.
+
+```text
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install dataverse@power-platform-skills
+/plugin install model-apps@power-platform-skills
+```
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install d365-project-operations-architect@hero-skills
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install d365-project-operations-architect@hero-skills
+```
+
+## Try it
+
+- "Start a Project Operations assessment for a 450 person consulting firm with three legal entities."
+- "We invoice from NetSuite. Core or integrated?"
+- "We run Finance with Project management and accounting. Should we move to the modern architecture?"
+- "We are leaving Project Online. Do we need Project Operations or is Planner premium enough?"
+- "Estimate licensing: 35 project managers, 6 resource managers, 400 consultants who only enter time, 5 project accountants in Finance."
+- "Design pricing dimensions: rates vary by role, unit and overtime."
+- "Central or hybrid resource management for a firm where project managers staff their own small projects?"
+- "Write an ADR for using Project Operations Core with our existing ERP."
+- "The design is approved. Write the configuration and build plan."
+
+## Evals
+
+Graded test prompts for every skill are in [`evals/d365-project-operations-architect/`](../../evals/d365-project-operations-architect).
+
+## License
+
+MIT. Community authors keep the rights to their own published work; this plugin only paraphrases and links to it.

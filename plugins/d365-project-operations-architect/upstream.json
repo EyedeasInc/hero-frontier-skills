@@ -1,0 +1,89 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins, MCP servers and hosted services this plugin was tested against. testedVersion is the version read from each plugin's .claude-plugin/plugin.json (or npm) on checkedOn; hosted services have no version (null). When a newer version ships, re-run the evals in evals/d365-project-operations-architect before raising it.",
+  "plugins": [
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Connecting to the Project Operations environment, tables and metadata for custom pricing dimensions, security roles, solutions, and checking the linked finance and operations endpoint for dual-write (dv-connect, dv-metadata, dv-security, dv-solution, erp-xpp)"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Extending the Project Operations model-driven apps and generative pages"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "Flows around approvals, invoicing and project schedule API operations"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Custom agents next to the Time Entry, Approvals and Expense agents"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Environment strategy, ALM, DLP and governance for the Project Operations environments (community plugin in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding Project Operations deployment, pricing, billing, resourcing, limits and licensing statements in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "dataverse-mcp",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp",
+      "testedVersion": null,
+      "usedFor": "Reading projects, contracts, price lists, actuals and resource requirements in an environment (<envUrl>/api/mcp, or the npm @microsoft/dataverse local proxy); tool calls from clients outside Copilot Studio can consume Copilot Credits"
+    },
+    {
+      "name": "dynamics-365-erp-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "testedVersion": null,
+      "usedFor": "Reading project accounting, invoice and expense data in Finance for integrated deployments; 0.1 Copilot Credits per tool call outside Copilot Studio, with exemptions for Finance Premium and Supply Chain Management Premium users"
+    }
+  ],
+  "hostedServices": [
+    {
+      "name": "Copilot in Project Operations",
+      "source": "https://learn.microsoft.com/dynamics365/project-operations/project-management/copilot-features",
+      "testedVersion": null,
+      "usedFor": "Copilot for project (WBS generation, risks, status reports) and Copilot in time entry"
+    },
+    {
+      "name": "Time Entry, Approvals and Expense agents",
+      "source": "https://learn.microsoft.com/dynamics365/copilot/ai-get-started",
+      "testedVersion": null,
+      "usedFor": "Production-ready preview agents for time capture, approval triage and receipt processing, billed in Copilot Credits"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}

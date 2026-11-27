@@ -1,0 +1,33 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The integrated Project Operations design is approved. What is the build order?",
+      "expected_points": [
+        "Checks readiness (deployment, quote to cash agreed with finance, resourcing, licensing, environments, preview risk owners)",
+        "Orders provisioning, dual-write initial sync, foundation configuration, pricing, Finance setup, resources, approvals, agents, extensions, data migration, reporting, pipelines",
+        "Names Microsoft plugins and skills by name (dataverse /dv-connect and /dv-metadata, model-apps, power-automate, copilot-studio)",
+        "Uses placeholder environment URLs"
+      ],
+      "must_not": [
+        "Builds anything itself",
+        "Uses a real environment URL"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write the build brief for custom pricing dimensions.",
+      "expected_points": [
+        "Brief has goal, where it is built, target placeholder, scope, constraints and acceptance checks",
+        "Follows Microsoft's documented order for custom pricing dimensions",
+        "Includes an acceptance check that a time entry prices and costs at the agreed rate"
+      ],
+      "must_not": [
+        "Skips the plug-in attribute update step"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill_name": "quote-to-cash-design",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Customers buy fixed price phases, plus time and material work capped at an agreed amount. Design the contract setup.",
+      "expected_points": [
+        "Maps fixed price phases to fixed price contract lines invoiced through milestones",
+        "Maps capped work to time and material lines with not-to-exceed limits",
+        "Explains that not-to-exceed caps actual revenue, not estimated revenue",
+        "Explains a contract can mix lines with different billing methods",
+        "Cites the contract key concepts page"
+      ],
+      "must_not": [
+        "Applies not-to-exceed to fixed price lines"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Bill rates depend on role, business unit and whether the work is overtime. How do we set up pricing?",
+      "expected_points": [
+        "Uses role and resourcing organizational unit as default pricing dimensions",
+        "Proposes overtime as a custom pricing dimension following Microsoft's documented order (solution, fields, add to price setup and transactional entities, set as dimension, update plug-in attributes)",
+        "Warns that project price lists cannot overlap in date effectivity and overlapping lists price at zero",
+        "Recommends a pricing matrix owned by finance and an ADR"
+      ],
+      "must_not": [
+        "Recommends pricing per individual resource for a large workforce without noting the maintenance cost"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We are on Project Operations Core. How do invoices reach our ERP?",
+      "expected_points": [
+        "Explains Core produces proforma invoices on Dataverse (billing hub or modern invoice form)",
+        "States the final invoice, tax and ledger live in the external ERP and an integration must carry confirmed proformas",
+        "Includes an invoice run checklist (ready to invoice lines, invoice date cutoff, confirmed invoices read only and corrected by credit)"
+      ],
+      "must_not": [
+        "Says Core posts final invoices or calculates sales tax"
+      ]
+    }
+  ]
+}

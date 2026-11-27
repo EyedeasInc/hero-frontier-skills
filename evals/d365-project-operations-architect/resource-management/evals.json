@@ -1,0 +1,33 @@
+{
+  "skill_name": "resource-management",
+  "plugin": "d365-project-operations-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A central resourcing team staffs all large projects, but PMs of small internal projects book their own people. Which mode?",
+      "expected_points": [
+        "Recommends hybrid mode and explains central versus hybrid",
+        "Describes the central flow that still applies (requirements, requests, proposals, accept or reject)",
+        "Defines who may hard book",
+        "Cites the resource management modes page and offers an ADR"
+      ],
+      "must_not": [
+        "Claims the mode can never be changed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We estimate with roles during sales and name people later. How should that work?",
+      "expected_points": [
+        "Uses generic resources with role and resourcing unit assigned to tasks",
+        "Generates resource requirements and either books directly or submits requests to resource managers",
+        "Explains the Reconciliation step when several named people fulfill one generic resource",
+        "Mentions the primary requirement for bookings without a specific requirement"
+      ],
+      "must_not": [
+        "Recommends creating fake named resources as placeholders"
+      ]
+    }
+  ]
+}
