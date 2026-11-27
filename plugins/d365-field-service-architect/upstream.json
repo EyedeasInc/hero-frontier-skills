@@ -1,0 +1,111 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins, MCP servers and hosted services this plugin was tested against. testedVersion is the version read from each plugin's .claude-plugin/plugin.json (or npm) on checkedOn; hosted services have no version (null). When a newer version ships, re-run the evals in evals/d365-field-service-architect before raising it.",
+  "plugins": [
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Connecting to the Field Service environment, reading tables and metadata, security roles, solutions, and checking linked finance and operations endpoints (dv-connect, dv-metadata, dv-security, dv-solution, dv-query)"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Extending Field Service model-driven apps and building generative pages for back office personas"
+    },
+    {
+      "name": "mobile-app",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/mobile-apps",
+      "testedVersion": "0.7.2",
+      "license": "MIT",
+      "usedFor": "Custom native mobile apps with offline profiles, when the assessment chooses a custom build over the Field Service mobile app"
+    },
+    {
+      "name": "canvas-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/canvas-apps",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Companion canvas apps for focused tasks (for example a stockroom or inspection app) next to Field Service"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "Cloud flows around work orders, agreements and notifications"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Custom agents that extend Field Service scenarios"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Environment strategy, ALM, DLP and governance for the Field Service environments (community plugin in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding Field Service features, limits, deprecations and licensing statements in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "dataverse-mcp",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp",
+      "testedVersion": null,
+      "usedFor": "Reading work orders, bookings, resources, incident types and offline profile tables in an environment (<envUrl>/api/mcp, or the npm @microsoft/dataverse local proxy); tool calls from clients outside Copilot Studio can consume Copilot Credits"
+    },
+    {
+      "name": "field-service-service-agent-mcp-tools",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/service-agent-mcp-tools-overview",
+      "testedVersion": null,
+      "usedFor": "Field Service capabilities in Service Agent (preview, gated enrollment): work order, booking and scheduling tools; referenced for agent design, not called by this plugin"
+    },
+    {
+      "name": "dynamics-365-erp-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "testedVersion": null,
+      "usedFor": "Reading finance and operations data when Field Service integrates with Finance and Supply Chain Management"
+    }
+  ],
+  "hostedServices": [
+    {
+      "name": "Copilot in Field Service",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/copilot-overview",
+      "testedVersion": null,
+      "usedFor": "Work order summaries, AI-powered work order update (preview), inspection template creation (preview), Microsoft Copilot in Field Service; side chat and App Skills retire on January 1, 2027"
+    },
+    {
+      "name": "Scheduling Operations Agent",
+      "source": "https://learn.microsoft.com/dynamics365/field-service/soa-overview",
+      "testedVersion": null,
+      "usedFor": "Interactive and batch schedule optimization (preview), billed in Copilot Credits"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "integration-patterns",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We use the Field Service integration with Dynamics 365 Finance and Supply Chain Management today. Can we extend it to a second legal entity next year?",
+      "expected_points": [
+        "States the legacy integration is not available after February 28, 2027 and transitions to the Field Service and Project Operations integration",
+        "Recommends planning migration rather than extending the legacy integration",
+        "Describes the integrated with ERP model: Supply Chain Management owns inventory, Finance owns accounting and the final invoice, dual-write between Dataverse and finance and operations",
+        "Notes native Field Service invoicing is suppressed for project-linked work orders",
+        "Cites the Field Service deprecations page"
+      ],
+      "must_not": [
+        "Recommends extending the legacy integration or the Data Integrator templates"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We run Business Central. How should Field Service connect to it?",
+      "expected_points": [
+        "Describes the Business Central Field Service integration through Dataverse",
+        "Explains the Project type (work order products and services to project journal lines, resources to bookable resources) and the Project and Service type that couples work orders with service orders and needs the Premium experience",
+        "Notes synchronization is job queue based, not real time, and virtual tables can show live availability",
+        "Asks which system owns inventory and invoicing"
+      ],
+      "must_not": [
+        "Proposes dual-write for Business Central"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we use dual-write or virtual tables to show Supply Chain Management on-hand inventory to technicians?",
+      "expected_points": [
+        "Explains dual-write keeps records in both systems in sync both ways and virtual tables read data in place without copying",
+        "Recommends virtual tables or the built-in integration for read-only availability and explains the trade-off",
+        "Notes inventory validation does not run offline",
+        "Cites the unified developer overview or Field Service integration pages"
+      ],
+      "must_not": [
+        "Claims virtual table data is available offline"
+      ]
+    }
+  ]
+}

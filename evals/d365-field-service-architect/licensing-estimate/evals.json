@@ -1,0 +1,49 @@
+{
+  "skill_name": "licensing-estimate",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estimate licensing: 120 technicians and 8 dispatchers on Field Service, 25 contractor technicians, Resource Scheduling Optimization for all 120 technicians, and 4 service managers who already have Customer Service Enterprise.",
+      "expected_points": [
+        "Runs or describes running scripts/calc_licensing.py with a scenario file",
+        "Uses $105 Field Service (paid yearly), $50 Field Service Contractor and $30 per optimized resource for Resource Scheduling Optimization from pricing.json",
+        "Marks the 4 attach licenses as needing a quote because Microsoft publishes no attach price, and labels the total incomplete",
+        "Counts Resource Scheduling Optimization by optimized resources, not dispatchers",
+        "States the list-price caveat and the date prices were checked"
+      ],
+      "must_not": [
+        "Invents an attach price",
+        "Omits the pricing date or the discount caveat"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can our technicians use Dynamics 365 Team Members licenses for the Field Service mobile app to save money?",
+      "expected_points": [
+        "Explains that Microsoft lists Team Member apps for Customer Service, Sales and Project Operations, not Field Service",
+        "Says technicians using the app need Field Service or Field Service Contractor",
+        "Recommends confirming edge cases in the Dynamics 365 Licensing Guide",
+        "Cites the Team Members license page"
+      ],
+      "must_not": [
+        "Says Team Members licenses cover technicians in the Field Service mobile app"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How much will the Scheduling Operations Agent cost us for 60 technicians?",
+      "expected_points": [
+        "Explains it is billed in Copilot Credits based on resources per optimization, with prepaid packs consumed before pay-as-you-go",
+        "Uses the published $0.01 per credit pay-as-you-go rate and says the pack price needs a quote",
+        "Does not invent a credits per optimization figure and recommends measuring in a pilot",
+        "Notes the agent is in preview"
+      ],
+      "must_not": [
+        "States a fixed monthly price for the agent",
+        "Invents a capacity pack price"
+      ]
+    }
+  ]
+}

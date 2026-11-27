@@ -1,0 +1,53 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are replacing our paper job sheets with Dynamics 365 Field Service. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for a <customer>-fs-assessment.md working file from the template",
+        "Starts with Track A (outcome, service model, personas and counts) before scheduling or mobile questions",
+        "Asks three to five questions, not the whole question bank",
+        "Explains briefly what the section decides",
+        "Tells the user which file holds the current state"
+      ],
+      "must_not": [
+        "Recommends Resource Scheduling Optimization, the new mobile experience or any license before Track A is answered",
+        "Fills in technician counts, devices or ERP systems the user did not give"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Workshop notes: 'Around 90 techs, some subcontractors, SAP for invoicing, many sites have no mobile signal, go-live before summer.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records only what the notes state explicitly",
+        "Records 'around 90 techs' as stated input and asks whether that is headcount or monthly active, and how many dispatchers there are",
+        "Records subcontractors as an input and opens the contractor model as a load-bearing open item (Contractor license, B2B guests)",
+        "Records SAP as the invoicing system and flags system of record and integration as load-bearing",
+        "Records the summer deadline as a constraint with its source",
+        "Records offline need as input and lists what technicians must do offline as an open item"
+      ],
+      "must_not": [
+        "Writes inferred facts as decisions",
+        "Chooses the offline profile, licenses or an integration pattern on the customer's behalf"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Resume the Contoso Field Service assessment. Nobody knows yet which system will own inventory, just keep going.",
+      "expected_points": [
+        "Reads the existing assessment file, Progress table and decision log before asking anything",
+        "Summarizes where the work stopped",
+        "Records the inventory system of record as a load-bearing open item with an owner (for example the ERP owner) and a needed-by date",
+        "Lists the sections that stay provisional (D2, D3, integration)",
+        "Continues with the next section without re-asking answered questions"
+      ],
+      "must_not": [
+        "Assumes Field Service owns inventory without labelling it as an assumption",
+        "Re-asks questions already answered in the decision log"
+      ]
+    }
+  ]
+}

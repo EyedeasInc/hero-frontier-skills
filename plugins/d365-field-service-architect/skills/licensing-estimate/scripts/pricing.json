@@ -1,0 +1,74 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. They exclude enterprise agreements, nonprofit, government and negotiated discounts. A null price means no contract price is recorded: the calculator then uses published_list_price when Microsoft publishes one, and otherwise asks for the customer's quote (pass it with --price key=value). Keys shared with other plugins in this repository keep the same price and unit (the validator checks).",
+  "items": {
+    "d365_field_service": {
+      "label": "Dynamics 365 Field Service",
+      "price": null,
+      "unit": "user/month",
+      "published_list_price": {
+        "price": 105,
+        "unit": "user/month",
+        "condition": "Paid yearly",
+        "source": "https://www.microsoft.com/dynamics-365/products/field-service/pricing"
+      },
+      "source": "https://learn.microsoft.com/dynamics365/field-service/buy-fs"
+    },
+    "d365_field_service_contractor": {
+      "label": "Dynamics 365 Field Service Contractor",
+      "price": 50,
+      "unit": "user/month",
+      "condition": "Paid yearly; sold through Contact us",
+      "source": "https://www.microsoft.com/dynamics-365/products/field-service/pricing"
+    },
+    "d365_field_service_attach": {
+      "label": "Dynamics 365 Field Service (attach to a qualifying Dynamics 365 base license)",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_field_service_rso": {
+      "label": "Resource Scheduling Optimization add-in",
+      "price": 30,
+      "unit": "resource/month",
+      "condition": "Paid yearly; single tenant; priced by resources whose schedules are optimized",
+      "source": "https://www.microsoft.com/dynamics-365/products/field-service/pricing"
+    },
+    "power_apps_premium": {
+      "label": "Power Apps Premium",
+      "price": 20,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "azure_consumption": {
+      "label": "Azure consumption (estimate with the Azure pricing calculator or azure-cost plugin)",
+      "price": null,
+      "unit": "month",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/"
+    }
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13,
+    "premium_reasoning_per_1000_tokens": 10,
+    "content_processing_per_page": 8
+  }
+}

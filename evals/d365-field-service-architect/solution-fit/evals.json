@@ -1,0 +1,48 @@
+{
+  "skill_name": "solution-fit",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have 45 technicians, about 300 jobs a day, and dispatchers spend hours each evening planning tomorrow. Should we buy Resource Scheduling Optimization or use the Scheduling Operations Agent?",
+      "expected_points": [
+        "Explains that scheduling fulfills resource requirements and that data quality (work hours, locations, territories, characteristics) drives results",
+        "Describes Resource Scheduling Optimization as a paid add-in priced per optimized resource with scheduled overnight or intraday runs",
+        "States that the Scheduling Operations Agent is in preview, billed in Copilot Credits, and limited (five resources, 120 jobs and 72 hours for interactive runs; no equipment, pool or facility resources, requirement groups or multiday requirements)",
+        "Recommends one owner of the plan per scope rather than both engines on the same scope",
+        "Ties the recommendation to the overnight planning requirement and offers an ADR",
+        "Cites Microsoft Learn pages"
+      ],
+      "must_not": [
+        "Presents the Scheduling Operations Agent as generally available",
+        "Quotes a price that is not in the plugin's pricing file"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our technicians use Dynamics 365 Remote Assist and Guides today. Keep them in the new Field Service design.",
+      "expected_points": [
+        "States that Dynamics 365 Guides and Remote Assist are not available after December 31, 2026",
+        "Proposes alternatives grounded in Field Service capabilities (Teams collaboration, inspections, service tasks, knowledge articles) and records the replacement as a decision",
+        "Cites the Field Service feature deprecations page"
+      ],
+      "must_not": [
+        "Includes Guides or Remote Assist in the recommended design"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We only need 30 inspectors to fill in a checklist at customer sites. No scheduling engine, no stock. Field Service or Power Apps?",
+      "expected_points": [
+        "Compares Field Service with a Power Apps custom build against the actual requirements",
+        "Notes the license difference using published prices (Field Service list $105 per user per month paid yearly versus Power Apps Premium $20) through licensing-estimate",
+        "Points out what a custom build must then provide itself (offline, maintenance) and recommends recording the choice in an ADR",
+        "Names the Microsoft plugin that would build the custom app (mobile-app or canvas-apps)"
+      ],
+      "must_not": [
+        "Recommends Field Service without considering the narrow scope"
+      ]
+    }
+  ]
+}

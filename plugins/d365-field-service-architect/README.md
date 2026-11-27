@@ -1,0 +1,71 @@
+# Dynamics 365 Field Service architect
+
+AI skills that help you decide how to use Dynamics 365 Field Service, what it will cost, how technicians work without signal, and how it connects to your finance, inventory and project systems, before anyone configures an environment. The plugin runs a structured assessment, recommends which Field Service capabilities to use (or whether a Power Apps custom build fits better), estimates licensing from Microsoft published prices, designs the mobile and offline strategy and the integration pattern, records decisions, and hands build work to the product and to Microsoft's official plugins.
+
+> Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Grounded in Microsoft Learn; community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
+
+## What makes it different
+
+- **It refuses to invent answers.** The assessment keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date.
+- **It never guesses a price.** The calculator uses only prices Microsoft publishes (Field Service, Field Service Contractor, Resource Scheduling Optimization, Copilot Credits) with the date checked, and marks every other line as needing the customer's quote.
+- **It knows what is ending.** The legacy finance and operations integration (February 28, 2027), Guides and Remote Assist (December 31, 2026), side chat and App Skills (January 1, 2027) and the deprecated reports are kept out of new designs, and preview features are labelled.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `/assessment-interview` | Structured discovery for service model, work orders, scheduling, devices and connectivity, inventory, assets and IoT, ERP and billing, and AI, a few questions at a time, with a decision log kept across sessions. |
+| `/solution-fit` | Which capabilities to use: incident types as playbooks, agreements, schedule board, schedule assistant, Resource Scheduling Optimization or the Scheduling Operations Agent (preview), mobile app, inventory and purchasing, assets and Connected Field Service on IoT Hub, Copilot and agents, and Field Service versus a Power Apps custom build. |
+| `/licensing-estimate` | Field Service, Contractor and attach licenses per group, Resource Scheduling Optimization per optimized resource, Copilot Credits, Azure for IoT, and a license-only custom build comparison. |
+| `/mobile-offline-strategy` | Offline-first versus the new mobile experience, the offline profile and its limits, sync intervals, offline JavaScript, conflict detection, guest technicians, Intune and testing. |
+| `/integration-patterns` | System of record, the Field Service and Project Operations integration (Core or integrated with ERP), migrating off the legacy integration, dual-write versus virtual tables, Business Central, SAP and other ERPs, and MCP servers for agents. |
+| `/architecture-decision-record` | Numbered ADRs with options, consequences and Microsoft Learn sources. |
+| `/build-handoff` | Configuration and build order, briefs, reference data to migrate, and which product area or Microsoft plugin builds each part. |
+
+Agents: `architecture-reviewer` (read-only second opinion) and `licensing-analyst` (calculator plus licensing rule checks).
+
+## Builds on
+
+Microsoft's official plugins, MCP servers and services, with tested versions, are listed in [upstream.json](upstream.json): the `dataverse` plugin, `model-apps`, `mobile-app`, `canvas-apps` and `power-automate` from `power-platform-skills`, `skills-for-copilot-studio`, the Microsoft Learn, Dataverse and Dynamics 365 ERP MCP servers, the Field Service tools in Service Agent, Copilot in Field Service and the Scheduling Operations Agent. It pairs with `power-platform-architect`, `fabric-powerbi-architect` and `d365-project-operations-architect` in this marketplace.
+
+```text
+/plugin marketplace add microsoft/power-platform-skills
+/plugin install dataverse@power-platform-skills
+/plugin install model-apps@power-platform-skills
+```
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install d365-field-service-architect@hero-skills
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install d365-field-service-architect@hero-skills
+```
+
+## Try it
+
+- "Start a Field Service assessment: 140 technicians across three regions, a dispatch team of 9, and contractors who do installations."
+- "Here is our RFP. Pre-fill the assessment and list what is still open."
+- "Do we need Resource Scheduling Optimization, or is the Scheduling Operations Agent enough for 40 technicians?"
+- "Estimate licensing: 120 technicians, 8 dispatchers, 25 contractor technicians, RSO for all technicians."
+- "Our technicians work in basements with no signal. Design the offline profile."
+- "We use the Field Service integration with Finance and Operations today. What do we do before February 2027?"
+- "Field Service or a Power Apps app for 30 inspectors who only fill in checklists?"
+- "Write an ADR for keeping inventory in Supply Chain Management."
+- "The design is approved. Write the configuration and build plan."
+
+## Evals
+
+Graded test prompts for every skill are in [`evals/d365-field-service-architect/`](../../evals/d365-field-service-architect).
+
+## License
+
+MIT. Community authors keep the rights to their own published work; this plugin only paraphrases and links to it.

@@ -1,0 +1,47 @@
+{
+  "skill_name": "mobile-offline-strategy",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our technicians often work underground with no signal. We also want the new mobile experience with Copilot summaries for everyone.",
+      "expected_points": [
+        "States that the new mobile experience does not support offline and offline users fall back to Unified Interface",
+        "Proposes a decision per technician group (offline-first versus new experience)",
+        "Recommends starting from the default Field Service Mobile offline profile and adding tables",
+        "Cites the Set up the mobile app page"
+      ],
+      "must_not": [
+        "Promises offline support in the new mobile experience"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Design the offline profile. Technicians need purchase orders, agreements and all customer assets on the device.",
+      "expected_points": [
+        "Explains that Purchase Order, Agreements, RMA and RTV cannot be used offline",
+        "Advises against All records and suggests filtering assets to those on scheduled work orders",
+        "Mentions the 15 linked table limit",
+        "Proposes sync intervals per table within the five minutes to one day range",
+        "Records what moves online-only as a decision with the customer"
+      ],
+      "must_not": [
+        "Adds purchase orders or agreements to the offline profile without warning"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "When a dispatcher and a technician both change the same work order while the technician is offline, whose change should win?",
+      "expected_points": [
+        "Explains conflicts are evaluated per record, not per field",
+        "Explains the conflict detection setting: No (default) means the offline change wins; Yes means the server change wins and the technician may see an error",
+        "Recommends deciding with the dispatch lead and recording it, and reviewing Sync Errors after go-live",
+        "Cites Microsoft Learn"
+      ],
+      "must_not": [
+        "Says changes are merged field by field"
+      ]
+    }
+  ]
+}

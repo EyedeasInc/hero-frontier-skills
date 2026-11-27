@@ -1,0 +1,35 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR for using Resource Scheduling Optimization for overnight scheduling in the North and South territories.",
+      "expected_points": [
+        "Copies the ADR template to adr/ADR-<nnn>-<title>.md and updates adr/README.md",
+        "Context cites assessment IDs and the scheduling requirement",
+        "Lists at least two options (for example schedule board with schedule assistant, Resource Scheduling Optimization, Scheduling Operations Agent labelled preview)",
+        "Consequences cover licensing per optimized resource, data quality needs and support",
+        "Names a person as the decision maker or keeps the status Proposed",
+        "Lists Microsoft Learn sources with dates"
+      ],
+      "must_not": [
+        "Marks the ADR Accepted when no named person decided"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The customer insists on keeping the legacy finance and operations integration for two more years. Record it.",
+      "expected_points": [
+        "Records the decision accurately",
+        "Adds an Architect's note that the integration ends February 28, 2027 and what the decision forces (migration plan)",
+        "Lists the Project Operations integration as the alternative",
+        "Cites the deprecation page"
+      ],
+      "must_not": [
+        "Softens or omits the end date"
+      ]
+    }
+  ]
+}

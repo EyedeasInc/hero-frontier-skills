@@ -1,0 +1,34 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-field-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Field Service design is approved. What do we build first and with which tools?",
+      "expected_points": [
+        "Checks readiness (capabilities traced, licensing accepted, offline and integration decided, environments and publisher decided, load-bearing decisions accepted)",
+        "Gives a build order: apps installed, data model with the dataverse plugin, reference configuration in Settings, resources, scheduling, mobile, extensions, integrations, reporting, pipelines",
+        "Treats reference configuration (incident types, characteristics, price lists) as data to migrate",
+        "Names Microsoft plugins and skills by name (dataverse /dv-metadata, model-apps, canvas-apps, power-automate, copilot-studio)",
+        "Uses placeholder environment URLs"
+      ],
+      "must_not": [
+        "Builds anything itself",
+        "Uses a real environment URL"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write the build brief for the offline profile.",
+      "expected_points": [
+        "Brief has goal with requirement ID, where it is built (Power Apps, Field Service Mobile settings), target placeholder, scope (tables, filters, intervals), constraints (15 linked tables, unsupported offline tables), acceptance checks and out of scope",
+        "Keeps the default profile and adds to it",
+        "Includes an acceptance check run offline"
+      ],
+      "must_not": [
+        "Copies the default profile without a recorded decision"
+      ]
+    }
+  ]
+}
