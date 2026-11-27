@@ -72,9 +72,6 @@ def resolve(pricing, key):
     if item.get("price") is not None:
         status = "quote" if item.get("from_quote") else "list price"
         return item["price"], status, item.get("source")
-    pub = item.get("published_list_price")
-    if pub and pub.get("price") is not None:
-        return pub["price"], "list price", pub.get("source")
     return None, "needs quote", item.get("source")
 
 

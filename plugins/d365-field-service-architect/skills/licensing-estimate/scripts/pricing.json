@@ -1,19 +1,16 @@
 {
   "checkedOn": "2026-11-27",
   "currency": "USD",
-  "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. They exclude enterprise agreements, nonprofit, government and negotiated discounts. A null price means no contract price is recorded: the calculator then uses published_list_price when Microsoft publishes one, and otherwise asks for the customer's quote (pass it with --price key=value). Keys shared with other plugins in this repository keep the same price and unit (the validator checks).",
+  "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. They exclude enterprise agreements, nonprofit, government and negotiated discounts. A null price means Microsoft publishes no list price: the calculator asks for the customer's quote (pass it with --price key=value). Keys shared with other plugins in this repository keep the same price and unit (the validator checks).",
   "items": {
     "d365_field_service": {
       "label": "Dynamics 365 Field Service",
-      "price": null,
+      "price": 105,
       "unit": "user/month",
-      "published_list_price": {
-        "price": 105,
-        "unit": "user/month",
-        "condition": "Paid yearly",
-        "source": "https://www.microsoft.com/dynamics-365/products/field-service/pricing"
-      },
-      "source": "https://learn.microsoft.com/dynamics365/field-service/buy-fs"
+      "condition": "Paid yearly",
+      "source": "https://www.microsoft.com/dynamics-365/products/field-service/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/field-service/buy-fs",
+      "checkedOn": "2026-11-27"
     },
     "d365_field_service_contractor": {
       "label": "Dynamics 365 Field Service Contractor",

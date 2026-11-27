@@ -8,9 +8,11 @@ Usage:
 
 Prices come from pricing.json next to this script. Learn does not publish list
 prices for most enterprise suites (Microsoft 365 E3/E5, Microsoft 365 Copilot
-enterprise, Dynamics 365, Business Central, Power BI, Fabric, Azure). Pass the
+enterprise, most Dynamics 365 apps, Business Central, Power BI, Fabric, Azure). Pass the
 customer's quote with --price; until then those lines are excluded from the
-totals and the option is marked incomplete. The script never invents a price.
+totals and the option is marked incomplete. Field Service and Project Operations
+list prices come from Microsoft's official Dynamics 365 pricing pages. The script
+never invents a price.
 """
 import argparse
 import json
@@ -107,7 +109,7 @@ def estimate_option(opt, pricing):
 
 def render(customer, results, checked):
     out = ["# Licensing estimate by option: {}".format(customer), "",
-           "US list prices from Microsoft Learn, checked {}. Excludes enterprise agreements, education, "
+           "US list prices from Microsoft Learn and Microsoft pricing pages, checked {}. Excludes enterprise agreements, education, "
            "nonprofit, government and negotiated discounts. Estimate, not a quote.".format(checked), ""]
     if (date.today() - date.fromisoformat(checked)).days > 90:
         out += ["> Prices are more than 90 days old. Re-check the Learn sources in pricing.json first.", ""]

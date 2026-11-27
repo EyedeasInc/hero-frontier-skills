@@ -18,7 +18,7 @@ Contract terms live in the [Dynamics 365 Licensing Guide](https://go.microsoft.c
 | Azure IoT Hub, Stream Analytics, Service Bus, Logic Apps (Connected Field Service) | Consumption | Estimate with the Azure pricing calculator; Connected Field Service deploys these resources in the customer's subscription | [Connected Field Service architecture](https://learn.microsoft.com/dynamics365/field-service/connected-field-service-architecture) |
 | Microsoft Intune (mobile device and app management) | Not covered here | Licensed separately | [Manage the mobile app with Intune](https://learn.microsoft.com/dynamics365/field-service/mobile/app-management-intune) |
 
-Two price keys in `pricing.json` (`d365_field_service` and the attach line) keep `price: null` so that they match the cross-plugin rule in this repository; the published Field Service list price sits beside it in `published_list_price` and the calculator uses it until a quote replaces it, labelling the line as a list price.
+`d365_field_service` in `pricing.json` carries the published list price ($105 per user per month, paid yearly) and matches the same key in the frontier-engineer plugin, as the repository validator requires. The attach line keeps `price: null` because Microsoft publishes no attach price; the calculator flags it and asks for the customer's quote.
 
 ## Rules that catch people out
 

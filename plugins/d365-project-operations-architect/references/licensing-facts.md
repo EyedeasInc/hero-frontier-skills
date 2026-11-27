@@ -18,7 +18,7 @@ Contract terms live in the [Dynamics 365 Licensing Guide](https://go.microsoft.c
 | Copilot Studio capacity pack (25,000 credits) | Not published on Learn | | [Copilot Studio licensing](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) |
 | Power Apps Premium (custom build comparison) | $20 per user per month | Only when comparing with a custom build | [Power Platform licensing FAQ](https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps) |
 
-`d365_project_operations` keeps `price: null` in `pricing.json` so that it matches the cross-plugin rule in this repository; the published list price sits beside it in `published_list_price`, and the calculator uses it until a quote replaces it, labelling the line as a list price.
+`d365_project_operations` in `pricing.json` carries the published list price ($135 per user per month, paid yearly) and matches the same key in the frontier-engineer plugin, as the repository validator requires. A customer quote passed with `--price` replaces it and the line is labelled as a quote.
 
 ## Rules that catch people out
 

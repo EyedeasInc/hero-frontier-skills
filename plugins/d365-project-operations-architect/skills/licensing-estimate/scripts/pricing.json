@@ -1,19 +1,16 @@
 {
   "checkedOn": "2026-11-27",
   "currency": "USD",
-  "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. They exclude enterprise agreements, nonprofit, government and negotiated discounts. A null price means no contract price is recorded: the calculator then uses published_list_price when Microsoft publishes one, and otherwise asks for the customer's quote (pass it with --price key=value). Keys shared with other plugins in this repository keep the same price and unit (the validator checks).",
+  "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. They exclude enterprise agreements, nonprofit, government and negotiated discounts. A null price means Microsoft publishes no list price: the calculator asks for the customer's quote (pass it with --price key=value). Keys shared with other plugins in this repository keep the same price and unit (the validator checks).",
   "items": {
     "d365_project_operations": {
       "label": "Dynamics 365 Project Operations",
-      "price": null,
+      "price": 135,
       "unit": "user/month",
-      "published_list_price": {
-        "price": 135,
-        "unit": "user/month",
-        "condition": "Paid yearly; sold through Contact us",
-        "source": "https://www.microsoft.com/dynamics-365/products/project-operations/pricing"
-      },
-      "source": "https://learn.microsoft.com/dynamics365/project-operations/environment/determine-deployment-type"
+      "condition": "Paid yearly; sold through Contact us",
+      "source": "https://www.microsoft.com/dynamics-365/products/project-operations/pricing",
+      "licensing_source": "https://learn.microsoft.com/dynamics365/project-operations/environment/determine-deployment-type",
+      "checkedOn": "2026-11-27"
     },
     "d365_project_operations_attach": {
       "label": "Dynamics 365 Project Operations (attach to a qualifying Dynamics 365 base license)",

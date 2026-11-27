@@ -12,7 +12,7 @@ metadata:
 Every option in `select-solution` gets a licensing estimate the board can check. Two rules:
 
 1. **Never quote from memory.** Use `scripts/estimate.py`, which reads `scripts/pricing.json` (US list prices from Microsoft Learn, with the date checked and a source URL per SKU). If the date is more than three months old, re-check the sources and update the file first.
-2. **Never fill a price Learn does not publish.** Learn has no list price for Microsoft 365 E3, E5 or Microsoft 365 Copilot for enterprise, Dynamics 365 apps, Business Central, Power BI Pro or Premium Per User, Fabric capacity, or Azure services. Use the customer's quote (`--price sku=value`). Until then the option shows "needs quotes" and its total covers known lines only. Say this plainly in anything you share.
+2. **Never fill a price Learn does not publish.** Learn has no list price for Microsoft 365 E3, E5 or Microsoft 365 Copilot for enterprise, most Dynamics 365 apps, Business Central, Power BI Pro or Premium Per User, Fabric capacity, or Azure services. Use the customer's quote (`--price sku=value`). Until then the option shows "needs quotes" and its total covers known lines only. Say this plainly in anything you share. Dynamics 365 Field Service and Project Operations are the exceptions: their list prices come from Microsoft's official pricing pages and are in `pricing.json`.
 
 For a detailed Power Platform estimate (per user versus pay-as-you-go by user group, Dataverse capacity), hand over to the `power-platform-architect` plugin's `estimate-licensing`. For Fabric capacity sizing, to `fabric-powerbi-architect`. For Azure consumption, to Microsoft's `azure-cost` plugin. Bring their results back as lines.
 

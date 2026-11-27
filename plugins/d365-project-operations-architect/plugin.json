@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "d365-project-operations-architect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamics 365 Project Operations solution architect: a structured assessment interview with a decision log that never invents answers, deployment fit (Project Operations Core, integrated with ERP, Project Operations for manufacturing scenarios and the move to the modern architecture, Business Central, Planner premium), licensing estimates that use only Microsoft published prices and ask for a quote everywhere else, quote-to-cash design (quotes, contracts, pricing dimensions, time, expense and material, approvals, proforma and final invoicing), resource management (central or hybrid mode, generic resources, requests, Universal Resource Scheduling), Copilot and agents, ADRs and build handoff to Microsoft's official plugins. Grounded in Microsoft Learn with community credits.",
   "author": {
     "name": "Victor Dantas",

@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-11-27",
   "currency": "USD",
-  "note": "US list prices from Microsoft Learn on checkedOn. Prices shared with the power-platform-architect plugin must stay identical (the validator checks). A null price means Learn does not publish one: pass the customer's quote with --price sku=value. Lines without a price are excluded from totals and flagged.",
+  "note": "US list prices from Microsoft Learn and Microsoft's official Dynamics 365 pricing pages on checkedOn. Prices shared with other plugins in this repository must stay identical (the validator checks). A null price means Microsoft does not publish one: pass the customer's quote with --price sku=value. Lines without a price are excluded from totals and flagged.",
   "items": {
     "power_apps_premium": {
       "label": "Power Apps Premium",
@@ -154,9 +154,11 @@
     },
     "d365_field_service": {
       "label": "Dynamics 365 Field Service",
-      "price": null,
+      "price": 105,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "condition": "Paid yearly",
+      "source": "https://www.microsoft.com/dynamics-365/products/field-service/pricing",
+      "checkedOn": "2026-11-27"
     },
     "d365_finance": {
       "label": "Dynamics 365 Finance",
@@ -172,9 +174,11 @@
     },
     "d365_project_operations": {
       "label": "Dynamics 365 Project Operations",
-      "price": null,
+      "price": 135,
       "unit": "user/month",
-      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+      "condition": "Paid yearly",
+      "source": "https://www.microsoft.com/dynamics-365/products/project-operations/pricing",
+      "checkedOn": "2026-11-27"
     },
     "d365_human_resources": {
       "label": "Dynamics 365 Human Resources",
