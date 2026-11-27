@@ -40,6 +40,12 @@
       "category": "architecture"
     },
     {
+      "name": "foundry-agents-architect",
+      "source": "./plugins/foundry-agents-architect",
+      "description": "Microsoft Foundry architect for pro-code AI apps and agents: assessment interview with a decision log, model and deployment selection, private networking, keyless auth and RBAC, Foundry IQ retrieval, Foundry Agent Service design with tools, memory, MCP, A2A and approvals, evaluation and red teaming plans, guardrails, observability and CI/CD, cost estimates that flag every quote-needed line, ADRs, and build handoff to Microsoft's azure-skills plugins.",
+      "category": "architecture"
+    },
+    {
       "name": "ai-governance-architect",
       "source": "./plugins/ai-governance-architect",
       "description": "AI governance architect: observe, govern and secure every AI app, Copilot and agent whatever it was built with. Governance assessment with a decision log, agent registry and lifecycle on Agent 365, Entra Agent ID, Purview data security for AI, Defender threat protection, observability and audit, a policy pack mapped to Microsoft controls, responsible AI review, rollout gates, licensing from Microsoft published prices, ADRs and build handoff.",
