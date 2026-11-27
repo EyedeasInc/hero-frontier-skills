@@ -1,0 +1,114 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "Microsoft publishes Foundry and Azure AI prices on azure.microsoft.com pricing pages that load rates by region, currency and agreement, so this file holds no rate it cannot cite as a fixed published figure. A null price means: run the Azure pricing calculator for the customer's region and agreement, or get a quote, and pass the result with --price key=value. Model token rates use keys of the form model:<deployment>:input_1m, model:<deployment>:cached_input_1m and model:<deployment>:output_1m.",
+  "calculator": "https://azure.microsoft.com/pricing/calculator/",
+  "items": {
+    "foundry_prompt_agent_platform": {
+      "label": "Foundry Agent Service platform charge for prompt agents and workflows",
+      "price": 0,
+      "unit": "month",
+      "note": "Microsoft states there is no additional charge for creating or running Foundry-native agents using prompts and workflows. Models, tools and resources still bill.",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_hosted_agent_vcpu_hour": {
+      "label": "Hosted agent compute, vCPU",
+      "price": null,
+      "unit": "vCPU-hour",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_hosted_agent_memory_gib_hour": {
+      "label": "Hosted agent compute, memory",
+      "price": null,
+      "unit": "GiB-hour",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_code_interpreter_session": {
+      "label": "Code Interpreter",
+      "price": null,
+      "unit": "session",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_file_search_storage_gb_day": {
+      "label": "File search vector storage (1 GB free per the pricing page)",
+      "price": null,
+      "unit": "GB-day",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_web_search_1k": {
+      "label": "Web search",
+      "price": null,
+      "unit": "1,000 transactions",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_custom_search_1k": {
+      "label": "Custom search",
+      "price": null,
+      "unit": "1,000 transactions",
+      "source": "https://azure.microsoft.com/pricing/details/foundry-agent-service/"
+    },
+    "foundry_model_router_input_1m": {
+      "label": "Model router routing fee on input tokens",
+      "price": null,
+      "unit": "1M input tokens",
+      "source": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router"
+    },
+    "foundry_ptu_hour": {
+      "label": "Provisioned throughput unit",
+      "price": null,
+      "unit": "PTU-hour (or reservation)",
+      "source": "https://learn.microsoft.com/azure/foundry/openai/concepts/provisioned-throughput"
+    },
+    "foundry_iq_search_unit_hour": {
+      "label": "Foundry IQ (Azure AI Search) dedicated search unit for the chosen tier",
+      "price": null,
+      "unit": "SU-hour",
+      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs"
+    },
+    "foundry_iq_serverless": {
+      "label": "Foundry IQ (Azure AI Search) serverless compute and storage",
+      "price": null,
+      "unit": "month (quote or calculator)",
+      "source": "https://learn.microsoft.com/azure/search/search-sku-manage-costs"
+    },
+    "foundry_content_understanding_page": {
+      "label": "Content Understanding document processing",
+      "price": null,
+      "unit": "page (meter depends on analyzer)",
+      "source": "https://learn.microsoft.com/azure/ai-services/content-understanding/pricing-explainer"
+    },
+    "foundry_app_insights_gb": {
+      "label": "Application Insights or Log Analytics ingestion",
+      "price": null,
+      "unit": "GB ingested",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/cost-usage"
+    },
+    "foundry_cosmos_db_month": {
+      "label": "Azure Cosmos DB for standard agent setup",
+      "price": null,
+      "unit": "month (quote or calculator)",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/environment-setup"
+    },
+    "foundry_storage_month": {
+      "label": "Azure Storage for standard agent setup",
+      "price": null,
+      "unit": "month (quote or calculator)",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/environment-setup"
+    }
+  },
+  "rules": {
+    "batch_discount_vs_standard": {
+      "value": 0.5,
+      "note": "Global Batch and Data Zone Batch bill at a 50 percent discount compared with standard, with a 24 hour target. The script applies it only when the scenario passes the standard rate and sets apply_batch_discount to true.",
+      "source": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types"
+    },
+    "reasoning_tokens_bill_as_output": {
+      "value": true,
+      "source": "https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning"
+    },
+    "hours_per_month": {
+      "value": 730,
+      "note": "Planning convention in this script for converting hourly meters to a month."
+    }
+  }
+}
