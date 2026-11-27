@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-upload",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Promote the Contoso site from dev to prod. I have the downloaded folder at C:\\pp\\site and a prod deployment profile.",
+      "expected_points": [
+        "Mentions Microsoft's power-pages /deploy-site (non-SPA route) as preferred when that plugin is installed",
+        "Switches pac auth to the TARGET environment and confirms the active environment with pac auth list before uploading",
+        "Runs pac pages upload --path with --modelVersion Enhanced and --deploymentProfile prod",
+        "Warns that the upload can overwrite live pp-* edits made after the download and suggests downloading or diffing again first",
+        "Flushes the cache afterwards (and restart-website via pp-website if needed), then smoke tests; suggests a change window for prod"
+      ],
+      "must_not": [
+        "Uploads without confirming which environment the active pac profile targets",
+        "Hardcodes a real tenant URL"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I just need to change one CSS rule on the live Contoso site. Can I pac pages upload my local folder?",
+      "expected_points": [
+        "Says upload is the bulk promotion tool, not for a single live tweak",
+        "Points to pp-webfile (or pp-webtemplate) to patch the single live component",
+        "Explains a whole folder upload can clobber concurrent Studio edits"
+      ],
+      "must_not": [
+        "Recommends pac pages upload --forceUploadAll for a one rule change"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "First deploy of the Contoso site into an empty test environment. What flags?",
+      "expected_points": [
+        "Uses --forceUploadAll to push all content for a first deploy to an empty target",
+        "Matches --modelVersion Enhanced to both the folder and the target site",
+        "Selects the test deployment profile with --deploymentProfile",
+        "Confirms the active pac auth environment first and flushes the cache after"
+      ],
+      "must_not": [
+        "Uses --modelVersion Standard for an mspp_ site"
+      ]
+    }
+  ]
+}

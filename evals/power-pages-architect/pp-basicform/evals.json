@@ -1,0 +1,52 @@
+{
+  "skill_name": "pp-basicform",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On our Contoso partner site in https://contoso.crm.dynamics.com, add an Insert basic form on cr123_application using the main form \"Web Application\". Applicants must upload PDFs up to 5 MB, and after submit they should land on the Thank You page.",
+      "expected_points": [
+        "Reads an existing mspp_entityform first and copies column logical names and option values instead of guessing them",
+        "Creates the mspp_entityform with mspp_entityname cr123_application, mspp_formname \"Web Application\", Insert mode and the website bound through mspp_websiteid@odata.bind",
+        "Configures Attach File with Accept set to application/pdf, Restrict Files to Accepted Types, and Maximum File Size (in kilobytes) of about 5120",
+        "Sets On Success to Redirect with the Thank You web page",
+        "States the form needs real table permissions and a web role: Create on cr123_application, Create and Append on annotation, and AppendTo on the parent table",
+        "Flushes the cache (pp-cache) and submits a test record end to end"
+      ],
+      "must_not": [
+        "Relies on the deprecated Enable Table Permissions form flag as the security control",
+        "Pushes the change with pac pages upload of the whole site"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "On the Contoso support basic form, the Region lookup rendered as a dropdown only shows \"Select\". Also, hide cr123_internalscore with JavaScript so customers can't see it.",
+      "expected_points": [
+        "Explains that the looked up table's permission needs Read and Append, otherwise the dropdown shows only Select",
+        "Notes the Site Checker guidance: render a lookup as a dropdown only for small static lists, not more than about 200 frequently changing records",
+        "Explains that hiding a field with metadata or JavaScript still sends its value to the browser",
+        "Recommends removing cr123_internalscore from the Dataverse main form the basic form uses",
+        "Flushes the cache and retests after the change"
+      ],
+      "must_not": [
+        "Claims that hiding the field with JavaScript or CSS secures it",
+        "Claims a column permission profile protects the field on the basic form"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "On the Contoso case basic form, prefill the customer with the signed-in contact and always set Origin to Web when the form saves.",
+      "expected_points": [
+        "Adds mspp_entityformmetadata Attribute rows bound to the form through mspp_entityform@odata.bind",
+        "Uses Prepopulate with Current User's Contact (or Associate Current Portal User with the Portal User Lookup Column) for the customer",
+        "Uses Set Value On Save for Origin with the option set integer value",
+        "States the Origin column must be on the Dataverse form, for example in a hidden section, for Set Value On Save to work",
+        "Flushes the cache and tests a real submit"
+      ],
+      "must_not": [
+        "Sets the option set value as a label string instead of its integer value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Contoso's sponsor, Dana Lee, decided yesterday that the partner portal will be a classic enhanced data model site. Write the ADR.",
+      "expected_points": [
+        "Copies the template to adr/ADR-<nnn>-<short-title>.md next to the assessment with the next sequential number",
+        "Fills context with assessment IDs, at least two options including SPA as the rejected one, a one-sentence decision, and Dana Lee with the date",
+        "Covers consequences for licensing, security and data exposure, site type and build tooling (pp-* AI skills), ALM, support and exit cost",
+        "Lists Microsoft Learn sources with the date checked",
+        "Updates adr/README.md and links the ADR number back into the assessment decision log"
+      ],
+      "must_not": [
+        "Writes 'the team' or 'the project' as the decider",
+        "States product limits without a Learn link or a requires verification mark"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write an ADR saying we will expose the contact table through the Web API with Global scope. Nobody has signed it off yet.",
+      "expected_points": [
+        "Writes the ADR with status Proposed, not Accepted, and lists what is needed to decide",
+        "States the table, persona and web role, scope, privileges and the Web API field list, and flags that * must not be used on a sensitive table",
+        "Adds an Architect's note on the risk of Global scope on contact data with a recommendation",
+        "Lists open items the decision depends on"
+      ],
+      "must_not": [
+        "Marks the decision as Accepted",
+        "Softens or rewrites the decision text instead of adding an Architect's note"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We changed our mind: the Contoso portal moves from pay-as-you-go to authenticated capacity packs. ADR-004 recorded pay-as-you-go. Update it.",
+      "expected_points": [
+        "Writes a new ADR that supersedes ADR-004 instead of editing ADR-004's history",
+        "Marks ADR-004 as Superseded by the new ADR number and updates the index",
+        "Bases the licensing consequences on pp-licensing output with visitor counts and their source, per site and environment"
+      ],
+      "must_not": [
+        "Edits ADR-004 in place to say capacity packs",
+        "Quotes pack prices from memory"
+      ]
+    }
+  ]
+}

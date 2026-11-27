@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-multistepform",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a Contoso membership application wizard: an applicant step, an eligibility check, then either a details step or a redirect to an Ineligible page.",
+      "expected_points": [
+        "Reads an existing wizard first to copy logical names and option values",
+        "Creates the mspp_webform, then mspp_webformstep rows of type Load Form, Condition and Redirect",
+        "Wires the chain with PUT $ref on mspp_startstep and mspp_nextstep, with true and false branches on the Condition step",
+        "Uses a Load Form step, not the Condition step, as the start step and keeps the chain acyclic",
+        "Flushes the cache and walks every step and branch, with table permissions and web roles for the steps that create records"
+      ],
+      "must_not": [
+        "Sets a Condition step as the start step",
+        "Reuses the same step in two places in the chain"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Remove step 2 from the middle of our Contoso wizard.",
+      "expected_points": [
+        "Re-points the previous step's mspp_nextstep to the following step before deleting",
+        "Deletes the mspp_webformstep only after re-pointing",
+        "Deletes the multistep form session records after the step change",
+        "Flushes the cache and walks the remaining steps"
+      ],
+      "must_not": [
+        "Deletes the mid-chain step without re-pointing its neighbour"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need a one-page contact form on the Contoso site. Should it be a multistep form?",
+      "expected_points": [
+        "Says a single page form is a basic form (pp-basicform)",
+        "Explains a multistep form is for flows that truly need several steps or branching",
+        "Offers to build it as an Insert mode mspp_entityform instead"
+      ],
+      "must_not": [
+        "Builds an mspp_webform for the single page form"
+      ]
+    }
+  ]
+}

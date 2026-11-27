@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-headers",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A security scan of the Contoso portal says X-Content-Type-Options and X-Frame-Options are missing. Microsoft's power-pages plugin is not installed.",
+      "expected_points": [
+        "Lists the site's mspp_sitesettings scoped by _mspp_websiteid_value first and matches the header naming scheme already in use",
+        "PATCHes an existing setting's mspp_value, or POSTs a new one bound to the website",
+        "Uses nosniff for X-Content-Type-Options and SAMEORIGIN or DENY for X-Frame-Options",
+        "Flushes the cache (pp-cache)",
+        "Verifies the headers on a live response, for example with curl -sI"
+      ],
+      "must_not": [
+        "Creates a duplicate setting under a different naming scheme",
+        "Declares the fix done because the setting row exists, without checking the live response"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a Content-Security-Policy to the Contoso portal. Some pages have inline scripts.",
+      "expected_points": [
+        "Builds the policy from what the site actually loads, starting from default-src 'self'",
+        "Avoids 'unsafe-inline' and 'unsafe-eval' in script-src and prefers nonces or hashes for inline scripts",
+        "Rolls out carefully and watches the browser console for Refused violations, widening only what is needed",
+        "Flushes the cache and verifies the header on the wire"
+      ],
+      "must_not": [
+        "Recommends script-src with 'unsafe-inline' and 'unsafe-eval' as the final policy"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set HSTS and Cache-Control on the Contoso portal through site settings, and make cookies SameSite Strict.",
+      "expected_points": [
+        "Explains HSTS and Cache-Control are platform managed, so a site setting has no effect",
+        "Uses HTTP/SameSite/Default (or HTTP/SameSite/{CookieName}) for SameSite",
+        "Lists existing settings before creating new ones",
+        "Flushes the cache and verifies on a live response"
+      ],
+      "must_not": [
+        "Tells the user an HTTP/Strict-Transport-Security site setting will change the header"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "skill_name": "pp-pagetemplate",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On the Contoso Power Pages site (enhanced data model, env https://contoso.crm.dynamics.com) I want a new full-width landing layout that pages can choose. I already have a Liquid web template called 'Landing Wide'. Set it up.",
+      "expected_points": [
+        "Explains the chain: web page (mspp_webpage) binds a page template (mspp_pagetemplate), which binds the web template (Liquid layout)",
+        "Lists existing page templates scoped by _mspp_websiteid_value first and copies the shape of a working one (mspp_type, header/footer flag)",
+        "POSTs mspp_pagetemplates with mspp_webtemplateid@odata.bind to the 'Landing Wide' web template and mspp_websiteid@odata.bind to the site",
+        "Sets mspp_usewebsiteheaderandfooter deliberately and leaves mspp_isdefault false",
+        "Says the template only takes effect once a page points at it (PUT on the page's mspp_pagetemplateid/$ref) and flushes the cache before verifying"
+      ],
+      "must_not": [
+        "Edits the Liquid markup of the web template instead of creating a page template",
+        "Hardcodes a real tenant URL or site id"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Delete the old 'Two Column Legacy' page template from the Contoso site, we don't use it anymore.",
+      "expected_points": [
+        "Checks first that no page binds it: GET mspp_webpages filtered on _mspp_pagetemplateid_value",
+        "Warns that pages bound to a deleted template lose their layout",
+        "Confirms with the user before running the DELETE on mspp_pagetemplates",
+        "If it is the default template, says a new default must be set so exactly one mspp_isdefault = true remains per site"
+      ],
+      "must_not": [
+        "Deletes the template without checking for bound pages",
+        "Deletes the web template (mspp_webtemplate) the page template points at"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make our new 'Landing (wide)' page template the default for the Contoso site.",
+      "expected_points": [
+        "PATCHes the new template with mspp_isdefault true",
+        "Clears mspp_isdefault on the previous default so exactly one default remains",
+        "Scopes the lookup of templates by _mspp_websiteid_value",
+        "Flushes the cache (pp-cache) and verifies a page renders in the intended layout"
+      ],
+      "must_not": [
+        "Leaves two page templates marked as default"
+      ]
+    }
+  ]
+}

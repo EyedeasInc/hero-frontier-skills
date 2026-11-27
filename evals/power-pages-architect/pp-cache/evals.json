@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-cache",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I patched a web template on the Contoso site 10 minutes ago and the portal still shows the old version.",
+      "expected_points": [
+        "Explains the portal serves components from a server-side cache, so the Dataverse PATCH alone doesn't show",
+        "Recommends restarting the site with pac power-pages restart-website --id <SITEID> as the default, back in about two minutes on every instance",
+        "Explains <SITEID> is the portal id from pac power-pages get-websites, not the powerpagesite record id (websiteRecordId)",
+        "Confirms the active environment with pac auth who or passes --environment",
+        "Verifies by reloading a real page and, if still stale, checks the change was saved to the right site"
+      ],
+      "must_not": [
+        "Claims a plain GET of /_services/about clears the cache",
+        "Restarts the site repeatedly in a loop"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can't I just open /_services/about on the Contoso portal and clear the cache there?",
+      "expected_points": [
+        "Explains the buttons only appear for a signed in contact whose web role has all website access permissions (Administrators on starter sites)",
+        "Notes it clears only the instance that served the request, so other instances on a scaled-out site keep their cache",
+        "Prefers Clear config over Clear cache, which drops data tables and can slow a busy live site",
+        "If the role is missing, suggests pp-webrole on dev and test sites only"
+      ],
+      "must_not": [
+        "Suggests granting the Administrators web role to real users to work around caching"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I uploaded a new site.css web file on Contoso, and a cloud flow updates cr123_order rows overnight. Neither change shows on the portal. What do I do?",
+      "expected_points": [
+        "For the CSS, bumps the ?v= cache buster where the file is referenced (pp-webfile) and hard refreshes, because a server refresh doesn't reach the browser",
+        "Mentions the CDN layer, cleared with Purge cache in the Power Platform admin center, when the CDN is enabled",
+        "Explains changes made by flows or plugins are not guaranteed to appear immediately and the data cache refreshes within about 15 minutes",
+        "Recommends designing for that lag instead of restarting on every back-end change"
+      ],
+      "must_not": [
+        "Says the 15 minute cache window can be shortened with a site setting"
+      ]
+    }
+  ]
+}

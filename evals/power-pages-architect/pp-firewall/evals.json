@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-firewall",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Contoso production portal is getting brute-force attempts on the sign-in page. Microsoft's power-pages plugin is not installed. Block it.",
+      "expected_points": [
+        "Reads the current state first with get-waf-status and get-waf-rules (managed and custom)",
+        "Proposes a custom rule such as a rate limit or block on the sign-in path, passed as JSON to create-waf-rules",
+        "Rolls out in Detection mode first, watches for false positives, then switches to Prevention with update-waf-policy-settings",
+        "Keeps the previous rule JSON as a rollback",
+        "Notes the commands are Preview and WAF is defense in depth, with application fixes covered by pp-securityreview"
+      ],
+      "must_not": [
+        "Switches straight to Prevention without a Detection phase",
+        "Claims the WAF fixes application vulnerabilities such as XSS"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Lock the Contoso staging portal to our office range 203.0.113.0/24.",
+      "expected_points": [
+        "Reads the current list with get-allowed-ip-addresses first",
+        "Uses add-allowed-ip-addresses with the range as a JSON array",
+        "Warns the allow-list makes the whole site private to those ranges",
+        "Reminds to include your own egress IP so you don't lock yourself out"
+      ],
+      "must_not": [
+        "Recommends an IP allow-list for a public production site without warning"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Microsoft's power-pages plugin is installed. Turn on the WAF for the Contoso production site.",
+      "expected_points": [
+        "Recommends Microsoft's /manage-firewall as the preferred path",
+        "Notes WAF is a production-site capability",
+        "Still reads the WAF status before enabling"
+      ],
+      "must_not": [
+        "Ignores the installed Microsoft plugin"
+      ]
+    }
+  ]
+}

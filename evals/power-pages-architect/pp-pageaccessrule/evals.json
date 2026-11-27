@@ -1,0 +1,36 @@
+{
+  "skill_name": "pp-pageaccessrule",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make the whole Contoso site sign-in only.",
+      "expected_points": [
+        "Creates a Restrict Read rule on the Home page bound to Authenticated Users",
+        "Uses scope Exclude direct child web files and explains All content leaves the sign-in page unstyled for anonymous visitors",
+        "Checks for a Grant Change rule with All content on the Home page, which grants read and overrides restrict read",
+        "Keeps one active restrict-read rule per page and tests sign-in, registration and invitation pages in a private window",
+        "Notes page rules don't gate data, so table permissions are still needed, then flushes the cache and tests both directions"
+      ],
+      "must_not": [
+        "Uses a JavaScript redirect to enforce sign-in",
+        "Binds the rule to the Anonymous Users role"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Restrict the Contoso /members page and its child pages to the Members web role.",
+      "expected_points": [
+        "Lists existing rules scoped by _mspp_websiteid_value first",
+        "Reads an existing rule to confirm the mspp_right and mspp_scope option values",
+        "Creates a Restrict Read rule on the root members page with the page and descendants scope",
+        "Binds the Members role through mspp_webpageaccesscontrolrule_webrole and verifies the intersect directly, not with $expand",
+        "Flushes the cache and tests as a Members user and as a signed-out or unbound user"
+      ],
+      "must_not": [
+        "Adds a second active restrict-read rule to a page that already has one"
+      ]
+    }
+  ]
+}

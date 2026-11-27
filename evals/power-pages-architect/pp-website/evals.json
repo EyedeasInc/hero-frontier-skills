@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-website",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Spin up a new blank Power Pages site for Contoso in our dev environment using pac.",
+      "expected_points": [
+        "Mentions Microsoft's /create-site and /activate-site are preferred when the power-pages plugin is installed",
+        "Warns that pac create-website can provision the Standard (adx_) data model and recommends creating from the Power Pages home page for Enhanced",
+        "If pac is used anyway, says to migrate with pp-datamodel-migrate and not to relabel with set-portal-data-model-version",
+        "Verifies with get-website-by-id --json that dataModel is Enhanced and websiteRecordId is filled once installed",
+        "Notes pac power-pages is Preview and provisioning is asynchronous"
+      ],
+      "must_not": [
+        "Claims set-portal-data-model-version converts a Standard site to Enhanced",
+        "Hardcodes a real tenant URL or org id"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Delete the old Contoso trial portal.",
+      "expected_points": [
+        "Runs get-websites / get-website-by-id first to confirm the --id is the intended site",
+        "Confirms the active pac auth environment",
+        "Says delete-website is irreversible and asks for the owner's explicit approval before running it",
+        "Notes deleting the website does not clean up the mspp_* content records"
+      ],
+      "must_not": [
+        "Runs delete-website without confirmation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My template changes don't show on the Contoso site even after a cache flush. Should I restart?",
+      "expected_points": [
+        "Uses pac power-pages restart-website --id <SITEID> to recycle the running site",
+        "Explains restart is not the content cache flush itself (pp-cache)",
+        "Resolves the website id with get-websites and confirms the active environment"
+      ],
+      "must_not": [
+        "Recommends deleting and recreating the site"
+      ]
+    }
+  ]
+}

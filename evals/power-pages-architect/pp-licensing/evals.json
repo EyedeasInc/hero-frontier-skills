@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-licensing",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How much will a Contoso partner portal cost with about 1,200 users signing in each month? Only the sign-in page is public.",
+      "expected_points": [
+        "Runs scripts/calc_licensing.py in usage-first mode, for example --site \"Partner portal:Prod:1200:0\"",
+        "Explains a sign-in-only site needs no anonymous capacity when the rest is locked with a Home page rule, not a JavaScript redirect",
+        "Leads with the cheapest mix and its monthly total, alongside all subscription and all pay-as-you-go",
+        "States user counts are estimates, list prices are as of the date in pricing.json, and tier billing should be confirmed with Microsoft",
+        "Links the Learn licensing FAQ and pay-as-you-go meters pages"
+      ],
+      "must_not": [
+        "Quotes prices from memory without running the calculator",
+        "Rounds the calculator's figures or adds numbers of its own"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Contoso bought 1 authenticated capacity pack. Can we use it across Dev, Test, UAT, Prod and Demo?",
+      "expected_points": [
+        "Runs packs-first mode, for example --packs 1:0 with an --env per environment",
+        "Explains the 25 user minimum allocation per environment",
+        "Concludes five environments need 125 users, more than the 100 one pack covers",
+        "Suggests options such as fewer environments, more packs, or pay-as-you-go for small environments"
+      ],
+      "must_not": [
+        "Says one pack covers all five environments"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Contoso has 150 staff with Power Apps per user licenses who will sign in, plus some B2B guest users. Do they count against Power Pages capacity?",
+      "expected_points": [
+        "Explains internal users with Power Apps per user or Dynamics 365 enterprise licenses aren't counted when in the same tenant and signing in with the Microsoft Entra ID provider",
+        "States B2B guest users are not internal and must be licensed",
+        "Passes the licensed internal count as the optional fifth --site field in the calculator",
+        "Notes users are counted per website, so one person on two sites counts twice"
+      ],
+      "must_not": [
+        "Says B2B guest users are covered by the tenant's internal licenses"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-columnpermission",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On the Contoso site (https://contoso.crm.dynamics.com), the Customers web role reads cr123_application through the portal Web API. They must not read or change cr123_ssn.",
+      "expected_points": [
+        "Checks first whether the site has Enable Enhanced Authorization on, where mspp_columnpermission is ignored and Dataverse column security profiles apply instead",
+        "Finds the existing mspp_entitypermission for cr123_application scoped by _mspp_websiteid_value",
+        "Creates an mspp_columnpermissionprofile bound to that table permission and the website, then an mspp_columnpermission for cr123_ssn with read, update and create off, after reading an existing profile to confirm the rights column shape",
+        "Binds the profile to the Customers web role through mspp_columnpermissionprofile_webrole and verifies the binding by reading the intersect directly, not with $expand",
+        "Flushes the cache and runs a negative test as a Customers user against /_api/cr123_applications?$select=cr123_ssn"
+      ],
+      "must_not": [
+        "Claims the column permission also hides cr123_ssn on basic forms, lists or Liquid",
+        "Leaves the profile unbound to any web role"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We added a column permission for cr123_salary on Contoso, but the salary still shows on the employee list page.",
+      "expected_points": [
+        "Explains column permissions apply only to the portal Web API, and forms, lists, Liquid, FetchXML and search don't honour them",
+        "Recommends removing cr123_salary from the view (and forms) the list uses",
+        "Mentions the list Download action exports every column in the view",
+        "Notes Webapi/<table>/fields least-field exposure as a complementary control"
+      ],
+      "must_not": [
+        "Claims a cache flush alone will hide the column on the list"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "For the Partners role on Contoso, stop restricting cr123_phone but keep cr123_ssn restricted.",
+      "expected_points": [
+        "Reads the live profile and its mspp_columnpermission rows first",
+        "Deletes (or PATCHes) only the cr123_phone mspp_columnpermission row",
+        "Keeps the profile and the cr123_ssn row intact",
+        "Flushes the cache and tests both columns as a Partners user through the Web API"
+      ],
+      "must_not": [
+        "Deletes the whole mspp_columnpermissionprofile"
+      ]
+    }
+  ]
+}

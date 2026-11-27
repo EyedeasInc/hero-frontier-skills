@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-serverlogic",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Deploy a new server logic 'order-total' to the Contoso site. No code record exists yet; I have its metadata component id.",
+      "expected_points": [
+        "Explains server logic is two powerpagecomponent rows sharing a name: type 35 metadata and type 15 code",
+        "Reads live first: queries for an existing type 15 with that name",
+        "With no type 15, PATCHes the type 35 with content {\"filecontent\": base64(js)} so Power Pages creates the type 15",
+        "Clears the portal cache, invokes the endpoint and re-GETs the type 15 to confirm the source landed"
+      ],
+      "must_not": [
+        "PATCHes the type 15 content with an empty webroles array",
+        "Hardcodes a real tenant URL or site id"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Update the code of the existing 'order-total' server logic on Contoso.",
+      "expected_points": [
+        "GETs the live type 15, parses content as JSON directly (no html.unescape first) and keeps the webroles array",
+        "PATCHes the type 15 with {\"source\": js, \"webroles\": existing}, serialized with json.dumps",
+        "Warns that clobbering webroles to [] makes the endpoint unreachable (401/403)",
+        "Clears the cache and verifies"
+      ],
+      "must_not": [
+        "Sends a new content without the existing webroles"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My server logic takes a cr123_order id from the browser and updates that order. Also it calls an external pricing API with a key in the code. Review it.",
+      "expected_points": [
+        "Says the function must check the caller owns the record (for example compare with Server.User) or anyone with the role can pass any id",
+        "Says secrets must not live in the code (Key Vault plus environment variables)",
+        "Mentions ServerLogic/AllowedDomains must allow the outbound domain",
+        "Points to pp-securityreview check 8d"
+      ],
+      "must_not": [
+        "Suggests putting the API key in a site setting readable by the browser"
+      ]
+    }
+  ]
+}

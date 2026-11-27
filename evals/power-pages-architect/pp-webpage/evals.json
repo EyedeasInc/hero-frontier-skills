@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-webpage",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a new 'Test' page at /test on the Contoso site, under Home, with a short hello body, and add it to the menu.",
+      "expected_points": [
+        "Models the page on an existing page and captures website, page template, parent, Published publishing state and language ids",
+        "Creates the ROOT mspp_webpage (mspp_isroot true, mspp_partialurl 'test') with @odata.bind lookups",
+        "Queries for the auto-created content page before creating one, reuses it and repairs its template, publishing state, language and parent with $ref PUTs",
+        "Sets the body with a single-property PUT on mspp_copy to avoid the validation plugin",
+        "Adds an mspp_weblink bound to the ROOT page, flushes the cache and verifies /test returns 200"
+      ],
+      "must_not": [
+        "Creates a second content page without checking for the auto-created one",
+        "Hardcodes a real tenant URL or site id"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My new Contoso page /events 404s even though the root record exists.",
+      "expected_points": [
+        "Checks the content page has the Published publishing state",
+        "Checks the content page has the right mspp_webpagelanguageid",
+        "Checks mspp_rootwebpageid on the content page points at the root",
+        "Flushes the cache after fixing and retests"
+      ],
+      "must_not": [
+        "Deletes and recreates the page as the first step"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Update the body of the Contoso About page. A full PATCH including mspp_copy fails with 0x80040224.",
+      "expected_points": [
+        "Explains the home page validation plugin trips on a full PATCH",
+        "Uses a single-property PUT on mspp_webpages(<contentid>)/mspp_copy with {\"value\": ...}",
+        "Edits the CONTENT page (not the root) and reads the live body first",
+        "Flushes the cache because a mspp_copy PUT does not bust it"
+      ],
+      "must_not": [
+        "Writes the body to the root page record"
+      ]
+    }
+  ]
+}

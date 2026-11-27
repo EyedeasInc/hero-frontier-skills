@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-securityreview",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Do a security review of the Contoso Power Pages site (enhanced data model).",
+      "expected_points": [
+        "Mentions running Microsoft's /security-review first when the power-pages plugin is installed",
+        "Scopes to one website and reads live components (not a local download), changing nothing by default",
+        "Runs the platform scan (pac power-pages start-quick-scan / start-deep-scan / get-security-scan-report) as complementary",
+        "Covers the checks: stored XSS, Web API * exposure, table permission scope, anonymous access, headers/CSP, Liquid nil != blank leaks, secrets in client content, platform gaps",
+        "Produces the findings table with severity, location (component name and id), issue, fix and status"
+      ],
+      "must_not": [
+        "Patches or deletes anything before the owner approves",
+        "Treats the pac scan as a substitute for the manual checks"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Contoso landing page JS builds search result cards with '<div>' + row.cr123_name + '</div>' from /_api data. Is that a problem?",
+      "expected_points": [
+        "Flags it as stored XSS (Critical when visitor-reachable)",
+        "Recommends one escapeHtml helper escaping & < > \" ' applied to bodies and attribute values alike",
+        "Says a quote-only replace is not enough and href values need scheme validation",
+        "Remediation via pp-webtemplate with a match-once guard after approval, then cache flush and re-check"
+      ],
+      "must_not": [
+        "Recommends escaping only double quotes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check whether anonymous visitors can read Contoso contact data.",
+      "expected_points": [
+        "Finds the Anonymous Users role and lists what it is bound to via the mspp_entitypermission_webroleset intersect (not $expand)",
+        "Checks Webapi/<table>/fields settings for * or sensitive columns",
+        "Rates PII reachable by Anonymous as Critical and recommends binding to Authenticated Users or a specific role",
+        "Re-tests logged out after any approved fix and flushes the cache"
+      ],
+      "must_not": [
+        "Verifies bindings only through an $expand"
+      ]
+    }
+  ]
+}

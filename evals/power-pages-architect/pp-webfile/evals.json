@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-webfile",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Append a few CSS rules to theme.css on the live Contoso portal.",
+      "expected_points": [
+        "Locates the type 3 powerpagecomponent by name scoped by _powerpagesiteid_value",
+        "GETs the live bytes from .../filecontent first and applies the change idempotently (checks the block is not already there)",
+        "PATCHes filecontent_name then PATCHes the bytes to .../filecontent with application/octet-stream, x-ms-file-name and x-ms-file-content-type text/css",
+        "Bumps the ?v= cache-buster in the web template that references the file (via pp-webtemplate)",
+        "Flushes the portal cache last (pp-cache) and verifies the new bytes are served"
+      ],
+      "must_not": [
+        "Edits the content {\"source\"} JSON of the web file",
+        "Uses pac pages upload to push one file"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I updated logo.png through the Web API but the site still shows the old logo.",
+      "expected_points": [
+        "Explains two caches: browser cache keyed on URL and the portal server cache",
+        "Finds the <link>/<img> reference in a web template and bumps or adds a ?v= token",
+        "Flushes the portal cache after both writes",
+        "Checks x-ms-file-content-type was image/png and suggests a hard refresh to rule out the local browser cache"
+      ],
+      "must_not": [
+        "Says nothing else is needed after the byte PATCH"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My custom.css on Contoso gets overridden by portalbasictheme.css. Fix the load order.",
+      "expected_points": [
+        "Sets the custom CSS web file display order to 100 so it loads after bootstrap.min.css, theme.css and portalbasictheme.css",
+        "Notes an existing web file changes displayorder in the component content JSON",
+        "Notes rules in portalbasictheme.css that use !important need !important in the override",
+        "Flushes the cache and verifies"
+      ],
+      "must_not": [
+        "Gives the custom CSS a low display order"
+      ]
+    }
+  ]
+}

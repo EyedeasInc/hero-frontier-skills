@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-liquid",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On the Contoso site, my Liquid shows the \"Your orders\" table even when the customer has none. It uses {% if orders.results.entities != blank %}.",
+      "expected_points": [
+        "Explains that in Power Pages Liquid nil != blank is true, so the test runs the found branch on an empty result",
+        "Replaces the test with orders.results.entities.size > 0 (or an unless block)",
+        "Escapes Dataverse fields on output with | escape",
+        "Notes an empty FetchXML result can also mean a missing table permission",
+        "Flushes the cache after patching the template"
+      ],
+      "must_not": [
+        "Keeps == blank or != blank to test whether the collection has rows"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Render cr123_comment, which portal users type in, on a Contoso page, and load more comments with JavaScript from the portal Web API.",
+      "expected_points": [
+        "Escapes the Liquid output with | escape (html_safe_escape only if the field must render as HTML)",
+        "Escapes every interpolation in JavaScript with an escapeHtml helper, or uses textContent and setAttribute",
+        "Includes the Power Apps Web API Wrapper Function template and calls webapi.safeAjax for every /_api call",
+        "Notes Web API access needs the Webapi/cr123_comment/enabled and fields site settings plus a table permission"
+      ],
+      "must_not": [
+        "Outputs cr123_comment raw into HTML",
+        "Uses a hand-rolled fetch or $.ajax against /_api"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add paging to a FetchXML list of cr123_product on Contoso and greet the signed-in user by name.",
+      "expected_points": [
+        "Adds count and page to the fetch element and reads results.more_records to decide on a next link",
+        "Builds page links from a query string value with url_escape",
+        "Selects only the attributes it renders",
+        "Explains user and request are auto-escaped on recent releases but entities and FetchXML results are not, so product fields still get | escape"
+      ],
+      "must_not": [
+        "Turns off Site/EnableDefaultHtmlEncoding"
+      ]
+    }
+  ]
+}

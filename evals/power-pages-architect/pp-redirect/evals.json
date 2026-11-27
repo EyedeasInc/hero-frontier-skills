@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-redirect",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We renamed the Contoso pricing page. Old links to /old-pricing now 404. Add a permanent redirect to the new Pricing page.",
+      "expected_points": [
+        "Lists existing mspp_redirects scoped by _mspp_websiteid_value first to avoid duplicates",
+        "POSTs an mspp_redirect with mspp_inboundurl '/old-pricing' and the target as mspp_redirectwebpageid bound to the ROOT web page",
+        "Uses status 301 for a permanent move and says to confirm the exact mspp_statuscode option value by reading an existing redirect",
+        "Sets exactly one target (page, site marker or external URL)",
+        "Flushes the cache and verifies with a request that does not follow redirects (curl -sI) to see the status and Location"
+      ],
+      "must_not": [
+        "Hardcodes the new page path in mspp_redirecturl when a page target is available",
+        "Sets more than one target column on the same redirect"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Point contoso portal /docs at our external documentation site for a few weeks while we migrate it.",
+      "expected_points": [
+        "Uses mspp_redirecturl with the external absolute URL as the single target",
+        "Chooses 302 (temporary) because the move is temporary, and explains 301 vs 302",
+        "Binds mspp_websiteid@odata.bind to the site",
+        "Flushes the cache and checks the response status and Location header"
+      ],
+      "must_not": [
+        "Uses 301 for a temporary move without explaining the trade-off"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our marketing team keeps changing the URL of the Contact page. Make a vanity URL /talk-to-us that always works.",
+      "expected_points": [
+        "Recommends targeting a site marker (or the page) instead of a hard-coded URL so the redirect survives later URL changes",
+        "Pairs with pp-sitemarker to create or reuse a marker that points at the Contact root page",
+        "Creates the mspp_redirect with mspp_sitemarkerid as the only target",
+        "Flushes the cache and verifies the redirect"
+      ],
+      "must_not": [
+        "Uses a hard-coded external URL to the current Contact page path"
+      ]
+    }
+  ]
+}

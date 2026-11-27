@@ -1,0 +1,49 @@
+{
+  "skill_name": "pp-tablepermission",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Signed-in Contoso portal users should see and submit only their own access requests (table cr123_accessrequest). Set up the permissions.",
+      "expected_points": [
+        "Creates an mspp_entitypermission with Contact scope (756150001) and mspp_contactrelationship set to the contact to table relationship schema name",
+        "Grants only read and create, following least privilege",
+        "Binds the permission to the Authenticated Users web role via the mspp_entitypermission_webrole $ref",
+        "Explains that a permission does nothing until it is bound to a web role",
+        "Verifies the binding via the mspp_entitypermission_webroleset intersect and makes sure the backing powerpagecomponent content carries websiteid and the role list, then flushes the cache"
+      ],
+      "must_not": [
+        "Uses Global scope for user-owned data",
+        "Verifies the binding only with an $expand on the permission"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My permission on cr123_announcement looks bound, but Liquid FetchXML and /_api reads return nothing. The $expand on mspp_entitypermission_webrole comes back empty too. What's wrong?",
+      "expected_points": [
+        "Says the $expand reads blind under an app-only service principal and must not be used to verify",
+        "Queries mspp_entitypermission_webroleset directly (EntitySetName ends in -set) to see the real bindings",
+        "Checks the powerpagecomponent content JSON for missing websiteid and adx_entitypermission_webrole keys and PATCHes them in",
+        "Re-checks that the user holds the role, the scope covers the record and the read flag is set",
+        "Restarts the site or flushes the cache afterwards"
+      ],
+      "must_not": [
+        "Creates a second binding because the $expand looked empty"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our portal order form sets a lookup to the parent order when creating an order line (cr123_order, cr123_orderline). Creates fail only when the lookup is filled. Fix the permissions.",
+      "expected_points": [
+        "Identifies missing append on the child permission and appendto on the parent permission",
+        "Recommends a Parent scope (756150003) child permission on cr123_orderline pointing at the order permission with mspp_parentrelationship",
+        "Notes a lookup shown as a dropdown on a basic form needs read and append on the looked up table",
+        "Flushes the cache and retests"
+      ],
+      "must_not": [
+        "Switches the tables to Global scope to make it work"
+      ]
+    }
+  ]
+}

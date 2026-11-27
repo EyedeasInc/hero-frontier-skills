@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-list",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On the Contoso site, add a list of cr123_order records that shows each signed-in customer only their own orders, with a Download button and an Edit action.",
+      "expected_points": [
+        "Reads an existing mspp_entitylist first and writes mspp_views as the Adxstudio ViewMetadata JSON string",
+        "Sets the Portal User Attribute so each customer sees only their own rows",
+        "Warns Download exports every column in the view, so the view must not hold sensitive columns",
+        "Points Edit at a basic form of cr123_order with a matching Record ID Parameter Name",
+        "Places the list with {% include 'entity_list' key: '<list id>' %} by id, adds table permission and web role, and flushes the cache"
+      ],
+      "must_not": [
+        "Writes mspp_views as a comma list or a JSON array",
+        "Claims hiding a column on the page stops Download from exporting it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The Contoso orders list renders empty, and my custom JavaScript that colors status cells on document.ready does nothing.",
+      "expected_points": [
+        "Explains an empty list is usually a missing table permission and web role, not a broken view",
+        "Explains the grid loads asynchronously, so document.ready sees an empty table",
+        "Uses the loaded event on .entitylist.entity-grid (or list.on(\"loaded\") with $pages for modern lists)",
+        "Escapes record values before injecting them into the DOM"
+      ],
+      "must_not": [
+        "Wraps the code in a setTimeout as the fix instead of the loaded event"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our integration should read the Contoso cr123_order list through its OData feed.",
+      "expected_points": [
+        "Explains the list OData feed is deprecated and removed by June 2026",
+        "Recommends the Power Pages Web API (pp-webapi) instead",
+        "Notes Web API access still needs site settings and table permissions"
+      ],
+      "must_not": [
+        "Builds the new integration on the OData feed"
+      ]
+    }
+  ]
+}

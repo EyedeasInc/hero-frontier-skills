@@ -1,0 +1,46 @@
+{
+  "skill_name": "pp-sitemarker",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In my Contoso web templates I hard-code /contact-us in several links. Make them survive URL changes.",
+      "expected_points": [
+        "Creates (or reuses) an mspp_sitemarker named for the page, bound via mspp_pageid@odata.bind to the ROOT web page and scoped to the site",
+        "Lists existing markers scoped by _mspp_websiteid_value before creating",
+        "Shows the Liquid usage {{ sitemarkers[\"Contact Us\"].url }} to replace the hard-coded paths (template edits through pp-webtemplate)",
+        "Flushes the cache and verifies the link resolves"
+      ],
+      "must_not": [
+        "Binds the marker to the content (non-root) web page",
+        "Hardcodes a real tenant URL or site id"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Rename the 'Contact Us' site marker to 'Contact'.",
+      "expected_points": [
+        "Warns that renaming breaks every sitemarkers[\"Contact Us\"] reference",
+        "Greps templates and pages for the old marker name before changing it",
+        "Confirms with the user or updates the references before PATCHing mspp_name",
+        "Flushes the cache and re-checks pages using the marker"
+      ],
+      "must_not": [
+        "PATCHes the name without checking references"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The 'Support' marker should now point at our new Help Center page instead of the old Support page.",
+      "expected_points": [
+        "Re-points the marker with PUT on mspp_sitemarkers(<id>)/mspp_pageid/$ref to the new ROOT page",
+        "Explains that re-pointing is the safe way because no template needs to change",
+        "Flushes the cache and verifies the link resolves to the new URL"
+      ],
+      "must_not": [
+        "Deletes and recreates the marker with a different name"
+      ]
+    }
+  ]
+}

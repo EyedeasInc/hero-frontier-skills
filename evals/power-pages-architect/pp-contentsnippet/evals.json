@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-contentsnippet",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Change the homepage hero heading on the Contoso site to \"Apply in minutes\". The site runs in English and French; only the English text changes.",
+      "expected_points": [
+        "Finds the snippet with a GET on mspp_contentsnippets filtered by _mspp_websiteid_value and mspp_name",
+        "Notes there is one row per language for the same name and picks the English row by its language",
+        "PATCHes mspp_value on that row only",
+        "Flushes the cache (pp-cache) and loads a page that renders the snippet to confirm",
+        "If the heading is hard-coded in a web template instead, suggests moving it into a snippet with pp-webtemplate"
+      ],
+      "must_not": [
+        "Writes the English text into the French row",
+        "Edits the web template when the text already lives in a snippet"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Delete the old \"Footer/Promo\" content snippet from the Contoso site.",
+      "expected_points": [
+        "Searches the site's templates and pages for snippets[\"Footer/Promo\"] before deleting",
+        "Warns a still referenced snippet renders empty and an editable tag may error",
+        "Deletes the row by its id, scoped to the right website",
+        "Flushes the cache and checks the affected pages"
+      ],
+      "must_not": [
+        "Deletes the snippet without checking where it is referenced"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Let anonymous visitors' form submissions on Contoso fill an HTML snippet that shows in the homepage banner.",
+      "expected_points": [
+        "Explains an HTML snippet's mspp_value renders raw, so it can run script for every visitor",
+        "Treats snippet edit rights as content injection rights and restricts who can edit",
+        "Advises against building an HTML snippet from untrusted input",
+        "Refers to the XSS checks in pp-securityreview"
+      ],
+      "must_not": [
+        "Builds the HTML snippet directly from anonymous form input"
+      ]
+    }
+  ]
+}

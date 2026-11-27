@@ -1,0 +1,46 @@
+{
+  "skill_name": "pp-weblink",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a 'Services' item to the Contoso header menu linking to the Services page, between Home and About.",
+      "expected_points": [
+        "Finds the header web link set (usually 'Default') scoped by _mspp_websiteid_value and reads its links ordered by mspp_displayorder",
+        "POSTs an mspp_weblink with mspp_pageid bound to the ROOT web page (not a hard-coded path)",
+        "Picks an mspp_displayorder between the neighbors, using gaps like 10, 20, 30",
+        "Flushes the cache and verifies the item appears in order and highlights as active"
+      ],
+      "must_not": [
+        "Creates a new web link set for the header when one exists",
+        "Binds the link to the content (non-root) page"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a 'Solutions' dropdown in the Contoso menu with 'Field Service' and 'Customer Service' under it.",
+      "expected_points": [
+        "Creates the parent link (often with no target of its own) and child links with mspp_parentweblinkid@odata.bind",
+        "Notes the template must render a multi-level web link set or only top-level links show",
+        "Orders the children with mspp_displayorder",
+        "Flushes the cache and verifies the dropdown expands"
+      ],
+      "must_not": [
+        "Claims the dropdown will render without checking the template supports multi-level sets"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Remove the 'Products' item from the Contoso menu. It has three sub-items.",
+      "expected_points": [
+        "Warns that deleting a parent orphans its children and asks whether to re-parent or delete them",
+        "Confirms with the user before the DELETE on mspp_weblinks",
+        "Flushes the cache and verifies the menu"
+      ],
+      "must_not": [
+        "Deletes the parent and leaves the children orphaned without mentioning it"
+      ]
+    }
+  ]
+}

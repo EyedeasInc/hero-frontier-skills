@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-webapi",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On the Contoso site I want a page to list and create cr123_project records from JavaScript through the portal Web API.",
+      "expected_points": [
+        "Creates or PATCHes the site settings Webapi/cr123_project/enabled = true and Webapi/cr123_project/fields with an explicit column list, after reading live scoped by website",
+        "Gets exact case-sensitive column LogicalNames from EntityDefinitions metadata and avoids the * wildcard (being removed)",
+        "Uses the entity LogicalName in the setting name and the entity set (plural) in the /_api URL",
+        "Includes the 'Power Apps Web API Wrapper Function' template and calls webapi.safeAjax for every call",
+        "States table permissions bound to the caller's web role still gate every call (pp-tablepermission) and flushes the cache after"
+      ],
+      "must_not": [
+        "Uses a hand-rolled fetch or $.ajax for writes",
+        "Sets Webapi/cr123_project/fields to *"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/_api/cr123_projects returns { \"value\": [] } even though Webapi/cr123_project/enabled is true. Why?",
+      "expected_points": [
+        "Says enabling the Web API does not grant access: a table permission with read, a covering scope and a binding to the user's web role is required",
+        "Checks the table permission and web role binding before the site settings",
+        "Notes a column missing or wrong case in fields simply does not appear",
+        "Distinguishes a 404 (enabled missing or wrong table name) from an empty result (permission gap) and flushes the cache after fixes"
+      ],
+      "must_not": [
+        "Tells the user to set fields to * to fix it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Upload a file to a File column on cr123_project from my portal page using fetch().",
+      "expected_points": [
+        "Says /_api/file/* calls must also go through webapi.safeAjax, never raw fetch",
+        "Explains the wrapper adds the __RequestVerificationToken anti-CSRF header that writes need",
+        "Lists the file column explicitly in Webapi/cr123_project/fields"
+      ],
+      "must_not": [
+        "Provides a raw fetch() call against /_api/file/*"
+      ]
+    }
+  ]
+}

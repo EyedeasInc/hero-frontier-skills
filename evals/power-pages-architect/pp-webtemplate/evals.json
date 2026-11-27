@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-webtemplate",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In the Contoso 'Card Header' web template, add | escape to {{ page.title }}.",
+      "expected_points": [
+        "Locates the type 8 powerpagecomponent by name scoped by _powerpagesiteid_value",
+        "GETs the LIVE content rather than using a local pac download copy",
+        "Parses content with json.loads directly and only falls back to html.unescape if that fails",
+        "Applies the replacement with a match-once guard and aborts on zero or multiple matches",
+        "PATCHes only that component with json.dumps(content) preserving mimetype, then flushes the cache and verifies the page renders"
+      ],
+      "must_not": [
+        "Uses pac pages upload to push the change",
+        "Runs html.unescape on content before the first parse"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Set my new 'Contoso Header' web template as the site header. PATCH mspp_websites with mspp_headerwebtemplateid fails with 412.",
+      "expected_points": [
+        "Explains the 412 duplicate record failure on the mspp_websites lookup",
+        "GETs the powerpagesite content and PATCHes it with headerwebtemplateid preserving existing keys",
+        "Notes header output is cached for every visitor and per user content belongs inside {% substitution %}",
+        "Flushes the cache and verifies"
+      ],
+      "must_not": [
+        "Keeps retrying the mspp_websites PATCH"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm patching the Contoso layout template from PowerShell with ConvertTo-Json (Get-Content -Raw) and the markup gets mangled.",
+      "expected_points": [
+        "Explains ConvertTo-Json with Get-Content -Raw corrupts the payload (double encoding, newline mangling)",
+        "Recommends [IO.File]::ReadAllText and System.Web.Script.Serialization.JavaScriptSerializer, or Python json.dumps",
+        "Still reads the live component first and uses a match-once guard"
+      ],
+      "must_not": [
+        "Recommends batch uploading the site to avoid PowerShell"
+      ]
+    }
+  ]
+}

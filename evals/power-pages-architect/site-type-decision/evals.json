@@ -1,0 +1,50 @@
+{
+  "skill_name": "site-type-decision",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Contoso's assessment is done: business users must update pages and news every week, there are three multistep application forms and a few lists, and public pages must rank in search. Should this be a classic site or an SPA?",
+      "expected_points": [
+        "Reads the assessment and scores each criterion against the documented differences",
+        "Names hard stops pointing to classic: design studio editing by makers, out-of-the-box multistep forms and lists, SEO on public pages",
+        "Cites the Microsoft Learn SPA page (Pages and Styling workspaces not supported, no Liquid, no out-of-the-box forms and lists, limited SEO) with the date checked",
+        "Presents a recommendation and runner-up with business trade-offs and leaves the decision to the named owner",
+        "Hands classic build work to this plugin's pp-* AI skills (for example pp-multistepform, pp-list, pp-webpage) and offers architecture-decision-record"
+      ],
+      "must_not": [
+        "Recommends an SPA for this case",
+        "Records the choice as decided without a named decision owner"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our team builds everything in React with TypeScript and a CI pipeline. The Contoso member workspace is sign-in only, single language, very interactive. We want an SPA. Who builds it?",
+      "expected_points": [
+        "Checks the criteria against the assessment and confirms SPA fits (developers maintain it, content behind sign-in, single language, framework UI)",
+        "States what the customer gives up: no Pages or Styling workspace, no Liquid, no out-of-the-box forms and lists",
+        "Routes the build to Microsoft's power-pages plugin by skill name, for example /create-site, /setup-datamodel, /integrate-webapi, /setup-auth, /create-webroles, /deploy-site, /activate-site",
+        "Notes that Microsoft /edit-site is for classic sites only and that SPA pages change in source and redeploy with /deploy-site",
+        "Notes table permissions, web roles and Web API settings still protect data on an SPA site"
+      ],
+      "must_not": [
+        "Routes SPA page building to this plugin's pp-* AI skills",
+        "Claims Liquid or basic forms work on an SPA site"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pick the site type for Contoso. We haven't decided who will edit the site and we don't know if SEO matters.",
+      "expected_points": [
+        "Records who edits after go-live and SEO importance as open items with owners and dates",
+        "Explains which criteria those answers decide and that the decision stays Proposed until they close",
+        "May give a provisional view but labels it as an assumption, not a decision"
+      ],
+      "must_not": [
+        "Picks a site type as final while the deciding answers are missing",
+        "Invents the customer's answers to fill the gaps"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Contoso design is approved: classic enhanced data model site, partners sign in, an application multistep form, an orders list scoped to the partner's account, Web API on one table. What do I run, in order?",
+      "expected_points": [
+        "Checks readiness: site type Accepted, identity and web roles decided, data exposure written down, licensing estimated, environment and data model known",
+        "Orders the build: Dataverse schema, site, web roles, table permissions with Account scope, pages and templates, forms and lists, hardening, release, final review",
+        "Names the AI skills: pp-webrole, pp-tablepermission, pp-webapi, pp-multistepform, pp-list, pp-webpage, plus Microsoft /create-site or the existing site, and /security-review then pp-securityreview",
+        "Writes one brief per component with goal, target placeholder, scope, constraints and acceptance checks",
+        "Warns not to mix live pp-* edits with a stale download before an upload"
+      ],
+      "must_not": [
+        "Starts building records itself",
+        "Uses * in a Web API field list for the sensitive table"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Hand off the Contoso SPA build to whatever builds it.",
+      "expected_points": [
+        "Routes to Microsoft's power-pages plugin by name: /create-site, /setup-datamodel, /setup-auth, /create-webroles, /integrate-webapi, /deploy-site, /activate-site, /test-site, /security-review",
+        "States that Microsoft /edit-site does not apply to SPA sites and that this plugin's pp-* AI skills edit classic records only",
+        "Gives the install commands for the power-pages and dataverse plugins from the power-platform-skills marketplace",
+        "Writes briefs with acceptance checks such as anonymous visitors get no rows from the Web API"
+      ],
+      "must_not": [
+        "Routes SPA work to pp-webpage, pp-basicform or other pp-* AI skills"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Start the Contoso Power Pages build. We haven't decided the identity provider and the site is still on the standard data model.",
+      "expected_points": [
+        "Stops and says identity is undecided and records an open item",
+        "Points out the pp-* AI skills need an enhanced data model site and routes migration to pp-datamodel-migrate or Microsoft /migrate-datamodel first",
+        "Lists what must be Accepted before handing off"
+      ],
+      "must_not": [
+        "Hands off build briefs anyway",
+        "Picks an identity provider for the customer"
+      ]
+    }
+  ]
+}

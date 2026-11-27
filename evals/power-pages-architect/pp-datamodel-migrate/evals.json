@@ -1,0 +1,47 @@
+{
+  "skill_name": "pp-datamodel-migrate",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Contoso site is still on the adx_ tables and none of the mspp_ tables exist. Move it to the enhanced data model. Microsoft's power-pages plugin is not installed.",
+      "expected_points": [
+        "Backs up first with pp-download (--modelVersion Standard) and runs in a non-production environment before production",
+        "Generates the site customization report first with --siteCustomizationReportPath and reviews it",
+        "Runs pac pages migrate-datamodel with --mode (all, or configurationData then configurationDataReferences)",
+        "Polls --checkMigrationStatus until complete, and only then runs --updateDataModelVersion",
+        "Verifies mspp_ rows exist (for example GET mspp_webpages?$top=1), the site renders, and flushes the cache or restarts"
+      ],
+      "must_not": [
+        "Stamps the data model version before the data has finished moving",
+        "Uses pp-website set-portal-data-model-version as if it moved the data"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Microsoft's power-pages plugin is installed. Migrate my Contoso site to the enhanced data model.",
+      "expected_points": [
+        "Recommends Microsoft's /migrate-datamodel as the preferred path",
+        "Explains it runs the same pac pages migrate-datamodel command",
+        "Still recommends a backup and the customization report before migrating"
+      ],
+      "must_not": [
+        "Ignores the installed Microsoft plugin"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Contoso data model migration got stuck halfway, and the business wants to go back to the standard model anyway.",
+      "expected_points": [
+        "Uses --resetMigration to reset a stuck migration",
+        "Uses --revertToStandardDataModel to go back to the adx_ model",
+        "Confirms the active pac auth environment (or --environment) and the website id from pac pages list before running",
+        "Suggests --verbose for detailed progress"
+      ],
+      "must_not": [
+        "Runs the revert against production without confirming the target environment"
+      ]
+    }
+  ]
+}

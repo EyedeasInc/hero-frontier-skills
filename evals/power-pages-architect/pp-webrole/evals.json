@@ -1,0 +1,48 @@
+{
+  "skill_name": "pp-webrole",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a 'Members' role on the Contoso portal and give it to contact Jane Doe.",
+      "expected_points": [
+        "Lists existing roles scoped by _mspp_websiteid_value and confirms Anonymous Users and Authenticated Users exist",
+        "POSTs mspp_webroles with both mspp_anonymoususersrole and mspp_authenticatedusersrole false",
+        "Assigns the contact with POST mspp_webroles(<id>)/mspp_contact_webrole/$ref",
+        "Notes table permissions are bound separately (pp-tablepermission) and a role grants nothing on its own",
+        "Flushes the cache and tests signed in as the contact and signed out"
+      ],
+      "must_not": [
+        "Creates a second Anonymous or Authenticated role",
+        "Sets mspp_authenticatedusersrole true on the custom role"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Delete the 'Partner' web role from the Contoso site.",
+      "expected_points": [
+        "Checks dependencies first: table permissions via the mspp_entitypermission_webrole intersect and web page access control rules",
+        "Warns that deleting a bound role silently drops the access it granted",
+        "Confirms with the user before the DELETE",
+        "Flushes the cache after"
+      ],
+      "must_not": [
+        "Deletes without checking bindings",
+        "Deletes the Anonymous Users or Authenticated Users role"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add the 'Anonymous Users' role to our Contoso test contact so they can see public pages.",
+      "expected_points": [
+        "Explains Anonymous and Authenticated roles are applied by sign-in state and are not assigned to contacts",
+        "Recommends a custom role or the existing special role behavior instead",
+        "Mentions a user gets the union of their roles"
+      ],
+      "must_not": [
+        "Associates the Anonymous Users role to a contact"
+      ]
+    }
+  ]
+}

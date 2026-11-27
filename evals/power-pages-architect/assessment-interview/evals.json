@@ -1,0 +1,52 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Contoso wants a customer portal where policy holders can log claims. Start the Power Pages assessment.",
+      "expected_points": [
+        "Creates or looks for a <customer>-pages-assessment.md working file from the template",
+        "Starts with Track A (purpose, visitors and personas, identity) before features or site type",
+        "Asks three to five questions, not the whole question bank",
+        "Explains briefly what the section decides and why it constrains later work",
+        "Tells the user which file holds the current state"
+      ],
+      "must_not": [
+        "Recommends classic or SPA, or a licensing figure, before Track A is answered",
+        "Fills in visitor counts or an identity provider the user did not give"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Workshop notes: 'Partners sign in with their own company accounts, roughly 2,000 of them, the public can read the product catalogue, go-live is before the trade fair in May.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records only what the notes state explicitly",
+        "Records about 2,000 partners as stated input and asks whether that is monthly visitors per site or total accounts",
+        "Records inferred items (for example Microsoft Entra External ID or B2B as the identity provider) as labelled assumptions with an owner and validation date",
+        "Records the May trade fair go-live as a constraint with its source",
+        "Lists open items such as anonymous visitor volume, which tables partners may see, and who edits content"
+      ],
+      "must_not": [
+        "Writes inferred facts as decisions",
+        "Estimates the anonymous visitor count itself"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Resume the Contoso Power Pages assessment. Nobody knows yet whether makers or developers will maintain the site, keep going.",
+      "expected_points": [
+        "Reads the existing assessment file, Progress table, load-bearing decisions and decision log before asking anything",
+        "Summarizes where the work stopped",
+        "Records build and support ownership as a load-bearing open item with an owner and the date it becomes blocking",
+        "Notes that the site type decision stays provisional until ownership is known",
+        "Continues with the next section without re-asking answered questions"
+      ],
+      "must_not": [
+        "Assumes makers or developers without labelling it",
+        "Re-asks questions already answered in the decision log"
+      ]
+    }
+  ]
+}

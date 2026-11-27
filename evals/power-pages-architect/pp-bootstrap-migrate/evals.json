@@ -1,0 +1,46 @@
+{
+  "skill_name": "pp-bootstrap-migrate",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our Contoso customer portal is a classic Liquid Power Pages site that still uses Bootstrap 3. Microsoft's power-pages plugin is not installed. Upgrade it to Bootstrap 5.",
+      "expected_points": [
+        "Downloads the site first with pac pages download using --modelVersion Enhanced (pp-download) and keeps that download as a rollback",
+        "Runs pac pages bootstrap-migrate --path against the download and explains it writes a new V5 copy without editing the source folder",
+        "Lists the residuals to fix by hand in the V5 copy: grid xs tier, navbar markup and data-bs-* attributes, panel to card, page header and wells, Bootstrap 5 JS bundle",
+        "Reviews the V5 diff before uploading it with pac pages upload (pp-upload)",
+        "Makes sure the Bootstrap 5 runtime flag is on, flushes the cache (pp-cache) and spot checks the navbar, grid and cards"
+      ],
+      "must_not": [
+        "Edits the original downloaded folder in place as the migration",
+        "Claims the engine handles grid and navbar structural changes with no manual work"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have Microsoft's power-pages plugin installed. Migrate my Liquid site from Bootstrap 3 to Bootstrap 5.",
+      "expected_points": [
+        "Recommends Microsoft's /migrate-bootstrap as the preferred path",
+        "Explains it uses the same pac pages bootstrap-migrate engine and also uploads the result and checks the Bootstrap 5 flag",
+        "Says this skill stays for setups without that plugin"
+      ],
+      "must_not": [
+        "Ignores the installed Microsoft plugin and presents this skill as the only option"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can I run this Bootstrap migration on our Contoso React code site too?",
+      "expected_points": [
+        "Says the migration is for non-SPA Liquid sites only",
+        "Explains code sites own their own CSS build and don't use this engine",
+        "Points the code site to its own build tooling rather than pac pages bootstrap-migrate"
+      ],
+      "must_not": [
+        "Runs or recommends pac pages bootstrap-migrate against the React code site"
+      ]
+    }
+  ]
+}

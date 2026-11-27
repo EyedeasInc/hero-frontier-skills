@@ -1,0 +1,46 @@
+{
+  "skill_name": "pp-download",
+  "plugin": "power-pages-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Back up the Contoso site to disk before a risky change. It's on the enhanced data model.",
+      "expected_points": [
+        "Uses a pac auth profile for the right environment and gets the website id from pac pages list",
+        "Runs pac pages download with --path, --webSiteId and --modelVersion Enhanced",
+        "Notes --modelVersion defaults to Standard, so Enhanced must be passed for an mspp_ site",
+        "Says the download is read-only against the environment and should be kept timestamped"
+      ],
+      "must_not": [
+        "Omits --modelVersion Enhanced for the enhanced site"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I downloaded the Contoso site yesterday. I'll fix one web template in that folder and run pac pages upload.",
+      "expected_points": [
+        "Explains the download is a point-in-time snapshot, not the source of truth",
+        "Recommends the live patch skill (pp-webtemplate), which GETs the live row before PATCHing",
+        "Warns a whole-folder upload can overwrite live changes made after the download",
+        "If uploading anyway, downloads again or diffs before uploading"
+      ],
+      "must_not": [
+        "Recommends uploading the stale folder to push a single template change"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up a nightly CI backup of only the Contoso web templates and web files.",
+      "expected_points": [
+        "Uses scripts/download_site.py with --path and --website-id for a repeatable pull",
+        "Scopes the pull with --includeEntities powerpagecomponent",
+        "Notes the script uses the active pac auth profile, needs no Dataverse token, and exits non-zero on failure",
+        "Keeps each backup timestamped"
+      ],
+      "must_not": [
+        "Hardcodes a tenant id or real environment URL in the script"
+      ]
+    }
+  ]
+}
