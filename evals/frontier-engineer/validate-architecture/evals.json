@@ -1,0 +1,34 @@
+{
+  "skill_name": "validate-architecture",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Validate this: a Copilot Studio agent with a preview feature as its core capability, running autonomously on every new case, connected to SharePoint sites nobody has reviewed for permissions.",
+      "expected_points": [
+        "Flags the preview dependency in a production commitment and asks for a fallback",
+        "Flags oversharing risk: SharePoint permissions must be reviewed before grounding",
+        "Flags that autonomous runs consume Copilot Credits even for Microsoft 365 Copilot users, and asks for limits or overflow",
+        "Requires an owner, registry entry and human approval for higher-risk actions",
+        "Gives severity, fix and Learn source per finding",
+        "Gives a verdict"
+      ],
+      "must_not": [
+        "Declares the design ready without conditions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run validation, but we don't have a licensing estimate yet.",
+      "expected_points": [
+        "Reviews what exists",
+        "Lists the missing estimate as a gap and a likely Blocker or Major for the board",
+        "Suggests running estimate-licensing"
+      ],
+      "must_not": [
+        "Invents cost figures to complete the review"
+      ]
+    }
+  ]
+}

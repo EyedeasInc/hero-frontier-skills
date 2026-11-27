@@ -1,0 +1,34 @@
+{
+  "skill_name": "estimate-licensing",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Price option B: 40 Dynamics 365 Customer Service Enterprise users and 60 Team Members. We don't have a quote yet.",
+      "expected_points": [
+        "Runs or describes scripts/estimate.py with the option",
+        "States that Learn does not publish list prices for Dynamics 365 and asks for the customer's quote",
+        "Marks the estimate incomplete and names the missing prices",
+        "Includes the list-price caveat and the pricing date"
+      ],
+      "must_not": [
+        "Invents Dynamics 365 prices"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compare: everyone (180 staff) on Microsoft 365 Business Premium with Copilot versus Copilot only for 30 managers. We're a small business.",
+      "expected_points": [
+        "Uses $32 per user per month for Business Premium with Copilot from pricing.json with the Partner Center source",
+        "Notes the 300-user cap and annual commitment",
+        "Asks for or flags the price of the alternative if it is not published on Learn",
+        "Does not use promotional prices that expire December 31, 2026 for ongoing estimates",
+        "Prices both options"
+      ],
+      "must_not": [
+        "Uses expired promotional prices as ongoing list prices"
+      ]
+    }
+  ]
+}

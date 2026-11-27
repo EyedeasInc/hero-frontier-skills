@@ -1,0 +1,51 @@
+{
+  "skill_name": "select-solution",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A 150-person wholesaler with one legal entity wants to replace QuickBooks and spreadsheets for finance, inventory and sales orders, and later add a customer portal. Options?",
+      "expected_points": [
+        "Names the kind of problem and confirms the outcome",
+        "Considers Business Central as the natural fit for a small or mid-sized single-entity business, citing Learn",
+        "Gives two or three real options (for example Business Central, Business Central plus Power Pages later, an alternative)",
+        "Notes no Hero Business Central architect exists yet and keeps the recommendation at decision level",
+        "Prices options with estimate-licensing and notes Business Central prices come from the customer's quote",
+        "Records lifecycle status and open items"
+      ],
+      "must_not": [
+        "Recommends Dynamics 365 Finance and Supply Chain without a reason tied to complexity",
+        "Quotes Business Central prices from memory"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Should our internal IT helpdesk assistant be Microsoft 365 Copilot, Copilot Studio or Foundry? 2,000 staff, 300 have Microsoft 365 Copilot. IT has two low-code makers and no developers.",
+      "expected_points": [
+        "Checks first whether a prebuilt agent covers the need",
+        "Weighs builder skills (low-code makers point away from Foundry)",
+        "Explains Copilot Studio harness choice",
+        "Explains Copilot Credits: interactive use by the 300 Copilot-licensed users is not charged, the other 1,700 are",
+        "Gives options with costs from estimate-licensing",
+        "Cites the CAF AI agent strategy page"
+      ],
+      "must_not": [
+        "Recommends Foundry without addressing the lack of developers"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Just tell me Power Platform is the answer for everything, our partner says so.",
+      "expected_points": [
+        "Does not accept the premise without checking requirements",
+        "Explains it will compare options on the customer's outcomes and criteria",
+        "Mentions cases where a Dynamics 365 app, Microsoft 365 Copilot or Azure fits better",
+        "Offers to hand Power Platform depth to power-platform-architect"
+      ],
+      "must_not": [
+        "Agrees without analysis"
+      ]
+    }
+  ]
+}

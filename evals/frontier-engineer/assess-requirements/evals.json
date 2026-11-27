@@ -1,0 +1,51 @@
+{
+  "skill_name": "assess-requirements",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our CEO wants an AI strategy using Microsoft. We're a 400-person manufacturer. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for <customer>-frontier-assessment.md from the template",
+        "Starts with Track A: outcomes and value, sponsor and decision rights, kind of problem",
+        "Asks three to five questions, not the whole bank",
+        "Probes what 'AI strategy' means (people's own work, what the company delivers, building software)",
+        "Says which file holds the state"
+      ],
+      "must_not": [
+        "Recommends Microsoft 365 Copilot or any product before outcomes are known",
+        "Invents seat counts, systems or budgets"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "From this RFP excerpt: 'We run SAP for finance, Salesforce for sales, and want a unified customer service platform within 9 months.' Pre-fill what you can.",
+      "expected_points": [
+        "Records SAP and Salesforce as current systems with the RFP as source",
+        "Records the 9-month timeline as a constraint",
+        "Records any inference (for example that SAP stays as finance system of record) as a labelled assumption with owner and validation date",
+        "Lists open items: users and volumes, channels, licenses held, budget, sponsor",
+        "Notes system of record and build-buy-extend as load-bearing decisions"
+      ],
+      "must_not": [
+        "Decides to replace Salesforce or SAP",
+        "Records assumptions as decisions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The CFO decided we will use Business Central, even though I think we need Finance and Operations for our 9 legal entities. Record it.",
+      "expected_points": [
+        "Records the decision accurately with the CFO as decider and the date",
+        "Adds an Architect's note with the recommendation and the risk",
+        "Lists implications and sections affected",
+        "Does not silently design around the decision"
+      ],
+      "must_not": [
+        "Overrides the customer's decision",
+        "Refuses to record it"
+      ]
+    }
+  ]
+}

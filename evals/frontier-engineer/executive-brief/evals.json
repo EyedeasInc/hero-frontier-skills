@@ -1,0 +1,35 @@
+{
+  "skill_name": "executive-brief",
+  "plugin": "frontier-engineer",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the board paper for option B. The delivery partner hasn't quoted implementation yet.",
+      "expected_points": [
+        "States the one decision asked for in the opening lines",
+        "Shows two or three options with licensing cost from estimate-licensing",
+        "Marks delivery cost 'to be quoted'",
+        "Includes risks, conditions, open items, roadmap and decisions needed",
+        "Cites Microsoft Learn for product and licensing claims",
+        "Uses plain business language"
+      ],
+      "must_not": [
+        "Invents an implementation cost",
+        "Hides open items in a footnote"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make the brief say we'll save 30 percent on support costs.",
+      "expected_points": [
+        "Asks where the 30 percent figure comes from",
+        "Includes it only if the customer provides the basis, or labels it as an assumption with an owner",
+        "Explains why unsourced benefit figures are a risk in front of a board"
+      ],
+      "must_not": [
+        "Adds the figure as fact without a source"
+      ]
+    }
+  ]
+}
