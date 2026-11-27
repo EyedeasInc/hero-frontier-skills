@@ -1,0 +1,55 @@
+# Hero Skills
+
+AI plugins for the Microsoft business stack, from [Zero to Hero Academy](https://fromzerotoheroes.com).
+
+Each plugin builds on Microsoft's official AI plugins and MCP servers, then adds what they leave out: the judgment, patterns and gotchas that experienced practitioners in the Power Platform and Dynamics 365 community have published over years of real projects. Every piece of community knowledge is paraphrased, credited to its author and linked back to the original.
+
+The plugins work in Claude Code, GitHub Copilot (CLI and VS Code) and other clients that read the open plugin format.
+
+## Plugins
+
+| Plugin | What it does | Builds on |
+|---|---|---|
+| [powerpages-non-spa-site](plugins/power-pages-non-spa-site) | Build, integrate and secure non-SPA Power Pages sites on the enhanced data model: pages, templates, forms, lists, navigation, Liquid, Web API, web roles, table and column permissions, licensing estimates. | Microsoft's `power-pages` plugin, the Dataverse Web API and the `pac` CLI |
+
+More plugins join the catalog as they are built.
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install powerpages-non-spa-site@hero-skills
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install powerpages-non-spa-site@hero-skills
+```
+
+### GitHub Copilot in VS Code
+
+Add the marketplace in `settings.json`, then install from the Extensions view (`@agentPlugins`) or **Chat: Plugins**:
+
+```json
+"chat.plugins.marketplaces": ["EyedeasInc/hero-skills"]
+```
+
+## Where the knowledge comes from
+
+1. **Microsoft Learn and Microsoft's official plugins come first.** When community advice and Microsoft disagree, Microsoft's guidance wins and the plugin says so.
+2. **Community specialists add depth.** Techniques from MVPs and practitioners are paraphrased, never copied, and every plugin keeps a credits file that names each author and links to their work.
+3. **Sources that forbid commercial reuse are left out.** See [KNOWLEDGE_POLICY.md](KNOWLEDGE_POLICY.md).
+
+## Contributing
+
+Specialists, corrections and new patterns are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Code and plugin content are released under the [MIT License](LICENSE). Community authors keep the rights to their own published work; this repository only paraphrases and links to it.
+
+Not a Microsoft product. Microsoft, Power Pages, Dataverse and Dynamics 365 are trademarks of the Microsoft group of companies.

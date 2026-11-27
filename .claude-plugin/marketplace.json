@@ -1,0 +1,19 @@
+{
+  "name": "hero-skills",
+  "owner": {
+    "name": "Eyedeas Inc",
+    "url": "https://github.com/EyedeasInc"
+  },
+  "metadata": {
+    "description": "Community AI plugins for the Microsoft business stack from Zero to Hero Academy, built on Microsoft's official plugins plus community specialist knowledge.",
+    "pluginRoot": "."
+  },
+  "plugins": [
+    {
+      "name": "powerpages-non-spa-site",
+      "source": "./plugins/power-pages-non-spa-site",
+      "description": "Build, integrate, and secure non-SPA Power Pages sites (enhanced data model, mspp_*) through the Dataverse Web API and the pac CLI. Companion to Microsoft's power-pages plugin.",
+      "category": "development"
+    }
+  ]
+}

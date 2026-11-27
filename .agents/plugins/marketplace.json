@@ -1,0 +1,17 @@
+{
+  "name": "hero-skills",
+  "plugins": [
+    {
+      "name": "powerpages-non-spa-site",
+      "source": {
+        "source": "local",
+        "path": "./plugins/power-pages-non-spa-site"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

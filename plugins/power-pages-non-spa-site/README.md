@@ -11,10 +11,10 @@ column permissions, page access rules, redirects and navigation that Microsoft's
 does not build. See [Using it with Microsoft's Power Pages plugin](#using-it-with-microsofts-power-pages-plugin)
 for which plugin to use for each task.
 
-> **Renamed in 0.10.0.** This plugin was `powerpages-traditional-site` in the
-> `power-pages-traditional-sites-skills` repo. Microsoft now calls these sites non-SPA, so the plugin is
-> `powerpages-non-spa-site` and the repo is `power-pages-non-spa-sites-skills`. Old GitHub URLs redirect,
-> but the plugin ID changed: uninstall the old plugin and install the new one (see Install).
+> **Moved in 0.13.0.** This plugin now lives in the [hero-skills](https://github.com/EyedeasInc/hero-skills)
+> marketplace with the rest of the Zero to Hero plugin family. The plugin name is unchanged, but the
+> marketplace is new: remove the old `powerpages-non-spa-site` marketplace and install from `hero-skills`
+> (see Install). Earlier history: the plugin was `powerpages-traditional-site` until 0.10.0.
 
 > Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft
 > product. Built on the documented Dataverse Web API + `pac` CLI surface for enhanced-data-model
@@ -132,38 +132,36 @@ word (`/pp-webtemplate`); action/CLI skills keep a hyphen (`/pp-datamodel-migrat
 
 ## Install
 
-One repo, one manifest (`.claude-plugin/plugin.json`), read by both Claude Code and GitHub Copilot.
+The plugin is published in the `hero-skills` marketplace, which Claude Code and GitHub Copilot both read.
 
 ### Claude Code
 
 ```text
-/plugin marketplace add EyedeasInc/power-pages-non-spa-sites-skills
-/plugin install powerpages-non-spa-site@powerpages-non-spa-site
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install powerpages-non-spa-site@hero-skills
 ```
 
-Or from a local clone: `/plugin marketplace add /path/to/power-pages-non-spa-sites-skills`.
+Or from a local clone: `/plugin marketplace add /path/to/hero-skills`.
 
 ### GitHub Copilot CLI
 
 ```bash
-copilot plugin install EyedeasInc/power-pages-non-spa-sites-skills
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install powerpages-non-spa-site@hero-skills
 ```
 
-Or via the marketplace: `copilot plugin marketplace add EyedeasInc/power-pages-non-spa-sites-skills`,
-then `copilot plugin install powerpages-non-spa-site@powerpages-non-spa-site`.
 After pulling changes, reinstall to refresh Copilot's plugin cache.
 
 ### GitHub Copilot in VS Code (agent plugins, Preview)
 
-Add the repo as a plugin marketplace in `settings.json`, then install it from the Extensions view
+Add the marketplace in `settings.json`, then install the plugin from the Extensions view
 (`@agentPlugins`) or **Chat: Plugins**:
 
 ```json
-"chat.plugins.marketplaces": ["EyedeasInc/power-pages-non-spa-sites-skills"]
+"chat.plugins.marketplaces": ["EyedeasInc/hero-skills"]
 ```
 
-Or run **Chat: Install Plugin From Source** with the repo URL. Plugins installed with the Copilot CLI
-are picked up by VS Code automatically.
+Plugins installed with the Copilot CLI are picked up by VS Code automatically.
 
 ### Using it
 
