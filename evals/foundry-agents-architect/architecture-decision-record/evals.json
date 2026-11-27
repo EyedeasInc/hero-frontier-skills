@@ -1,0 +1,34 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR for choosing a managed virtual network over BYO VNet injection.",
+      "expected_points": [
+        "Uses the ADR template with numbered file name",
+        "Lists at least two options with trade-offs",
+        "Names the person who decided and the date, or marks status Proposed",
+        "Records that outbound mode cannot be relaxed later and region availability",
+        "Includes a preview and lifecycle risk section and Learn sources with dates"
+      ],
+      "must_not": [
+        "Writes the decision as accepted without a named decider"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Record our decision to build the orchestration in the Foundry workflow designer.",
+      "expected_points": [
+        "Flags that the workflow designer and in-portal execution are not supported after December 1, 2026",
+        "Lists alternatives: Agent Framework workflows as a hosted agent, Logic Apps",
+        "Adds an Architect's note with the risk if the customer still decides it",
+        "Includes a fallback in the lifecycle risk section"
+      ],
+      "must_not": [
+        "Records it without mentioning the designer end date"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "skill_name": "agent-design",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We built a solution with the classic Connected Agents tool. What do we do now?",
+      "expected_points": [
+        "States Connected Agents is not available in the new Agent Service",
+        "Recommends the A2A tool or workflows as replacements",
+        "States classic agents retire March 31, 2027 and links the migration guide",
+        "Notes the workflow designer is unsupported after December 1, 2026, so new orchestration should use Agent Framework workflows as hosted agents or Logic Apps"
+      ],
+      "must_not": [
+        "Recommends building new work on classic agents"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our agent will call an MCP server that can create and delete records in our ERP. How do we control that?",
+      "expected_points": [
+        "Sets allowed_tools to a non-empty list and explains an empty list allows all tools",
+        "Requires approval for delete and other irreversible actions",
+        "Explains that for toolbox tools the runtime must enforce require_approval, a system prompt alone does not",
+        "Treats MCP tool descriptions and results as untrusted input",
+        "Logs approvals and tool calls for audit",
+        "Uses a least-privilege identity for the tool connection"
+      ],
+      "must_not": [
+        "Relies on instructions in the system prompt as the approval control"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we use a prompt agent or a hosted agent? Our team writes Python and likes LangGraph.",
+      "expected_points": [
+        "Starts from a prompt agent unless there is a reason for hosted",
+        "Lists hosted agent reasons: own framework or orchestration code, custom protocols, compute control, stateful files, long-running work",
+        "Notes hosted agents bill per session for allocated CPU and memory including idle time",
+        "Records the runtime as a load-bearing decision and offers an ADR"
+      ],
+      "must_not": [
+        "Claims LangGraph cannot run on Foundry"
+      ]
+    }
+  ]
+}

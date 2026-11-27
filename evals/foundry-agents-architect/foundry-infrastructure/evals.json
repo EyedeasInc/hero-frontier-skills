@@ -1,0 +1,49 @@
+{
+  "skill_name": "foundry-infrastructure",
+  "plugin": "foundry-agents-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We added a private endpoint to our Foundry resource. Are our agents now fully private?",
+      "expected_points": [
+        "Explains a private endpoint secures inbound only",
+        "Explains agent egress needs BYO VNet injection or a managed virtual network",
+        "Notes VNet injection is chosen when the resource is created and needs a delegated subnet of /27 or larger",
+        "Mentions standard setup needs your own Storage, Foundry IQ and Cosmos DB with their own private endpoints and linked DNS zones",
+        "Cites the networking options page"
+      ],
+      "must_not": [
+        "Says the private endpoint isolates agent egress"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which roles should our developers, the web app that calls the agent, and our CI pipeline have?",
+      "expected_points": [
+        "Developers: Foundry User at project or resource scope",
+        "Web app that only calls agents: Foundry Agent Consumer, at project or agent scope via Azure CLI",
+        "Project managed identity: Foundry User on the resource",
+        "CI identity for hosted agent code deployment: Foundry User plus Contributor on the project",
+        "Notes the roles were renamed from Azure AI User and similar, IDs unchanged, and advises using role GUIDs in scripts",
+        "Advises against Cognitive Services roles and Azure AI Developer for Foundry projects"
+      ],
+      "must_not": [
+        "Recommends API keys for the web app"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our IP address space overlaps with everything and the network team cannot give us ranges. We still need isolated agents.",
+      "expected_points": [
+        "Recommends a managed virtual network",
+        "Explains outbound modes and that they cannot be relaxed after being set",
+        "Notes region availability must be checked",
+        "Mentions the Foundry managed identity needs rights to approve managed private endpoints"
+      ],
+      "must_not": [
+        "Recommends BYO VNet injection as the only option"
+      ]
+    }
+  ]
+}
