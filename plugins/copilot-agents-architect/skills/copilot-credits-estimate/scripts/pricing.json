@@ -1,0 +1,80 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices and Copilot Credit rates from Microsoft Learn on checkedOn. They exclude enterprise agreements, education, nonprofit, government and negotiated discounts. A null price means Learn does not state one: ask for the customer's quote and pass it with --price.",
+  "items": {
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "copilot_credit_prepurchase": {
+      "label": "Copilot Credit prepurchase plan (Copilot Credit Commit Units, one year)",
+      "price": null,
+      "unit": "plan/year",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "m365_copilot": {
+      "label": "Microsoft 365 Copilot (per user add-on)",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    },
+    "m365_business_standard_with_copilot": {
+      "label": "Microsoft 365 Business Standard with Copilot (up to 300 users, annual)",
+      "price": 23.5,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-july"
+    },
+    "m365_business_premium_with_copilot": {
+      "label": "Microsoft 365 Business Premium with Copilot (up to 300 users, annual)",
+      "price": 32,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-july"
+    },
+    "windows365_agents_payg": {
+      "label": "Windows 365 for Agents Cloud PC, pay-as-you-go (US)",
+      "price": 0.4,
+      "unit": "Cloud PC hour",
+      "source": "https://learn.microsoft.com/windows-365/agents/pricing-paygo-always-available"
+    },
+    "windows365_agents_always_available": {
+      "label": "Windows 365 for Agents always-available Cloud PC (US)",
+      "price": 5,
+      "unit": "Cloud PC/month",
+      "source": "https://learn.microsoft.com/windows-365/agents/pricing-paygo-always-available"
+    }
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13,
+    "text_basic_per_10_responses": 1,
+    "text_standard_per_10_responses": 15,
+    "premium_reasoning_per_1000_tokens": 10,
+    "content_processing_per_page": 8,
+    "voice_classic_per_minute": 10,
+    "voice_genai_per_minute": 35,
+    "voice_premium_per_minute": 75
+  },
+  "computer_use_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/computer-use#licensing",
+    "standard_step": 5,
+    "premium_step": 15
+  },
+  "enforcement": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
+    "tenant_overage_enforcement_percent": 125
+  }
+}
