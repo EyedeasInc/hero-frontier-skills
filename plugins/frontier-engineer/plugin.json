@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "frontier-engineer",
+  "version": "0.1.0",
+  "description": "AI and Frontier Transformation Engineer for executive teams: a structured requirements interview with a decision log that refuses to invent answers, a map of what the customer already licenses and where data lives, solution selection across Microsoft 365 and Copilot, Dynamics 365 (including Business Central), Power Platform, Azure, Microsoft Foundry, Fabric and GitHub, licensing estimates from Microsoft list prices, architecture validation against governance, security and limits, and a board-ready executive brief with options, costs, risks and citations. Hands depth to the Hero product architects and build work to Microsoft's official plugins and MCP servers.",
+  "author": {
+    "name": "Victor Dantas",
+    "url": "https://github.com/EyedeasInc"
+  },
+  "homepage": "https://github.com/EyedeasInc/hero-skills/tree/main/plugins/frontier-engineer",
+  "repository": "https://github.com/EyedeasInc/hero-skills",
+  "license": "MIT",
+  "keywords": [
+    "frontier transformation",
+    "solution architecture",
+    "executive brief",
+    "requirements",
+    "microsoft 365 copilot",
+    "dynamics 365",
+    "business central",
+    "power platform",
+    "azure",
+    "microsoft foundry",
+    "fabric",
+    "copilot studio",
+    "licensing",
+    "work iq",
+    "agent 365",
+    "decision log"
+  ]
+}

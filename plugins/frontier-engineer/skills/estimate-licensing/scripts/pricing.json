@@ -1,0 +1,226 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices from Microsoft Learn on checkedOn. Prices shared with the power-platform-architect plugin must stay identical (the validator checks). A null price means Learn does not publish one: pass the customer's quote with --price sku=value. Lines without a price are excluded from totals and flagged.",
+  "items": {
+    "power_apps_premium": {
+      "label": "Power Apps Premium",
+      "price": 20,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_apps_premium_volume": {
+      "label": "Power Apps Premium (2,000+ new user licenses)",
+      "price": 12,
+      "unit": "user/month",
+      "condition": "Only with 2,000 or more new user licenses",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-apps"
+    },
+    "power_apps_per_app": {
+      "label": "Power Apps per app",
+      "price": 5,
+      "unit": "user/app/month",
+      "availability": "End of sale to new customers from January 2, 2026 through some channels. Confirm the customer can still buy it.",
+      "source": "https://learn.microsoft.com/power-platform/admin/pricing-billing-skus"
+    },
+    "power_apps_payg": {
+      "label": "Power Apps pay-as-you-go",
+      "price": 10,
+      "unit": "active user/app/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_automate_premium": {
+      "label": "Power Automate Premium",
+      "price": 15,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "power_automate_process": {
+      "label": "Power Automate Process",
+      "price": 150,
+      "unit": "bot or flow/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "power_automate_hosted_process": {
+      "label": "Power Automate Hosted Process",
+      "price": 215,
+      "unit": "bot/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    },
+    "dataverse_database_payg": {
+      "label": "Dataverse database, pay-as-you-go above 1 GB per environment",
+      "price": 48,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "dataverse_file_payg": {
+      "label": "Dataverse file, pay-as-you-go above 1 GB per environment",
+      "price": 2.4,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "dataverse_log_payg": {
+      "label": "Dataverse log, pay-as-you-go",
+      "price": 12,
+      "unit": "GB/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_pages_payg_authenticated": {
+      "label": "Power Pages pay-as-you-go, authenticated",
+      "price": 4,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_pages_payg_anonymous": {
+      "label": "Power Pages pay-as-you-go, anonymous",
+      "price": 0.3,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "m365_business_standard_with_copilot": {
+      "label": "Microsoft 365 Business Standard with Copilot",
+      "price": 23.5,
+      "unit": "user/month",
+      "condition": "Annual subscription, annual billing, up to 300 users",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-july"
+    },
+    "m365_business_premium_with_copilot": {
+      "label": "Microsoft 365 Business Premium with Copilot",
+      "price": 32,
+      "unit": "user/month",
+      "condition": "Annual subscription, annual billing, up to 300 users",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-july"
+    },
+    "m365_copilot": {
+      "label": "Microsoft 365 Copilot (enterprise add-on)",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    },
+    "m365_e3": {
+      "label": "Microsoft 365 E3",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/compare-copilot-e3-e5-e7"
+    },
+    "m365_e5": {
+      "label": "Microsoft 365 E5",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/copilot/plan/compare-copilot-e3-e5-e7"
+    },
+    "power_bi_pro": {
+      "label": "Power BI Pro",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/fabric/enterprise/licenses"
+    },
+    "power_bi_ppu": {
+      "label": "Power BI Premium Per User",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/fabric/enterprise/licenses"
+    },
+    "fabric_capacity": {
+      "label": "Fabric capacity (F SKU)",
+      "price": null,
+      "unit": "capacity/month",
+      "source": "https://learn.microsoft.com/fabric/enterprise/licenses"
+    },
+    "d365_sales_enterprise": {
+      "label": "Dynamics 365 Sales Enterprise",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_customer_service_enterprise": {
+      "label": "Dynamics 365 Customer Service Enterprise",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_field_service": {
+      "label": "Dynamics 365 Field Service",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_finance": {
+      "label": "Dynamics 365 Finance",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_supply_chain": {
+      "label": "Dynamics 365 Supply Chain Management",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_project_operations": {
+      "label": "Dynamics 365 Project Operations",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_human_resources": {
+      "label": "Dynamics 365 Human Resources",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "d365_team_members": {
+      "label": "Dynamics 365 Team Members",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://go.microsoft.com/fwlink/?LinkId=866544"
+    },
+    "business_central_essentials": {
+      "label": "Business Central Essentials",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+    },
+    "business_central_premium": {
+      "label": "Business Central Premium",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+    },
+    "business_central_team_member": {
+      "label": "Business Central Team Member",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/deployment/licensing"
+    },
+    "azure_consumption": {
+      "label": "Azure consumption (estimate with the Azure pricing calculator or azure-cost plugin)",
+      "price": null,
+      "unit": "month",
+      "source": "https://learn.microsoft.com/azure/cost-management-billing/"
+    }
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13,
+    "premium_reasoning_per_1000_tokens": 10,
+    "content_processing_per_page": 8
+  }
+}

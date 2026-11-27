@@ -1,0 +1,63 @@
+# Frontier engineer
+
+AI skills for the AI or Frontier Transformation Engineer: the person who sits with an executive team, works out what they actually need, and recommends the right mix of Microsoft technology they already own or are weighing. Microsoft 365 and Copilot, Dynamics 365 including Business Central, Power Platform, Copilot Studio, Azure, Microsoft Foundry, Fabric and GitHub, compared on outcomes, cost and risk, with every claim traced to Microsoft Learn.
+
+> Community-authored, led by [Zero to Hero](https://fromzerotoheroes.com). Not a Microsoft product. Community sources are paraphrased and credited in [references/community-credits.md](references/community-credits.md).
+
+## What makes it different
+
+- **It refuses to invent answers.** The requirements interview keeps a decision log; gaps stay open, with owners, until someone who knows closes them.
+- **It never invents prices.** List prices come from Microsoft Learn with the date checked. For products whose list price Learn does not publish (most enterprise suites), it uses the customer's quote and labels the estimate incomplete until it has one.
+- **It prices every option.** The board sees two or three real options, each with cost, time to value, risk and what it reuses from the current estate.
+- **It knows when to hand over.** Power Platform depth goes to `power-platform-architect`, data and reporting to `fabric-powerbi-architect`, and hands-on work to Microsoft's official plugins and MCP servers.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `/assess-requirements` | Multi-session executive interview across outcomes, estate, capabilities, constraints and decision criteria, with a decision log that never fills gaps with guesses. |
+| `/map-current-estate` | What the customer already licenses, what is unused, where data and systems live, built only from exports and answers. |
+| `/select-solution` | Two or three options across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, from decision trees grounded in Learn. |
+| `/estimate-licensing` | Licensing per option from Learn list prices and the customer's quotes, including Copilot Credits for agents. |
+| `/validate-architecture` | Governance, security, AI, limits, lifecycle, integration, operations and licensing checks with Learn sources. |
+| `/executive-brief` | A board-ready recommendation: the decision asked for, options, costs, risks, roadmap and citations. |
+
+Agents: `independent-reviewer` (read-only second opinion before the board) and `estate-analyst` (parses admin center exports into the estate map).
+
+## Builds on
+
+Listed with tested versions in [upstream.json](upstream.json): Microsoft's `azure-skills`, `work-iq`, `agent365-skills`, `skills-for-fabric`, `power-cat-skills` and `Dataverse-skills` plugins; the Microsoft Learn, Work IQ, Dynamics 365 (Sales, CX Service, ERP, Business Central, AL), Fabric, Power BI Authoring, Fabric IQ, Foundry and Azure MCP servers; and the Hero `power-platform-architect` and `fabric-powerbi-architect` plugins.
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add EyedeasInc/hero-skills
+/plugin install frontier-engineer@hero-skills
+```
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add EyedeasInc/hero-skills
+copilot plugin install frontier-engineer@hero-skills
+```
+
+## Try it
+
+- "We are a 180-person distributor on an old ERP and spreadsheets. Leadership wants an AI plan. Start the assessment."
+- "Here are our Microsoft 365 and Power Platform admin center exports. Map what we already own and what we are not using."
+- "Business Central or Dynamics 365 Finance for three legal entities in two countries?"
+- "Should our customer service assistant be built in Copilot Studio, Microsoft Foundry, or Agent Builder in Microsoft 365 Copilot?"
+- "Price options A, B and C. Our partner quoted Dynamics 365 Customer Service at a discount; use their figure."
+- "Validate the recommendation before the steering committee."
+- "Write the board paper for option B."
+
+## Evals
+
+Graded test prompts for every skill are in [`evals/frontier-engineer/`](../../evals/frontier-engineer).
+
+## License
+
+MIT. Community authors keep the rights to their own published work; this plugin only paraphrases and links to it.

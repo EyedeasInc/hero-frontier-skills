@@ -1,0 +1,184 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins and MCP servers this plugin relies on for grounding and hands-on work, plus the Hero product architects it hands depth to. testedVersion is read from each plugin manifest or npm on checkedOn; hosted MCP services have no version (null). Re-run the evals before raising a version.",
+  "plugins": [
+    {
+      "name": "azure",
+      "source": "microsoft/azure-skills",
+      "path": ".",
+      "testedVersion": "1.2.133",
+      "license": "MIT",
+      "usedFor": "Azure preparation, deployment, compliance, reliability and the Microsoft Foundry skill"
+    },
+    {
+      "name": "azure-cost",
+      "source": "microsoft/azure-skills",
+      "path": ".github/plugins/azure-cost",
+      "testedVersion": "1.0.25",
+      "license": "MIT",
+      "usedFor": "Azure cost estimation and analysis"
+    },
+    {
+      "name": "foundry-iq-skills",
+      "source": "microsoft/azure-skills",
+      "path": ".github/plugins/foundry-iq-skills",
+      "testedVersion": "0.3.2",
+      "license": "MIT",
+      "usedFor": "Foundry IQ knowledge grounding"
+    },
+    {
+      "name": "workiq",
+      "source": "microsoft/work-iq",
+      "path": "plugins/workiq",
+      "testedVersion": "3.0.0",
+      "license": "See repository",
+      "usedFor": "Work IQ: permission-aware Microsoft 365 work context for agents"
+    },
+    {
+      "name": "microsoft-365-agents-toolkit",
+      "source": "microsoft/work-iq",
+      "path": "plugins/microsoft-365-agents-toolkit",
+      "testedVersion": "1.4.0",
+      "license": "See repository",
+      "usedFor": "Declarative agents and Teams apps for Microsoft 365 Copilot"
+    },
+    {
+      "name": "agent365",
+      "source": "microsoft/agent365-skills",
+      "path": "plugins/agent365",
+      "testedVersion": "1.1.0",
+      "license": "MIT",
+      "usedFor": "Agent 365 setup, observability and Purview DLP integration for agents"
+    },
+    {
+      "name": "fabric-skills",
+      "source": "microsoft/skills-for-fabric",
+      "path": "plugins/fabric-skills",
+      "testedVersion": "0.3.23",
+      "license": "MIT",
+      "usedFor": "Fabric workloads, including end to end cost estimation and medallion architecture"
+    },
+    {
+      "name": "powercat-architecture-advisor",
+      "source": "microsoft/power-cat-skills",
+      "path": "plugins/powercat-architecture-advisor",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power CAT style Power Platform architecture review"
+    },
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Dataverse and Dynamics 365 finance and operations (erp-sql, erp-xpp) hands-on work"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Power Platform depth: components, licensing, environments, ALM, governance"
+    },
+    {
+      "name": "fabric-powerbi-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/fabric-powerbi-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Fabric and Power BI depth: capacity and licensing, Link to Fabric, model and report standards"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding every product, limit and licensing statement in current Microsoft Learn pages"
+    },
+    {
+      "name": "work-iq-mcp",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
+      "testedVersion": null,
+      "usedFor": "Organizational context when the customer allows it (usage-based billing)"
+    },
+    {
+      "name": "dynamics-365-sales-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/sales/connect-agents-to-model-context-protocol",
+      "testedVersion": null,
+      "usedFor": "Reading Sales data and capabilities in a customer environment"
+    },
+    {
+      "name": "dynamics-365-cx-service-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/connect-agent-model-context-protocol",
+      "testedVersion": null,
+      "usedFor": "Customer Service data and tools (more than 90 tools)"
+    },
+    {
+      "name": "dynamics-365-erp-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "testedVersion": null,
+      "usedFor": "Finance and operations apps data and business logic"
+    },
+    {
+      "name": "business-central-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/ai/configure-mcp-server",
+      "testedVersion": null,
+      "usedFor": "Business Central APIs as agent tools"
+    },
+    {
+      "name": "al-mcp",
+      "source": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/al-agent-tools/al-mcp-server",
+      "testedVersion": "AL Language extension 17.0",
+      "usedFor": "Business Central AL build, publish and symbol search"
+    },
+    {
+      "name": "fabric-core-mcp",
+      "source": "https://learn.microsoft.com/rest/api/fabric/articles/mcp-servers/fabric-mcp-servers-list",
+      "testedVersion": null,
+      "usedFor": "Fabric workspaces, items and permissions"
+    },
+    {
+      "name": "powerbi-authoring-mcp",
+      "source": "npm:@microsoft/powerbi-modeling-mcp",
+      "testedVersion": "1.0.1",
+      "usedFor": "Semantic model authoring (local); hosted endpoint in preview"
+    },
+    {
+      "name": "fabric-iq-mcp",
+      "source": "https://learn.microsoft.com/fabric/iq/connectors/fabric-iq-mcp",
+      "testedVersion": null,
+      "usedFor": "Read-only questions over governed Power BI data"
+    },
+    {
+      "name": "foundry-mcp",
+      "source": "https://learn.microsoft.com/azure/foundry/mcp/get-started",
+      "testedVersion": null,
+      "usedFor": "Microsoft Foundry models, agents and projects (preview)"
+    },
+    {
+      "name": "azure-mcp",
+      "source": "npm:@azure/mcp",
+      "testedVersion": "4.0.0-beta.10",
+      "usedFor": "Azure resource discovery used by the azure-skills plugins"
+    }
+  ],
+  "inspiredBy": [
+    {
+      "name": "d365-solution-blueprint (skill)",
+      "source": "github/awesome-copilot",
+      "path": "skills/d365-solution-blueprint",
+      "author": "Mamdouh Ibrahim",
+      "license": "MIT"
+    },
+    {
+      "name": "Microsoft AI Decision Framework",
+      "source": "microsoft/Microsoft-AI-Decision-Framework",
+      "path": "docs",
+      "author": "Microsoft",
+      "license": "MIT"
+    }
+  ]
+}
