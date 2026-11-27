@@ -52,7 +52,103 @@ for (const entry of claude?.plugins ?? []) {
   }
 }
 
-// 4. No real environment URLs committed.
+// 4. Plugins that declare an official base (upstream.json) follow the full layout:
+//    three manifest copies that agree, a parseable upstream.json, a credits file,
+//    graded evals for every skill, and no em or en dashes in their text.
+const manifestKeys = ['name', 'version', 'description'];
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const dashPattern = /[–—]/;
+const pricingFiles = new Map();
+const textFiles = (d) => readdirSync(d).flatMap((f) => {
+  const p = join(d, f);
+  if (['.git', 'node_modules', '__pycache__'].includes(f)) return [];
+  return statSync(p).isDirectory() ? textFiles(p) : [p];
+}).filter((p) => /\.(md|json|py|mjs|js|yml|yaml|txt)$/.test(p));
+
+for (const entry of claude?.plugins ?? []) {
+  const dir = join(root, entry.source);
+  const upstreamPath = join(dir, 'upstream.json');
+  const claudeManifestPath = join(dir, '.claude-plugin', 'plugin.json');
+  if (!existsSync(claudeManifestPath)) continue;
+  const base = JSON.parse(readFileSync(claudeManifestPath, 'utf8'));
+
+  // Manifest copies that exist must agree; plugins with upstream.json must have all three.
+  for (const copy of ['.plugin/plugin.json', 'plugin.json'].map((p) => join(dir, p))) {
+    if (!existsSync(copy)) {
+      if (existsSync(upstreamPath)) fail(`${entry.name}: missing ${relative(root, copy)}`);
+      continue;
+    }
+    const other = readJson(relative(root, copy));
+    if (!other) continue;
+    for (const k of manifestKeys) {
+      if (other[k] !== base[k]) fail(`${entry.name}: ${relative(root, copy)} ${k} differs from .claude-plugin/plugin.json`);
+    }
+  }
+  if (!existsSync(upstreamPath)) continue;
+
+  const upstream = readJson(relative(root, upstreamPath));
+  if (upstream) {
+    if (!isoDate.test(upstream.checkedOn ?? '')) fail(`${entry.name}: upstream.json checkedOn must be YYYY-MM-DD`);
+    const deps = [...(upstream.plugins ?? []), ...(upstream.mcpServers ?? [])];
+    if (deps.length === 0) fail(`${entry.name}: upstream.json lists no plugins or mcpServers`);
+    for (const d of deps) {
+      if (!d.name || !d.source) fail(`${entry.name}: upstream.json entry needs name and source (${JSON.stringify(d).slice(0, 80)})`);
+      if (!('testedVersion' in d)) fail(`${entry.name}: upstream.json entry "${d.name}" needs testedVersion (null for a hosted service)`);
+    }
+  }
+  for (const f of ['AGENTS.md', 'README.md', 'references/community-credits.md']) {
+    if (!existsSync(join(dir, f))) fail(`${entry.name}: missing ${f}`);
+  }
+
+  // Evals: every skill has evals/<plugin>/<skill>/evals.json with graded cases.
+  const skillsDir = join(dir, 'skills');
+  const skills = existsSync(skillsDir) ? readdirSync(skillsDir).filter((s) => statSync(join(skillsDir, s)).isDirectory()) : [];
+  for (const skill of skills) {
+    const evalRel = join('evals', entry.name, skill, 'evals.json');
+    if (!existsSync(join(root, evalRel))) { fail(`${entry.name}/${skill}: missing ${evalRel}`); continue; }
+    const ev = readJson(evalRel);
+    if (!ev) continue;
+    if (ev.skill_name !== skill) fail(`${evalRel}: skill_name is "${ev.skill_name}"`);
+    if (!Array.isArray(ev.evals) || ev.evals.length < 2) fail(`${evalRel}: needs at least two evals`);
+    for (const c of ev.evals ?? []) {
+      if (!c.prompt || !Array.isArray(c.expected_points) || c.expected_points.length === 0) {
+        fail(`${evalRel}: eval ${c.id ?? '?'} needs a prompt and expected_points`);
+      }
+    }
+  }
+  const evalRoot = join(root, 'evals', entry.name);
+  if (existsSync(evalRoot)) {
+    for (const s of readdirSync(evalRoot)) {
+      if (statSync(join(evalRoot, s)).isDirectory() && !skills.includes(s)) fail(`evals/${entry.name}/${s}: no matching skill`);
+    }
+  }
+
+  // Style: no em or en dashes in the plugin or its evals. Collect pricing files.
+  for (const file of [...textFiles(dir), ...(existsSync(evalRoot) ? textFiles(evalRoot) : [])]) {
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (dashPattern.test(line)) fail(`${relative(root, file)}:${i + 1}: em or en dash; use a comma, colon or parentheses`);
+    });
+    if (file.endsWith('pricing.json')) {
+      const pricing = readJson(relative(root, file));
+      if (pricing) pricingFiles.set(relative(root, file), pricing);
+    }
+  }
+}
+
+// 5. A price that appears in more than one pricing.json must be identical everywhere.
+const seenPrices = new Map();
+for (const [file, pricing] of pricingFiles) {
+  if (!isoDate.test(pricing.checkedOn ?? '')) fail(`${file}: checkedOn must be YYYY-MM-DD`);
+  for (const [sku, item] of Object.entries(pricing.items ?? {})) {
+    if (!item.source) fail(`${file}: ${sku} has no source URL`);
+    const key = JSON.stringify([item.price, item.unit]);
+    const prior = seenPrices.get(sku);
+    if (prior && prior.key !== key) fail(`${file}: price for ${sku} differs from ${prior.file}`);
+    if (!prior) seenPrices.set(sku, { key, file });
+  }
+}
+
+// 6. No real environment URLs committed.
 const allowedHosts = new Set(['contoso', 'org', 'yourorg', 'myorg', 'example', 'fabrikam', 'make']);
 const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);

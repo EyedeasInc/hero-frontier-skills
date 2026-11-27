@@ -27,17 +27,22 @@ hero-skills/
 ├── .claude-plugin/marketplace.json   # Claude Code and Copilot catalog
 ├── .agents/plugins/marketplace.json  # Codex catalog
 ├── plugins/<plugin>/
-│   ├── .claude-plugin/plugin.json
+│   ├── .claude-plugin/plugin.json    # Claude Code
+│   ├── .plugin/plugin.json           # Open Plugins (VS Code, Cursor)
+│   ├── plugin.json                   # Copilot CLI
+│   ├── upstream.json                 # official Microsoft plugins and MCP servers it builds on
+│   ├── AGENTS.md  README.md
 │   ├── skills/<skill>/SKILL.md       # plus references/, scripts/, assets/ as needed
-│   ├── agents/  hooks/  references/
-│   └── README.md
+│   └── agents/  hooks/  references/  # references/community-credits.md is required
+├── evals/<plugin>/<skill>/evals.json # graded test prompts for every skill
 ├── knowledge/                        # shared community knowledge used by several plugins
 └── scripts/validate.mjs
 ```
 
 ## Adding a new plugin
 
-1. Create `plugins/<plugin>/` with `.claude-plugin/plugin.json` and at least one skill.
+1. Create `plugins/<plugin>/` with the three manifest copies (`.claude-plugin/plugin.json`, `.plugin/plugin.json`, `plugin.json`) kept identical in name, version and description, an `upstream.json` that lists the official Microsoft plugins and MCP servers it was tested against, `AGENTS.md`, `README.md`, `references/community-credits.md` and at least one skill.
+1. Add `evals/<plugin>/<skill>/evals.json` for every skill: at least two realistic prompts, each with the points a good answer must contain (`expected_points`) and, where useful, what it must not do (`must_not`).
 2. Add the plugin to all three catalogs: `marketplace.json`, `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`.
 3. Add a row to the plugin table in `README.md` and an owner line in `CODEOWNERS`.
 4. Run `node scripts/validate.mjs`.
