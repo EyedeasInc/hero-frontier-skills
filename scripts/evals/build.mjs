@@ -78,7 +78,7 @@ export function build(opts) {
   const evalRoot = join(root, 'evals');
   const outBase = opts.check ? mkdtempSync(join(tmpdir(), 'hero-evals-')) : null;
   const summary = [];
-  const plugins = readdirSync(evalRoot).filter((p) => statSync(join(evalRoot, p)).isDirectory())
+  const plugins = readdirSync(evalRoot).filter((p) => statSync(join(evalRoot, p)).isDirectory() && !['reports', 'artifacts', 'results'].includes(p))
     .filter((p) => existsSync(join(root, 'plugins', p)) || existsSync(join(evalRoot, p)))
     .filter((p) => opts.plugins.length === 0 || opts.plugins.includes(p));
 
