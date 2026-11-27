@@ -1,0 +1,84 @@
+{
+  "checkedOn": "2026-11-27",
+  "note": "Official Microsoft plugins and MCP servers this plugin hands build work to or grounds its answers in. testedVersion is the version read from each plugin's .claude-plugin/plugin.json on checkedOn; null for a hosted service. When a newer version ships, re-run the evals before raising it.",
+  "plugins": [
+    {
+      "name": "dataverse",
+      "source": "microsoft/Dataverse-skills",
+      "path": ".github/plugins/dataverse",
+      "testedVersion": "1.19.0",
+      "license": "MIT",
+      "usedFor": "Connecting to the Customer Service environment, solutions and publishers, custom columns on case and related tables, security roles, queries"
+    },
+    {
+      "name": "model-apps",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/model-apps",
+      "testedVersion": "2.28.0",
+      "license": "MIT",
+      "usedFor": "Custom model-driven apps and generative pages beside Copilot Service workspace, and the custom Power Apps build path when Customer Service is not the fit"
+    },
+    {
+      "name": "power-automate",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-automate",
+      "testedVersion": "3.2.10",
+      "license": "MIT",
+      "usedFor": "SLA action flows, record creation and update flows, integration flows"
+    },
+    {
+      "name": "power-pages",
+      "source": "microsoft/power-platform-skills",
+      "path": "plugins/power-pages",
+      "testedVersion": "3.1.1",
+      "license": "MIT",
+      "usedFor": "Customer support sites: case submission, knowledge base, authentication, table permissions, deployment"
+    },
+    {
+      "name": "copilot-studio",
+      "source": "microsoft/skills-for-copilot-studio",
+      "path": ".",
+      "testedVersion": "1.0.11",
+      "license": "MIT",
+      "usedFor": "Standard harness self service agents (topics, knowledge, actions, the Escalate topic and transfer to a representative)"
+    },
+    {
+      "name": "mcs-assistant",
+      "source": "microsoft/copilot-studio-plugin",
+      "path": ".",
+      "testedVersion": "1.0.2",
+      "license": "MIT",
+      "usedFor": "Microsoft Copilot harness agents when an employee facing agent is in scope"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-platform-architect",
+      "testedVersion": "0.1.0",
+      "license": "MIT",
+      "usedFor": "Environment strategy, ALM, data policies and Power Platform licensing for the parts of the design outside Customer Service (community companion in this marketplace)"
+    },
+    {
+      "name": "powerpages-non-spa-site",
+      "source": "EyedeasInc/hero-skills",
+      "path": "plugins/power-pages-non-spa-site",
+      "testedVersion": "0.13.0",
+      "license": "MIT",
+      "usedFor": "Power Pages licensing calculator (pp-licensing) and record-level work on non-SPA support sites (community companion in this marketplace)"
+    }
+  ],
+  "mcpServers": [
+    {
+      "name": "microsoft-learn",
+      "source": "https://learn.microsoft.com/api/mcp",
+      "testedVersion": null,
+      "usedFor": "Grounding product, licensing, limits and deprecation statements in current Microsoft Learn pages (microsoft_docs_search, microsoft_docs_fetch)"
+    },
+    {
+      "name": "dynamics-365-cx-mcp-server-service",
+      "source": "https://agent365.svc.cloud.microsoft/mcp/environments/<environment-id>/servers/mcp_D365CX_Service",
+      "testedVersion": null,
+      "usedFor": "Reading and updating cases, searching knowledge and viewing activity timelines in a Customer Service environment through Agent 365 Tooling Gateway, for discovery against an existing environment and for Copilot Studio agents (replaces the deprecated D365 Service MCP Server)"
+    }
+  ]
+}
