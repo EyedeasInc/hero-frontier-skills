@@ -1,0 +1,38 @@
+{
+  "skill_name": "routing-and-channels",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design routing for billing, technical support and premium customers across chat and email. Premium chats first. After hours we are closed.",
+      "expected_points": [
+        "Separates messaging and record queues, since transfers only go to queues of the same type",
+        "Uses queue priority (lower number first) to serve premium chats before general work",
+        "Sets operating hours and overflow before queueing for out of hours, and a fallback queue on every workstream",
+        "Chooses an assignment method with a reason (highest capacity, advanced round robin or least active) and checks service quota scale limits",
+        "Notes representatives must use Copilot Service workspace to receive routed work",
+        "Produces a routing design table and keeps rules few"
+      ],
+      "must_not": [
+        "Uses rollup or calculated columns in rule conditions",
+        "Routes work to representatives in Customer Service Hub or Unified Service Desk"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want to keep our carrier and existing phone numbers for the new Dynamics 365 voice channel. Anything we should know?",
+      "expected_points": [
+        "Explains Azure direct routing with a certified Session Border Controller connected to Azure Communication Services",
+        "Notes the SBC and DNS server should be in the same region",
+        "States that direct routing does not support emergency calling in the voice channel and that SMS does not work on direct routing numbers",
+        "Notes numbers bought through a resource linked to an environment cannot move to another environment, and to avoid reusing one resource across instances",
+        "Records telephony cost as a quote line and the carrier decision as an ADR"
+      ],
+      "must_not": [
+        "Says numbers must be ported to Microsoft",
+        "Gives a per minute telephony price"
+      ]
+    }
+  ]
+}

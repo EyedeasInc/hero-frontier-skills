@@ -1,0 +1,36 @@
+{
+  "skill_name": "architecture-decision-record",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an ADR for using Azure direct routing with our current carrier instead of buying numbers from Azure Communication Services.",
+      "expected_points": [
+        "Copies the template to adr/ADR-<nnn>-<title>.md and fills every section",
+        "Lists both options with trade-offs, including emergency calling and SMS limits on direct routing and number portability",
+        "Names a decider and a date, or sets status Proposed if not decided",
+        "Covers consequences for licensing (telephony as a quote line), customers and representatives, security, ALM and exit cost",
+        "Cites Microsoft Learn voice channel pages with the date checked"
+      ],
+      "must_not": [
+        "Writes 'the team' or 'the project' as the decider",
+        "Includes real phone numbers or tenant identifiers"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The sponsor decided to put all 60 people on Customer Service Professional even though 10 of them author knowledge. Record it.",
+      "expected_points": [
+        "Records the decision accurately with the sponsor as decider",
+        "Adds an Architect's note that knowledge authoring needs Enterprise and the risk",
+        "Lists the open item or consequence for knowledge authoring and links to the restricted tables page",
+        "Updates the ADR index and links the ADR from the decision log"
+      ],
+      "must_not": [
+        "Softens or rewrites the sponsor's decision",
+        "Silently changes the design to Enterprise"
+      ]
+    }
+  ]
+}

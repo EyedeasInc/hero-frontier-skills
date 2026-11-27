@@ -1,0 +1,37 @@
+{
+  "skill_name": "copilot-and-agents",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are in Brazil. Can our representatives use Copilot summaries and drafted emails in Customer Service?",
+      "expected_points": [
+        "States the features are generally available in North America and in preview in other supported regions",
+        "Explains that outside the listed in-region geographies, data movement across regions must be allowed in the Power Platform admin center before opt-in",
+        "Records data residency approval as an open item with an owner",
+        "Notes Copilot in Customer Service needs Enterprise or Premium, and preview features should not be planned for production",
+        "Mentions enabling features through experience profiles in Copilot Service admin center"
+      ],
+      "must_not": [
+        "Says Copilot is generally available in Brazil without checking",
+        "Turns on data movement for the customer"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a self service agent on our website that answers from our knowledge base, creates a case if needed, and hands off to a representative with the case linked.",
+      "expected_points": [
+        "Asks or decides the harness (Copilot Studio standard harness or Customer Assist Agent) and explains billing for each",
+        "Describes connecting the agent to Dynamics 365 Contact Center on the Channels tab and transferring from the Escalate topic with history and variables",
+        "Uses context variables to pass the created case so the conversation links to it, and suggests the representative availability APIs before escalating",
+        "Uses the same approved knowledge as representatives and authenticated chat for signed-in customers",
+        "Hands credit estimation to licensing-estimate and authoring to the copilot-studio plugin"
+      ],
+      "must_not": [
+        "Quotes a fixed credit rate for the Customer Assist Agent",
+        "Calls the representative and the AI agent both 'agent' without distinguishing them"
+      ]
+    }
+  ]
+}

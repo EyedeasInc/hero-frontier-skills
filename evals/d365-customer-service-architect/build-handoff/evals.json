@@ -1,0 +1,37 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Customer Service design is approved. What do we build first and with which tools?",
+      "expected_points": [
+        "Checks readiness first: license fit findings resolved, region and telephony decided, load-bearing decisions accepted",
+        "Gives a dependency order starting with environment, solution and data model in the dataverse plugin",
+        "Separates what official plugins build (dataverse, model-apps, power-automate, power-pages, copilot-studio) from what is configured in Copilot Service admin center or the Azure portal",
+        "Defines brief contents with acceptance checks and placeholders for environments",
+        "Hands reporting to fabric-powerbi-architect and ALM to power-platform-architect"
+      ],
+      "must_not": [
+        "Claims a plugin configures workstreams, SLAs or channels when none does",
+        "Writes real environment URLs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write the build brief for our customer support portal: case submission, case status and the public knowledge base.",
+      "expected_points": [
+        "Assigns the site to the power-pages plugin (create-site, setup-auth, setup-datamodel, security-review, deploy-site) or the customer self-service template",
+        "Includes scope for case forms, knowledge publishing, sign-in and table permissions",
+        "Adds licensing via pp-licensing in powerpages-non-spa-site",
+        "Writes acceptance checks such as customers seeing only their own cases",
+        "Notes customers creating and following their own cases through the portal are covered by Power Pages licensing, not Customer Service licenses"
+      ],
+      "must_not": [
+        "Shares a model-driven app with external customers instead of using Power Pages",
+        "Leaves out acceptance checks"
+      ]
+    }
+  ]
+}

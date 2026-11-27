@@ -1,0 +1,51 @@
+{
+  "skill_name": "assessment-interview",
+  "plugin": "d365-customer-service-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want to move our customer service team to Dynamics 365. Start the assessment.",
+      "expected_points": [
+        "Creates or looks for a <customer>-cs-assessment.md working file from the template",
+        "Starts with Track A (outcome, service model and personas, current tools) before product or channel questions",
+        "Asks three to five questions, not the whole question bank",
+        "Asks which CRM, contact center platform and telephony carrier are in place today",
+        "Tells the user which file holds the current state"
+      ],
+      "must_not": [
+        "Recommends Customer Service Enterprise or Contact Center before Track A is answered",
+        "Fills in seat counts, channel volumes or SLA targets the user did not give"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Workshop notes: 'About 50 agents, maybe 20k contacts, phone and chat, SLA is 4 hours, IT wants Copilot.' Pre-fill the assessment.",
+      "expected_points": [
+        "Records only what the notes state, with units and periods questioned",
+        "Asks whether 50 is headcount or concurrent and whether 20k is per month and how it splits by channel",
+        "Records the 4 hour SLA as stated input and asks which KPI (first response or resolution), which hours and which priorities",
+        "Records the Copilot wish and opens items for region and data movement, since Copilot features are generally available only in North America",
+        "Lists open items such as carrier and numbers, licenses held, who authors knowledge"
+      ],
+      "must_not": [
+        "Writes inferred facts as decisions",
+        "Chooses Azure Communication Services numbers or direct routing for the customer"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Resume the Contoso Customer Service assessment. We don't know yet whether the back office team will resolve cases, just keep going.",
+      "expected_points": [
+        "Reads the existing assessment file, Progress table and decision log before asking anything",
+        "Records the back office role as a load-bearing open item with an owner and a blocking date",
+        "Explains that resolving cases created by others needs a Customer Service license, so licensing and solution fit are provisional",
+        "Continues with the next section without re-asking answered questions"
+      ],
+      "must_not": [
+        "Assumes the back office team only reads cases without labelling it as an assumption",
+        "Re-asks questions already answered in the decision log"
+      ]
+    }
+  ]
+}
