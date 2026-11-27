@@ -38,7 +38,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Power Platform environments, data policies and licensing when a design also uses Power Platform (community companion in this marketplace)"
     },
@@ -54,7 +54,7 @@
       "name": "copilot-agents-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/copilot-agents-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Low-code agents in Copilot Studio or Microsoft 365 Copilot when the assessment shows a maker-led build fits better (community companion in this marketplace)"
     },
@@ -70,7 +70,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot for the code a team writes around a Foundry design (community companion in this marketplace)"
     }

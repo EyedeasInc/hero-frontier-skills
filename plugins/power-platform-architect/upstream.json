@@ -142,7 +142,7 @@
       "name": "copilot-agents-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/copilot-agents-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot Studio and Microsoft 365 Copilot agent design, Copilot Credits and agent ALM in depth (community companion in this marketplace)"
     },

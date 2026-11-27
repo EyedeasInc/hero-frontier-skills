@@ -78,7 +78,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Power Platform depth: components, licensing, environments, ALM, governance"
     },
@@ -102,7 +102,7 @@
       "name": "copilot-agents-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/copilot-agents-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Depth on Microsoft 365 Copilot, Agent Builder, declarative and Copilot Studio agents (community companion in this marketplace)"
     },
@@ -126,7 +126,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot for any build in code (community companion in this marketplace)"
     },
@@ -142,7 +142,7 @@
       "name": "d365-customer-service-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-customer-service-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Depth on Dynamics 365 Customer Service and Contact Center (community companion in this marketplace)"
     },

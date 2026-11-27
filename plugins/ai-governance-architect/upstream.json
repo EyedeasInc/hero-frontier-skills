@@ -30,7 +30,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Power Platform environment strategy, data policies and managed environments in depth (community companion in this marketplace)"
     },
@@ -46,7 +46,7 @@
       "name": "copilot-agents-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/copilot-agents-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Redesign of Copilot Studio and Microsoft 365 Copilot agents that a governance review flags (community companion in this marketplace)"
     },
@@ -62,7 +62,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot for code changes in custom agents (community companion in this marketplace)"
     }

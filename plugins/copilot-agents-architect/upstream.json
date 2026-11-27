@@ -54,7 +54,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Power Platform platform decisions: environments, data policies, Dataverse capacity, Power Apps and Power Automate licensing"
     },
@@ -78,7 +78,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot when an agent component is built in code (community companion in this marketplace)"
     },
@@ -94,7 +94,7 @@
       "name": "d365-customer-service-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/d365-customer-service-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot in Dynamics 365 Customer Service and the service agents (community companion in this marketplace)"
     },

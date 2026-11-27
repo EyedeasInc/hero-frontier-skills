@@ -22,7 +22,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Power Apps, Power Automate, Dataverse and Copilot Studio design, licensing and governance around the ERP (community companion in this marketplace)"
     },
@@ -38,7 +38,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot when the build is in code: X++ extensions, data entities, custom services, Azure integration code (community companion in this marketplace)"
     },
@@ -46,7 +46,7 @@
       "name": "copilot-agents-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/copilot-agents-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot Studio and Microsoft 365 Copilot agent design beyond the prebuilt agents (community companion in this marketplace)"
     },

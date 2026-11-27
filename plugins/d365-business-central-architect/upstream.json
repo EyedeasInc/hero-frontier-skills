@@ -45,7 +45,7 @@
       "name": "power-platform-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/power-platform-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Power Platform depth around Business Central: app surface, Power Platform licensing, environments, ALM and data policies (community companion in this marketplace)"
     },
@@ -77,7 +77,7 @@
       "name": "hypervelocity-engineer",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/hypervelocity-engineer",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Delivery workflow with GitHub Copilot when the build is in code: AL per tenant extensions, API pages, Azure integration code (community companion in this marketplace)"
     },
@@ -85,7 +85,7 @@
       "name": "copilot-agents-architect",
       "source": "EyedeasInc/hero-skills",
       "path": "plugins/copilot-agents-architect",
-      "testedVersion": "0.1.1",
+      "testedVersion": "0.1.2",
       "license": "MIT",
       "usedFor": "Copilot Studio and Microsoft 365 Copilot agent design beyond the prebuilt agents (community companion in this marketplace)"
     },
