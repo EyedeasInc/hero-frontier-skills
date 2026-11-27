@@ -1,0 +1,36 @@
+{
+  "skill_name": "build-handoff",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The HR design is approved. Write the build plan.",
+      "expected_points": [
+        "Checks readiness first (solution fit, licensing, process design, integrations, security, accepted load-bearing decisions)",
+        "Orders the build: environments and Dataverse link, security, core configuration, processes, integrations, extensions, migration, reporting",
+        "Separates configuration by the implementation team from extensions built with official plugins (dataverse, model-apps, power-automate, power-pages, copilot-studio)",
+        "Writes a shared decision brief for the Finance and Operations architect",
+        "Gives acceptance checks per brief and uses placeholders such as https://contoso.operations.dynamics.com"
+      ],
+      "must_not": [
+        "Includes real employee data in test plans",
+        "Reimplements what an official plugin does"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which decisions do we need from the Finance and Operations architect before we build Human Resources?",
+      "expected_points": [
+        "Lists environment topology, tenant and region, sandbox refresh with personal data",
+        "Lists LCS project, One Version cadence and batch schedule",
+        "Lists legal entities, number sequences and financial dimensions on positions",
+        "Lists payroll postings to the general ledger and X++ ALM with erp-xpp",
+        "Hands the brief to the d365-finance-operations-architect plugin if installed, otherwise records open items for the customer's Finance and Operations architect"
+      ],
+      "must_not": [
+        "Decides shared Finance items unilaterally without an owner on the Finance side"
+      ]
+    }
+  ]
+}

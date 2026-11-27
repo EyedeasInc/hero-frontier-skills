@@ -1,0 +1,50 @@
+{
+  "skill_name": "security-and-privacy",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design security for Contoso HR. Managers should see their team's leave but not salaries; payroll changes bank details; HR business partners work per country.",
+      "expected_points": [
+        "Builds roles from duties starting from standard roles, with custom roles only for real separation needs",
+        "Separates changing bank details from approving payroll exports",
+        "Limits compensation data to the roles that need it and uses legal entity or region scoping for HR business partners",
+        "Records license impact for each role",
+        "Mentions private location security for private contact data and the User log for sensitive access",
+        "Produces an access matrix and a data classification with legal basis and retention from the customer"
+      ],
+      "must_not": [
+        "Assumes a legal basis or retention period",
+        "Uses the System Administrator role for an integration or HR team"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We want a Copilot Studio agent that answers leave questions from Human Resources data. Is that safe?",
+      "expected_points": [
+        "Explains the agent sees exactly what its identity's roles allow",
+        "Prefers the signed-in employee's identity so existing permissions and audit apply",
+        "For autonomous use with the ERP MCP server, assigns the System agent role only for licensing plus a narrow custom role",
+        "Excludes special category data such as leave reasons from knowledge sources",
+        "Notes Hide leave balance behavior and that Copilot features can be turned off in Feature management"
+      ],
+      "must_not": [
+        "Gives the agent a broad HR manager role"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A former employee asked for a copy of all their data and deletion. What do we do?",
+      "expected_points": [
+        "Describes the data subject request process: identify, record the date, validate with counsel, locate data",
+        "Uses the Person search report and extends the search to Dataverse copies, payroll providers, files and reports",
+        "Explains some data cannot be deleted for legal reasons and retention rules come from the customer",
+        "States Microsoft acts as processor and the customer as controller"
+      ],
+      "must_not": [
+        "Gives a definitive legal answer on what must be deleted"
+      ]
+    }
+  ]
+}

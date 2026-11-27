@@ -1,0 +1,36 @@
+{
+  "skill_name": "payroll-and-integrations",
+  "plugin": "d365-human-resources-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do we connect our third party payroll provider to Dynamics 365 Human Resources? It needs worker, position and compensation data every pay period.",
+      "expected_points": [
+        "Recommends the payroll integration API built on Dataverse virtual tables through the Dataverse Web API",
+        "Lists the setup steps in order: payroll data sync batch job, entities Visible with Change tracking, app registration, Dataverse application user and Microsoft Entra application in finance and operations",
+        "Mentions Ready to pay validation before cutoff",
+        "Limits the fields to what payroll needs and classifies bank and identification data as sensitive",
+        "Raises how payroll results post to the general ledger as a shared decision with Finance"
+      ],
+      "must_not": [
+        "Recommends the US payroll feature tax updates",
+        "Uses a real tenant or environment URL"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We migrated from standalone Human Resources. Our Power Apps used the native HR tables in Dataverse and we had the HR to Finance template. What do we need to change?",
+      "expected_points": [
+        "States that the standalone Dataverse integration is deprecated and recommends virtual tables, or dual-write only where data must be duplicated",
+        "States that the native integration template to Finance must be replaced by a custom integration",
+        "Notes external integrations must point to the new endpoint and batch jobs must be reconfigured",
+        "Notes integrations built on the Dataverse Web API keep working against the same Dataverse environment",
+        "Cites the customer migration FAQ"
+      ],
+      "must_not": [
+        "Says nothing changes after the merge"
+      ]
+    }
+  ]
+}

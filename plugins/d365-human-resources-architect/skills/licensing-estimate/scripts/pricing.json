@@ -1,0 +1,78 @@
+{
+  "checkedOn": "2026-11-27",
+  "currency": "USD",
+  "note": "US list prices from Microsoft's official pricing pages and Microsoft Learn on checkedOn. Microsoft states that web prices are informational and may differ by currency, country and region. They exclude enterprise agreements, education, nonprofit, government and negotiated discounts. A null price means Microsoft does not publish one: ask for the customer's quote and pass it with --price.",
+  "items": {
+    "d365_human_resources_full": {
+      "label": "Dynamics 365 Human Resources",
+      "price": 135,
+      "unit": "user/month",
+      "billing": "paid yearly",
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/human-resources/pricing"
+    },
+    "d365_human_resources_self_service": {
+      "label": "Dynamics 365 Human Resources Self Service",
+      "price": 4,
+      "unit": "user/month",
+      "billing": "paid yearly",
+      "source": "https://www.microsoft.com/en-us/dynamics-365/products/human-resources/pricing"
+    },
+    "d365_human_resources_attach": {
+      "label": "Dynamics 365 Human Resources (attach to a qualifying base license)",
+      "price": null,
+      "unit": "user/month",
+      "condition": "User already holds a qualifying Dynamics 365 base license. Eligibility per the Dynamics 365 Licensing Guide.",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement"
+    },
+    "d365_team_members": {
+      "label": "Dynamics 365 Team Members",
+      "price": null,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/dynamics365/get-started/team-members-license"
+    },
+    "power_automate_premium": {
+      "label": "Power Automate Premium",
+      "price": 15,
+      "unit": "user/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-automate"
+    },
+    "power_pages_payg_authenticated": {
+      "label": "Power Pages pay-as-you-go, authenticated",
+      "price": 4,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "power_pages_payg_anonymous": {
+      "label": "Power Pages pay-as-you-go, anonymous",
+      "price": 0.3,
+      "unit": "active user/site/month",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_credit_payg": {
+      "label": "Copilot Studio pay-as-you-go",
+      "price": 0.01,
+      "unit": "Copilot Credit",
+      "source": "https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters"
+    },
+    "copilot_studio_pack": {
+      "label": "Copilot Studio capacity pack (25,000 Copilot Credits)",
+      "price": null,
+      "unit": "pack/month",
+      "credits_per_unit": 25000,
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
+    }
+  },
+  "copilot_credit_rates": {
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+    "classic_answer": 1,
+    "generative_answer": 2,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "agent_flow_actions_per_100": 13
+  },
+  "erp_mcp": {
+    "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp#licensing",
+    "credits_per_tool_call_other_clients": 0.1,
+    "copilot_studio_note": "In Copilot Studio each ERP MCP tool call bills as an agent action; count those calls under agent_action."
+  }
+}
