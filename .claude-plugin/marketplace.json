@@ -14,6 +14,12 @@
       "source": "./plugins/power-pages-non-spa-site",
       "description": "Build, integrate, and secure non-SPA Power Pages sites (enhanced data model, mspp_*) through the Dataverse Web API and the pac CLI. Companion to Microsoft's power-pages plugin.",
       "category": "development"
+    },
+    {
+      "name": "power-platform-architect",
+      "source": "./plugins/power-platform-architect",
+      "description": "Power Platform solution architect: assessment interview with a decision log, component selection, licensing and capacity estimates from Microsoft list prices, environment strategy, ALM, DLP and governance, ADRs, and build handoff to Microsoft's official plugins.",
+      "category": "architecture"
     }
   ]
 }

@@ -11,6 +11,7 @@ The plugins work in Claude Code, GitHub Copilot (CLI and VS Code) and other clie
 | Plugin | What it does | Builds on |
 |---|---|---|
 | [powerpages-non-spa-site](plugins/power-pages-non-spa-site) | Build, integrate and secure non-SPA Power Pages sites on the enhanced data model: pages, templates, forms, lists, navigation, Liquid, Web API, web roles, table and column permissions, licensing estimates. | Microsoft's `power-pages` plugin, the Dataverse Web API and the `pac` CLI |
+| [power-platform-architect](plugins/power-platform-architect) | Decide what to build on Power Platform and what it costs: assessment interview with a decision log, component selection across Power Apps, Power Pages, Power Automate, Dataverse and Copilot Studio, licensing and capacity estimates, environment strategy, ALM, DLP and governance, architecture decision records. | Microsoft's `power-platform-skills` plugins, the `dataverse` plugin, the Copilot Studio plugins and MCP server, Power CAT's architecture advisor, the Microsoft Learn MCP server |
 
 More plugins join the catalog as they are built.
 
