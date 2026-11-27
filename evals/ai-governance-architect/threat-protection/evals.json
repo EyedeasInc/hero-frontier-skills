@@ -1,0 +1,34 @@
+{
+  "skill_name": "threat-protection",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our SOC used Defender for Cloud Apps to get alerts on Copilot Studio agents. Did anything change this year?",
+      "expected_points": [
+        "Explains that from July 1, 2026 agent discovery, posture, threat detection and real-time protection for Copilot Studio and Foundry agents need an Agent 365 license",
+        "Mentions the single Security for AI Agents toggle",
+        "Says Agent 365 real-time protection Block rules had to be redefined under Policies & rules",
+        "Says hunting queries move from AIAgentsInfo to AgentsInfo",
+        "Notes Copilot Studio real-time protection through Defender for Cloud Apps is unchanged"
+      ],
+      "must_not": [
+        "Says existing Defender for Cloud Apps licenses still cover agent threat detection"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We run Azure OpenAI models behind an internal app. How do we protect them from jailbreaks?",
+      "expected_points": [
+        "Recommends Defender for AI Services on the subscription (Owner or Contributor to enable)",
+        "Mentions Prompt Shields integration and text-only token scanning",
+        "Mentions the 30 day trial capped at 75 billion tokens and that cost comes from the Defender for Cloud pricing page or calculator",
+        "Suggests a threat model including indirect prompt injection"
+      ],
+      "must_not": [
+        "Guesses a Defender for AI price"
+      ]
+    }
+  ]
+}

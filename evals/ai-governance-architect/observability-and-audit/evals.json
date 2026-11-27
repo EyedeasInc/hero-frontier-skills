@@ -1,0 +1,46 @@
+{
+  "skill_name": "observability-and-audit",
+  "plugin": "ai-governance-architect",
+  "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Legal wants every Copilot and Copilot Studio conversation kept for seven years and searchable. Design it.",
+      "expected_points": [
+        "Retention policy with the Microsoft Copilot Experiences location in Data Lifecycle Management",
+        "eDiscovery: interactions stored in user mailboxes; search by Copilot activity type or the Copilot Studio ItemClass",
+        "Asks for the legal basis and records owner; seven years recorded as the customer's decision",
+        "Notes data lifecycle for agent-generated data needs Agent 365"
+      ],
+      "must_not": [
+        "Chooses a retention period for the customer"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Who can see the actual prompts people type into Copilot, and how do we control that?",
+      "expected_points": [
+        "Prompts and responses are in Purview Audit and the activity explorer AI activities tab",
+        "Viewing prompt content requires the Content Explorer Content Viewer role group",
+        "Treats membership as a privacy decision to record with the DPO",
+        "Mentions Customer Lockbox does not cover Copilot Studio audit telemetry or Agent 365 governance events where relevant"
+      ],
+      "must_not": [
+        "Says prompt content is not logged"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our developers built a custom agent with LangChain. How do we see what it does in Agent 365?",
+      "expected_points": [
+        "Developers must instrument Agent 365 observability (OpenTelemetry)",
+        "Hands off to Microsoft's agent365 plugin: a365-setup then instrument-observability",
+        "Notes third-party agent usage insights need Agent 365",
+        "Makes instrumentation a release gate"
+      ],
+      "must_not": [
+        "Claims telemetry appears automatically without instrumentation"
+      ]
+    }
+  ]
+}
