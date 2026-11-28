@@ -49,6 +49,9 @@ for (const entry of claude?.plugins ?? []) {
     const name = fm[1].match(/^name:\s*["']?([^"'\n]+)["']?\s*$/m)?.[1];
     if (name !== skill) fail(`${entry.name}/${skill}: frontmatter name is "${name}"`);
     if (!/^description:\s*\S/m.test(fm[1])) fail(`${entry.name}/${skill}: missing description`);
+    // GitHub Copilot CLI refuses to load a skill whose description is over 1024 characters.
+    const desc = fm[1].match(/^description:\s*(["']?)(.*)\1\s*$/m)?.[2] ?? '';
+    if (desc.length > 1024) fail(`${entry.name}/${skill}: description is ${desc.length} characters; GitHub Copilot CLI allows at most 1024`);
   }
 }
 
