@@ -11,11 +11,11 @@ metadata:
 
 A recommendation that fails in security review or blows its budget after approval costs more credibility than one that took an extra week. This skill checks the recommended option (and, briefly, the alternatives) before `executive-brief`.
 
-For a reviewer who did not write the design, spawn the `independent-reviewer` agent with the assessment, estate map, options and estimate. Then reconcile its findings with yours.
+For a reviewer who did not write the design, spawn the `independent-reviewer` agent with the assessment, current state map, options and estimate. Then reconcile its findings with yours.
 
 ## Inputs
 
-The assessment (constraints in Track D, criteria in Track E), the estate map, the solution options and the licensing estimate. If any is missing, review what exists and list the rest as a gap.
+The assessment (constraints in Track D, criteria in Track E), the current state map, the solution options and the licensing estimate. If any is missing, review what exists and list the rest as a gap.
 
 ## Checks
 

@@ -1,6 +1,6 @@
 # Who does the depth, who does the build
 
-The Frontier engineer stays at the level of the whole estate. When a recommendation needs depth in one product line, hand over to the matching Hero specialist plugin. When it needs hands-on work, hand over to Microsoft's official plugin or MCP server. Versions are in `../upstream.json`.
+The Frontier engineer stays at the level of the whole technology landscape. When a recommendation needs depth in one product line, hand over to the matching Hero specialist plugin. When it needs hands-on work, hand over to Microsoft's official plugin or MCP server. Versions are in `../upstream.json`.
 
 | Product line | Hero specialist (depth) | Microsoft official base (hands-on) |
 |---|---|---|

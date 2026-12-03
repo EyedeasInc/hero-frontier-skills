@@ -18,7 +18,7 @@ For a detailed Power Platform estimate (per user versus pay-as-you-go by user gr
 
 ## Steps
 
-1. Read the options from `select-solution` and the estate map. Count only what is **new**: seats or capacity the customer does not already own. Record reused entitlements separately; they are part of the value story.
+1. Read the options from `select-solution` and the current state map. Count only what is **new**: seats or capacity the customer does not already own. Record reused entitlements separately; they are part of the value story.
 2. For each option, list lines (SKU and quantity) and agents (conversations per month and what a typical conversation does). `python3 scripts/estimate.py --example` shows the format; `--list` shows every SKU and whether Microsoft publishes its price.
 3. Run `python3 scripts/estimate.py options.json`, adding `--price sku=value` for each quoted price.
 4. Check the rules the calculator cannot see, in `../../references/licensing-notes.md`:
@@ -36,7 +36,7 @@ For a detailed Power Platform estimate (per user versus pay-as-you-go by user gr
 1. One line per option: known monthly and annual list-price total, and whether it is complete.
 2. The calculator's tables.
 3. **What drives the difference** between options, in plain words.
-4. **Reused entitlements** from the estate map, with what they would cost if bought new where Learn publishes a price.
+4. **Reused entitlements** from the current state map, with what they would cost if bought new where Learn publishes a price.
 5. **Missing prices** and who can supply them (licensing partner, Microsoft account team).
 6. **Rules checked** with results.
 7. **Sources** with the date checked, and links to the [Dynamics 365 Licensing Guide](https://go.microsoft.com/fwlink/?LinkId=866544) and the [Power Platform Licensing Guide](https://go.microsoft.com/fwlink/?linkid=2085130).

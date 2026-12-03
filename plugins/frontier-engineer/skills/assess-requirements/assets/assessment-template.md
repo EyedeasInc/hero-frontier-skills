@@ -83,9 +83,9 @@ Status values: Not started, In progress, Drafted (open items remain), Agreed.
 
 ## A3. Kind of problem
 
-## B1 to B3. Estate
+## B1 to B3. Current state
 
-See `<customer>-estate-map.md` from `map-current-estate`.
+See `<customer>-current-state-map.md` from `map-current-state`.
 
 ## C1. Employee productivity and Copilot
 

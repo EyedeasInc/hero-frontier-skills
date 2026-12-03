@@ -12,7 +12,7 @@
     {
       "name": "frontier-engineer",
       "source": "./plugins/frontier-engineer",
-      "description": "AI and Frontier Transformation Engineer for executive teams: requirements interview with a decision log, current estate map, solution selection across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, licensing estimates, architecture validation and a board-ready executive brief.",
+      "description": "AI and Frontier Transformation Engineer for executive teams: requirements interview with a decision log, current state map, solution selection across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, licensing estimates, architecture validation and a board-ready executive brief.",
       "category": "architecture"
     },
     {

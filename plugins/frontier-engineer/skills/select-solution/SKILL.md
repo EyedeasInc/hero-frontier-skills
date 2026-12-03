@@ -9,12 +9,12 @@ metadata:
 
 # Select the solution
 
-Give the executive team two or three genuine options and a recommendation, each tied to their outcomes, their estate and their constraints. The decision trees are in `../../references/decision-trees.md`; who goes deeper on each product is in `../../references/product-map.md`.
+Give the executive team two or three genuine options and a recommendation, each tied to their outcomes, their current state and their constraints. The decision trees are in `../../references/decision-trees.md`; who goes deeper on each product is in `../../references/product-map.md`.
 
 ## Inputs
 
 - The assessment (`<customer>-frontier-assessment.md`), Tracks A to D. Treat decisions and constraints as firm, assumptions as assumptions.
-- The estate map (`<customer>-estate-map.md`). Prefer what they already license.
+- The current state map (`<customer>-current-state-map.md`). Prefer what they already license.
 - If either is missing, say what you are missing and ask at most five questions that change the answer (outcome, kind of problem, systems of record, users and channels, constraints). Anything you still do not know becomes a labelled assumption.
 
 ## Method
@@ -39,7 +39,7 @@ Give the executive team two or three genuine options and a recommendation, each 
 Add a **Solution options** section to the assessment, or write `<customer>-solution-options.md`:
 
 1. **The question** in one sentence (the outcome and the constraint that matters most).
-2. **Options table:** option, products, what it reuses from the estate, what is new, main benefit, main risk, rough cost (from `estimate-licensing`), time to first value.
+2. **Options table:** option, products, what it reuses from the current state, what is new, main benefit, main risk, rough cost (from `estimate-licensing`), time to first value.
 3. **Recommendation** and why, against the customer's own decision criteria and weights (Track E).
 4. **Capability map** for the recommended option: capability, outcome, product, users and channel, Learn source.
 5. **Agent architecture** when the option includes agents: each agent with its approach (prebuilt, extend, build), platform, orchestrator or specialist role, protocol (A2A, MCP, connector), identity, data boundary, IQ layers and preview dependencies. State why it is one agent or several.

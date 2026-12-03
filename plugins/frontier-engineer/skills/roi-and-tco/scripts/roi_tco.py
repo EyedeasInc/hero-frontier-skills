@@ -122,7 +122,7 @@ def cost_line(line, pricing, flags):
         flags.append("{}: frequency must be one_time, monthly or annual.".format(label))
         freq = "monthly"
     if line.get("already_owned"):
-        return 0.0, freq, 0.0, "already licensed: no incremental cost (confirm in the estate map)", None
+        return 0.0, freq, 0.0, "already licensed: no incremental cost (confirm in the current state map)", None
     if line.get("quote_needed"):
         return None, freq, None, "quote needed", "marked quote_needed"
     price, source = line.get("unit_price"), line.get("source")

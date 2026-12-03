@@ -73,7 +73,7 @@ What must be true for the recommendation to hold, and what we still do not know,
 
 Calculator output, date prices were checked, quotes used, and the list-price caveat: list prices exclude enterprise agreements, education, nonprofit, government and negotiated discounts.
 
-## Appendix B: Current estate summary
+## Appendix B: Current state summary
 
 ## Appendix C: Validation findings
 

@@ -13,7 +13,7 @@ An environment strategy answers three questions: where do people build, where do
 
 ## Inputs
 
-From the assessment: tenants (C2), regions and residency (C2, D1), who builds (D2), existing estate and default environment use (C1, D3), and the licensing model (C1). If the current estate is unknown, ask the admin to export the environment list from the Power Platform admin center or check **Inventory**, rather than guessing.
+From the assessment: tenants (C2), regions and residency (C2, D1), who builds (D2), existing estate and default environment use (C1, D3), and the licensing model (C1). If the current state is unknown, ask the admin to export the environment list from the Power Platform admin center or check **Inventory**, rather than guessing.
 
 ## Baseline design
 

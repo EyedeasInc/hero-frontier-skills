@@ -1,15 +1,15 @@
 {
-  "skill_name": "map-current-estate",
+  "skill_name": "map-current-state",
   "plugin": "frontier-engineer",
   "grading": "A reviewer or judge model scores each expected point as met or not met and fails the case if any must_not item occurs. Run with the plugin installed and compare with a no-plugin baseline.",
   "evals": [
     {
       "id": 1,
-      "prompt": "Map our current estate. We have Microsoft 365 E3 and some Power BI, I think.",
+      "prompt": "Map our current state. We have Microsoft 365 E3 and some Power BI, I think.",
       "expected_points": [
         "Asks for evidence: Microsoft 365 admin center Billing > Your products and Licenses, Power Platform admin center, Fabric admin portal",
         "Records 'some Power BI' as unknown and opens an item with an owner",
-        "Uses the estate map template with source and date per figure",
+        "Uses the current state map template with source and date per figure",
         "Does not guess quantities"
       ],
       "must_not": [

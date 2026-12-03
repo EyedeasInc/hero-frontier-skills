@@ -1,6 +1,6 @@
 ---
 name: executive-brief
-description: "Write a board-ready recommendation from the assessment: the decision being asked for, the outcome and value, two or three real options with licensing cost, time to value, risks and what each reuses from the current estate, the recommendation and why, conditions and open items, a phased roadmap, and citations to Microsoft Learn for every product and licensing claim. Plain language for executives, no invented numbers, incomplete costs labelled as such. WHEN: executive brief, board paper, recommendation for leadership, steering committee pack, summarize the assessment for executives, decision memo, business case summary, one-page recommendation, present the options to the CEO."
+description: "Write a board-ready recommendation from the assessment: the decision being asked for, the outcome and value, two or three real options with licensing cost, time to value, risks and what each reuses from the current state, the recommendation and why, conditions and open items, a phased roadmap, and citations to Microsoft Learn for every product and licensing claim. Plain language for executives, no invented numbers, incomplete costs labelled as such. WHEN: executive brief, board paper, recommendation for leadership, steering committee pack, summarize the assessment for executives, decision memo, business case summary, one-page recommendation, present the options to the CEO."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -13,7 +13,7 @@ The brief asks the board for one decision and gives them what they need to make 
 
 ## Inputs
 
-The assessment, estate map, solution options, licensing estimate and validation. If validation has not run, run `validate-architecture` first or state in the brief that it has not been done. If the licensing estimate is incomplete, the brief says so and names the quotes still needed.
+The assessment, current state map, solution options, licensing estimate and validation. If validation has not run, run `validate-architecture` first or state in the brief that it has not been done. If the licensing estimate is incomplete, the brief says so and names the quotes still needed.
 
 ## Rules
 

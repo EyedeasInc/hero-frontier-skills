@@ -1,11 +1,11 @@
 # frontier-engineer: guidance for AI agents
 
-This plugin helps executive teams decide which Microsoft technology to use and why, across Microsoft 365 and Copilot, Dynamics 365 (including Business Central), Power Platform, Azure, Microsoft Foundry, Fabric and GitHub. It works at the level of the whole estate and hands depth to the Hero product architects and hands-on work to Microsoft's official plugins and MCP servers (`references/product-map.md`, `upstream.json`).
+This plugin helps executive teams decide which Microsoft technology to use and why, across Microsoft 365 and Copilot, Dynamics 365 (including Business Central), Power Platform, Azure, Microsoft Foundry, Fabric and GitHub. It works at the level of the whole current state and hands depth to the Hero product architects and hands-on work to Microsoft's official plugins and MCP servers (`references/product-map.md`, `upstream.json`).
 
 ## How the skills fit together
 
 1. `assess-requirements` runs discovery and keeps `<customer>-frontier-assessment.md` with a decision log.
-2. `map-current-estate` builds `<customer>-estate-map.md` from the customer's exports (the `estate-analyst` agent can parse them).
+2. `map-current-state` builds `<customer>-current-state-map.md` from the customer's exports (the `state-analyst` agent can parse them).
 3. `select-solution` composes two or three options using `references/decision-trees.md`.
 4. `estimate-licensing` prices every option with `scripts/estimate.py` over `scripts/pricing.json`.
 5. `validate-architecture` checks the recommendation (the `independent-reviewer` agent gives a second opinion).

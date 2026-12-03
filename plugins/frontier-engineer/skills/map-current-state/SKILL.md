@@ -1,15 +1,15 @@
 ---
-name: map-current-estate
-description: "Map what the customer already licenses and where their data and systems live before recommending anything new: Microsoft 365 and Copilot seats, Dynamics 365 and Business Central, Power Platform and Dataverse capacity, Power BI and Fabric, Azure subscriptions, non-Microsoft systems of record, integrations, tenants, identity and regions. Works only from exports and answers the customer provides (admin center reports, contracts, inventories), marks every gap as an open item, and never guesses seat counts. WHEN: map the current estate, what do we already own, license inventory, current state architecture, as-is landscape, where does our data live, which systems do we have, existing Microsoft licenses, before we buy more, estate map."
+name: map-current-state
+description: "Map what the customer already licenses and where their data and systems live before recommending anything new: Microsoft 365 and Copilot seats, Dynamics 365 and Business Central, Power Platform and Dataverse capacity, Power BI and Fabric, Azure subscriptions, non-Microsoft systems of record, integrations, tenants, identity and regions. Works only from exports and answers the customer provides (admin center reports, contracts, inventories), marks every gap as an open item, and never guesses seat counts. WHEN: map the current state, what do we already own, license inventory, current state architecture, as-is landscape, where does our data live, which systems do we have, existing Microsoft licenses, before we buy more, current state map."
 license: MIT
 metadata:
   author: Victor Dantas
   version: "0.1.0"
 ---
 
-# Map the current estate
+# Map the current state
 
-Most customers already pay for capabilities they do not use. An estate map makes that visible and prevents recommending something they own. It also shows where data lives, which drives integration effort, residency and cost.
+Most customers already pay for capabilities they do not use. A current state map makes that visible and prevents recommending something they own. It also shows where data lives, which drives integration effort, residency and cost.
 
 **Work only from evidence.** Seat counts, capacity and regions come from exports or from someone who can see them. Anything you infer is an assumption; anything unknown is an open item with an owner. Never fill a seat count from a typical company of that size.
 
@@ -33,7 +33,7 @@ If the customer allows it and the Work IQ MCP server is connected, you can use i
 ## Steps
 
 1. Read the assessment file (`<customer>-frontier-assessment.md`) sections B1 to B3, if it exists.
-2. Copy `assets/estate-map-template.md` to `<customer>-estate-map.md`.
+2. Copy `assets/current-state-map-template.md` to `<customer>-current-state-map.md`.
 3. Fill each table from the evidence. Put the source and date next to every number (for example "M365 admin center export, 2026-11-20").
 4. Mark **unused or underused entitlements**: seats assigned but inactive, Copilot Credits or Dataverse capacity unused, Power BI Pro seats when a capacity already covers viewers, Business Central readers who could use Microsoft 365 access. These are savings or quick wins; list them for `executive-brief`.
 5. Mark **renewal dates**. A recommendation that lands two months before a renewal is easier to fund.
@@ -42,7 +42,7 @@ If the customer allows it and the Work IQ MCP server is connected, you can use i
 
 ## Output
 
-`<customer>-estate-map.md` with:
+`<customer>-current-state-map.md` with:
 
 1. **Licenses held:** product, quantity, assigned, active (if known), renewal date, source.
 2. **Capacity:** Dataverse, Copilot Credits, Fabric or Power BI capacity, Azure commitments.
@@ -52,4 +52,4 @@ If the customer allows it and the Work IQ MCP server is connected, you can use i
 6. **Observations:** unused entitlements, overlaps (two tools doing the same job), risks (unsupported versions, shadow IT, single points of failure).
 7. **Open items.**
 
-The `estate-analyst` agent can parse exports (CSV or Excel saved as CSV) and draft the tables; review its output before it goes into the map.
+The `state-analyst` agent can parse exports (CSV or Excel saved as CSV) and draft the tables; review its output before it goes into the map.

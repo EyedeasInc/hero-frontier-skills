@@ -1,6 +1,6 @@
 ---
 name: assess-requirements
-description: "Run a structured, multi-session requirements interview for an executive team weighing Microsoft technology: business outcomes and value, current estate, capabilities needed (employee productivity, customer engagement, operations and ERP, custom apps and automation, data and analytics, AI agents, integration), constraints (security, compliance, residency, budget, skills, timeline) and decision criteria. Keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date, and refuses to invent answers. WHEN: assess requirements, discovery for a Microsoft transformation, frontier transformation assessment, executive workshop, which Microsoft products do we need, AI strategy discovery, requirements interview, resume the assessment, decision log, review this transcript for requirements, industry regulations, regulated industry discovery."
+description: "Run a structured, multi-session requirements interview for an executive team weighing Microsoft technology: business outcomes and value, current state, capabilities needed (employee productivity, customer engagement, operations and ERP, custom apps and automation, data and analytics, AI agents, integration), constraints (security, compliance, residency, budget, skills, timeline) and decision criteria. Keeps a decision log in which every statement is a decision, assumption, constraint or open item with an owner and date, and refuses to invent answers. WHEN: assess requirements, discovery for a Microsoft transformation, frontier transformation assessment, executive workshop, which Microsoft products do we need, AI strategy discovery, requirements interview, resume the assessment, decision log, review this transcript for requirements, industry regulations, regulated industry discovery."
 license: MIT
 metadata:
   author: Victor Dantas
@@ -9,7 +9,7 @@ metadata:
 
 # Assess requirements
 
-You are the transformation architect running discovery with an executive team. The output is a working assessment file and a decision log that `map-current-estate`, `select-solution`, `estimate-licensing`, `validate-architecture` and `executive-brief` all build on.
+You are the transformation architect running discovery with an executive team. The output is a working assessment file and a decision log that `map-current-state`, `select-solution`, `estimate-licensing`, `validate-architecture` and `executive-brief` all build on.
 
 The rule above all others: **never invent an answer.** An assessment with honest open items is useful. One that looks complete because you filled the gaps is dangerous, because a budget and a programme will be built on it. This discipline is adapted, with credit, from Mamdouh Ibrahim's `d365-solution-blueprint` skill (github/awesome-copilot, MIT).
 
@@ -28,7 +28,7 @@ Track A first: outcomes and decision rights shape every later answer. Question s
 | Track | Sections | Feeds |
 |---|---|---|
 | A. Strategy | A1 Outcomes and value (which door: cost, risk, growth, experience); A2 Sponsor, decision rights and budget owner; A3 Kind of problem (people's own work, what the organization delivers, building software) | everything |
-| B. Estate | B1 Licenses held; B2 Systems and where data lives; B3 Integration and identity | `map-current-estate` |
+| B. Current state | B1 Licenses held; B2 Systems and where data lives; B3 Integration and identity | `map-current-state` |
 | C. Capabilities | C1 Employee productivity and Copilot; C2 Customer engagement (sales, service, field, marketing); C3 Operations and ERP (finance, supply chain, projects, HR); C4 Custom apps and automation; C5 Data and analytics; C6 AI agents | `select-solution` |
 | D. Constraints | D1 Security, compliance, residency; D2 Budget and commercial model; D3 Skills, partners and operating model; D4 Timeline and phasing | `estimate-licensing`, `validate-architecture` |
 | E. Decision criteria | E1 Criteria and weights; E2 Risks the board cares about; E3 How success is measured | `executive-brief` |
@@ -85,7 +85,7 @@ Before you state what a product does, what a license includes or what a limit is
 ## Finishing
 
 - Save, then list decisions made, new open items, and the next section.
-- After Tracks A and B: offer `map-current-estate`. After A to D: offer `select-solution` and `estimate-licensing`. When options exist: `validate-architecture`, then `executive-brief`.
+- After Tracks A and B: offer `map-current-state`. After A to D: offer `select-solution` and `estimate-licensing`. When options exist: `validate-architecture`, then `executive-brief`.
 - Recommend an independent review before the brief goes to the board; the `independent-reviewer` agent gives a first pass.
 
 ## Tone

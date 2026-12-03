@@ -20,15 +20,15 @@ Sources, licenses and where each idea is used: [references/community-credits.md]
 
 - **It refuses to invent answers.** The requirements interview keeps a decision log; gaps stay open, with owners, until someone who knows closes them.
 - **It never invents prices.** List prices come from Microsoft Learn and Microsoft's official pricing pages with the date checked, and the customer's quote always overrides them. For products with no published price (Microsoft 365 E3 and E5, Dynamics 365 Team Members, Fabric capacity), it uses the customer's quote and labels the estimate incomplete until it has one.
-- **It prices every option.** The board sees two or three real options, each with cost, time to value, risk and what it reuses from the current estate.
+- **It prices every option.** The board sees two or three real options, each with cost, time to value, risk and what it reuses from the current state.
 - **It knows when to hand over.** Power Platform depth goes to `power-platform-architect`, data and reporting to `fabric-powerbi-architect`, and hands-on work to Microsoft's official plugins and MCP servers.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| `/assess-requirements` | Multi-session executive interview across outcomes, estate, capabilities, constraints and decision criteria, with a decision log that never fills gaps with guesses. |
-| `/map-current-estate` | What the customer already licenses, what is unused, where data and systems live, built only from exports and answers. |
+| `/assess-requirements` | Multi-session executive interview across outcomes, current state, capabilities, constraints and decision criteria, with a decision log that never fills gaps with guesses. |
+| `/map-current-state` | What the customer already licenses, what is unused, where data and systems live, built only from exports and answers. |
 | `/select-solution` | Two or three options across Microsoft 365, Dynamics 365, Business Central, Power Platform, Azure, Foundry and Fabric, from decision trees grounded in Learn, including extend Microsoft 365 Copilot vs build a custom agent and multi-agent designs with A2A and MCP. |
 | `/estimate-licensing` | Licensing per option from Learn list prices and the customer's quotes, including Copilot Credits for agents. |
 | `/validate-architecture` | Governance, security, AI, limits, lifecycle, integration, operations and licensing checks with Learn sources, plus a responsible AI and agent governance pass (Responsible AI Standard, agent security, data residency, audit trails) that hands depth to `ai-governance-architect` and the customer's governance specialists. |
@@ -39,7 +39,7 @@ Sources, licenses and where each idea is used: [references/community-credits.md]
 
 An **industry lens** in the repository's shared [`knowledge/industries/`](../../knowledge/industries) folder (financial services, healthcare, manufacturing, retail, public sector, nonprofit, energy) feeds discovery questions, regulations and Microsoft industry offerings into `assess-requirements`, `validate-architecture` and `executive-brief`.
 
-Agents: `independent-reviewer` (read-only second opinion before the board) and `estate-analyst` (parses admin center exports into the estate map).
+Agents: `independent-reviewer` (read-only second opinion before the board) and `state-analyst` (parses admin center exports into the current state map).
 
 ## Builds on
 
